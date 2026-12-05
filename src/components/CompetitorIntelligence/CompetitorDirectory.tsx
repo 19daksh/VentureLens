@@ -205,10 +205,10 @@ export const CompetitorDirectory: React.FC<CompetitorDirectoryProps> = ({
             return (
               <div
                 key={comp.id}
-                className={`bg-white dark:bg-slate-900 rounded-xl border p-5 shadow-xs flex flex-col justify-between space-y-3 transition-all ${
+                className={`bg-white dark:bg-slate-900 rounded-xl border p-5 shadow-xs flex flex-col justify-between space-y-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-indigo-500/5 ${
                   isPinned
                     ? 'border-indigo-400 dark:border-indigo-600 ring-1 ring-indigo-400/30'
-                    : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+                    : 'border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-500/40'
                 }`}
               >
                 <div>

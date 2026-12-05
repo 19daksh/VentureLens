@@ -29,7 +29,7 @@ export const RadarScoreChart: React.FC<RadarScoreChartProps> = ({ analysis, heig
   ];
 
   return (
-    <div className="w-full h-full min-h-[280px] flex items-center justify-center">
+    <div className="w-full h-full min-h-[280px] flex items-center justify-center transition-all duration-700 animate-in fade-in zoom-in-95">
       <ResponsiveContainer width="100%" height={height}>
         <RadarChart cx="50%" cy="50%" outerRadius="72%" data={data}>
           <PolarGrid stroke={isDark ? '#334155' : '#e2e8f0'} strokeDasharray="3 3" />
@@ -61,6 +61,9 @@ export const RadarScoreChart: React.FC<RadarScoreChartProps> = ({ analysis, heig
             fill="#6366f1"
             fillOpacity={isDark ? 0.45 : 0.35}
             strokeWidth={2.5}
+            isAnimationActive={true}
+            animationDuration={850}
+            animationEasing="ease-out"
           />
         </RadarChart>
       </ResponsiveContainer>

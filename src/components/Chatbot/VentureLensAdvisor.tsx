@@ -395,15 +395,34 @@ export const VentureLensAdvisor: React.FC = () => {
           <button
             onClick={() => setIsOpen(true)}
             aria-label="Open VentureLens AI Advisor"
-            className="group relative flex items-center gap-2.5 px-4 py-3 bg-gradient-to-r from-indigo-600 via-indigo-700 to-violet-700 hover:from-indigo-500 hover:to-violet-600 text-white font-semibold text-sm rounded-full shadow-xl hover:shadow-2xl hover:shadow-indigo-500/25 transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-4 focus:ring-indigo-500/30 cursor-pointer"
+            className="group relative flex items-center gap-2.5 px-4 py-3 bg-gradient-to-r from-indigo-600 via-indigo-700 to-violet-700 hover:from-indigo-500 hover:to-violet-600 text-white font-semibold text-sm rounded-full shadow-xl hover:shadow-2xl hover:shadow-indigo-500/30 transition-all duration-300 transform hover:-translate-y-1 active:translate-y-0 focus:outline-none focus:ring-4 focus:ring-indigo-500/30 cursor-pointer"
           >
-            <div className="relative">
-              <Sparkles className="w-5 h-5 animate-pulse text-amber-300" />
-              <span className="absolute -top-1 -right-1 w-2 h-2 bg-emerald-400 rounded-full ring-2 ring-indigo-700" />
+            {/* Real State-Driven Motion Ring / Orb */}
+            {isLoading ? (
+              // Thinking: slowly rotating gradient ring
+              <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-indigo-400 via-purple-400 to-cyan-400 animate-spin opacity-75 blur-[2px] pointer-events-none" />
+            ) : advisorMode === 'voice' ? (
+              // Active Voice / Listening: gentle cyan waveform ring
+              <div className="absolute -inset-1.5 rounded-full border border-cyan-400/60 animate-ping pointer-events-none" />
+            ) : (
+              // Idle: restrained static glow
+              <div className="absolute -inset-0.5 rounded-full bg-indigo-400/20 blur-xs pointer-events-none group-hover:bg-indigo-400/30 transition-colors" />
+            )}
+
+            <div className="relative z-10 flex items-center justify-center">
+              <Sparkles className={`w-5 h-5 text-amber-300 transition-transform ${isLoading ? 'animate-spin' : 'group-hover:rotate-12'}`} />
+              <span className={`absolute -top-1 -right-1 w-2 h-2 rounded-full ring-2 ring-indigo-700 ${
+                isLoading
+                  ? 'bg-amber-400 animate-ping'
+                  : advisorMode === 'voice'
+                  ? 'bg-cyan-400 animate-pulse'
+                  : 'bg-emerald-400'
+              }`} />
             </div>
-            <span className="tracking-tight">Ask AI Advisor</span>
+
+            <span className="relative z-10 tracking-tight">Ask AI Advisor</span>
             {activeIdea && (
-              <span className="ml-1 px-2 py-0.5 text-[10px] font-bold bg-white/20 rounded-full text-white backdrop-blur-xs truncate max-w-[110px]">
+              <span className="relative z-10 ml-1 px-2 py-0.5 text-[10px] font-bold bg-white/20 rounded-full text-white backdrop-blur-xs truncate max-w-[110px]">
                 {activeIdea.title}
               </span>
             )}

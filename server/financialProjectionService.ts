@@ -118,7 +118,7 @@ IMPORTANT RULES:
 }`;
 
   let response: any = null;
-  const models = ['gemini-3.1-flash-lite', 'gemini-flash-latest', 'gemini-3.8-flash'];
+  const models = ['gemini-3.5-flash', 'gemini-3.7-flash', 'gemini-3.1-flash-lite', 'gemini-flash-latest'];
   for (const model of models) {
     try {
       response = await ai.models.generateContent({
@@ -244,7 +244,7 @@ Output ONLY valid JSON matching this exact structure:
 }`;
 
   let response: any = null;
-  const models = ['gemini-3.1-flash-lite', 'gemini-flash-latest', 'gemini-3.8-flash'];
+  const models = ['gemini-3.5-flash', 'gemini-3.7-flash', 'gemini-3.1-flash-lite', 'gemini-flash-latest'];
   for (const model of models) {
     try {
       response = await ai.models.generateContent({

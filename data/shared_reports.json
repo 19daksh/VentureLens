@@ -1,0 +1,17 @@
+[
+  {
+    "id": "test-share-123",
+    "ideaId": "idea-123",
+    "ideaTitle": "Test Venture",
+    "authorName": "Founder",
+    "snapshot": {
+      "overallScore": 85,
+      "verdict": "Build"
+    },
+    "updatedAt": "2026-10-24T11:06:08.300Z",
+    "createdAt": "2026-10-24T11:05:57.467Z",
+    "viewCount": 1,
+    "lastViewedAt": "2026-10-24T11:06:04.885Z",
+    "revoked": true
+  }
+]

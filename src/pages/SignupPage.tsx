@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { GoogleSignInButton } from '../components/GoogleSignInButton';
 import { Compass, AlertCircle, Loader2, ArrowRight, CheckCircle2 } from 'lucide-react';
 
 export const SignupPage: React.FC = () => {
-  const { signUp, user, loading } = useAuth();
+  const { signUp, signInWithGoogle, user, loading } = useAuth();
   const navigate = useNavigate();
 
   const [fullName, setFullName] = useState('');
@@ -13,6 +14,7 @@ export const SignupPage: React.FC = () => {
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
 
   // If already authenticated, redirect to dashboard
   if (!loading && user) {
@@ -41,6 +43,16 @@ export const SignupPage: React.FC = () => {
       setError(result.error);
     } else {
       navigate('/dashboard', { replace: true });
+    }
+  };
+
+  const handleGoogleSignUp = async () => {
+    setError(null);
+    setGoogleLoading(true);
+    const result = await signInWithGoogle();
+    if (result.error) {
+      setError(result.error);
+      setGoogleLoading(false);
     }
   };
 
@@ -74,6 +86,28 @@ export const SignupPage: React.FC = () => {
               <span>{error}</span>
             </div>
           )}
+
+          {/* Continue with Google */}
+          <div className="mb-5">
+            <GoogleSignInButton
+              id="signup-google-btn"
+              disabled={true}
+              text="Continue with Google (Setup in Progress)"
+              disabledNotice="Google Sign-In is temporarily unavailable while OAuth provider verification is pending in Supabase. Please register using email & password or use the 1-Click Demo Founder Login on the sign in page."
+            />
+          </div>
+
+          {/* Divider */}
+          <div className="relative my-5">
+            <div className="absolute inset-0 flex items-center">
+              <div className="w-full border-t border-slate-200 dark:border-slate-800" />
+            </div>
+            <div className="relative flex justify-center text-xs uppercase tracking-wider">
+              <span className="bg-white dark:bg-slate-900 px-3 text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                Or register with email
+              </span>
+            </div>
+          </div>
 
           <form className="space-y-4" onSubmit={handleSubmit}>
             <div>
@@ -139,7 +173,7 @@ export const SignupPage: React.FC = () => {
               <button
                 type="submit"
                 id="signup-submit-btn"
-                disabled={submitting}
+                disabled={submitting || googleLoading}
                 className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition-colors disabled:opacity-50"
               >
                 {submitting ? (

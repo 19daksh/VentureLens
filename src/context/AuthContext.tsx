@@ -2,6 +2,25 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { supabase, isSupabaseConfigured, localDb } from '../lib/supabase';
 import { AuthUser, UserProfile } from '../types/auth';
 
+function notifyBackendAudit(eventType: 'signup' | 'login', email?: string, userId?: string, metadata?: any) {
+  try {
+    fetch('/api/audit/event', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        eventType,
+        userEmail: email,
+        userId,
+        metadata,
+      }),
+    }).catch(() => {
+      // Fire-and-forget: never disrupt client user flow
+    });
+  } catch {
+    // ignore
+  }
+}
+
 export const isUuid = (val?: string): boolean =>
   Boolean(val && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(val));
 
@@ -13,6 +32,7 @@ interface AuthContextType {
   isConfiguredWithSupabase: boolean;
   signUp: (email: string, password: string, fullName: string, organization?: string) => Promise<{ error?: string }>;
   signIn: (email: string, password: string) => Promise<{ error?: string }>;
+  signInWithGoogle: () => Promise<{ error?: string }>;
   signOut: () => Promise<void>;
   resetPassword: (email: string) => Promise<{ error?: string }>;
   updatePassword: (password: string) => Promise<{ error?: string }>;
@@ -41,7 +61,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
               user_metadata: activeSession.user.user_metadata,
             };
             setUser(authUser);
-            await fetchOrCreateProfile(activeSession.user.id, activeSession.user.email || '', activeSession.user.user_metadata?.full_name);
+            await fetchOrCreateProfile(
+              activeSession.user.id,
+              activeSession.user.email || '',
+              activeSession.user.user_metadata?.full_name || activeSession.user.user_metadata?.name,
+              activeSession.user.user_metadata?.avatar_url || activeSession.user.user_metadata?.picture
+            );
           } else {
             // Check if there is a stored local or demo session
             const stored = localStorage.getItem('venturelens_auth_user');
@@ -67,7 +92,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
               };
               setUser(u);
               localStorage.setItem('venturelens_auth_user', JSON.stringify(u));
-              await fetchOrCreateProfile(u.id, u.email, u.user_metadata?.full_name);
+              await fetchOrCreateProfile(
+                u.id,
+                u.email,
+                session.user.user_metadata?.full_name || session.user.user_metadata?.name,
+                session.user.user_metadata?.avatar_url || session.user.user_metadata?.picture
+              );
             } else if (event === 'SIGNED_OUT') {
               localStorage.removeItem('venturelens_auth_user');
               setUser(null);
@@ -103,7 +133,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     initAuth();
   }, []);
 
-  async function fetchOrCreateProfile(userId: string, email: string, fullName?: string) {
+  async function fetchOrCreateProfile(userId: string, email: string, fullName?: string, avatarUrl?: string) {
     if (isSupabaseConfigured && supabase && isUuid(userId)) {
       try {
         const { data, error } = await supabase
@@ -116,20 +146,32 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           setProfile(data as UserProfile);
           return;
         } else {
-          // Create profile record in Supabase
+          // Create profile record in Supabase only if one does not exist
           const newProfile: UserProfile = {
             id: userId,
             email,
             full_name: fullName || 'Founder',
+            avatar_url: avatarUrl || undefined,
             organization: 'Early Stage Venture',
             role: 'Founder',
             created_at: new Date().toISOString(),
             updated_at: new Date().toISOString(),
           };
-          const { error: upsertErr } = await supabase.from('profiles').upsert(newProfile);
-          if (!upsertErr) {
+          const { error: insertErr } = await supabase.from('profiles').insert(newProfile);
+          if (!insertErr) {
             setProfile(newProfile);
             return;
+          } else if (insertErr.code === '23505') {
+            // Duplicate key race condition - retrieve existing profile
+            const { data: existing } = await supabase
+              .from('profiles')
+              .select('*')
+              .eq('id', userId)
+              .single();
+            if (existing) {
+              setProfile(existing as UserProfile);
+              return;
+            }
           }
         }
       } catch (err) {
@@ -144,6 +186,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         id: userId,
         email,
         full_name: fullName || 'Founder',
+        avatar_url: avatarUrl || undefined,
         organization: 'Early Stage Venture',
         role: 'Founder',
         created_at: new Date().toISOString(),
@@ -187,6 +230,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           setUser(authUser);
           localStorage.setItem('venturelens_auth_user', JSON.stringify(authUser));
           await fetchOrCreateProfile(data.user.id, email, fullName);
+          notifyBackendAudit('signup', authUser.email, authUser.id, { fullName, organization });
         }
         return {};
       } else {
@@ -214,6 +258,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         localDb.saveProfile(newProfile);
         setUser(authUser);
         setProfile(newProfile);
+        notifyBackendAudit('signup', authUser.email, authUser.id, { fullName, organization, mode: 'local' });
         return {};
       }
     } catch (err: any) {
@@ -239,6 +284,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           setUser(authUser);
           localStorage.setItem('venturelens_auth_user', JSON.stringify(authUser));
           await fetchOrCreateProfile(data.user.id, email, data.user.user_metadata?.full_name);
+          notifyBackendAudit('login', authUser.email, authUser.id);
           return {};
         }
 
@@ -252,6 +298,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           setUser(demoUser);
           localStorage.setItem('venturelens_auth_user', JSON.stringify(demoUser));
           await fetchOrCreateProfile(demoUser.id, demoUser.email, 'Demo Founder');
+          notifyBackendAudit('login', demoUser.email, demoUser.id, { mode: 'demo' });
           return {};
         }
 
@@ -280,10 +327,48 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         localStorage.setItem('venturelens_auth_user', JSON.stringify(authUser));
         setUser(authUser);
         await fetchOrCreateProfile(authUser.id, authUser.email, authUser.user_metadata?.full_name);
+        notifyBackendAudit('login', authUser.email, authUser.id, { mode: 'local' });
         return {};
       }
     } catch (err: any) {
       return { error: err?.message || 'Failed to sign in.' };
+    }
+  };
+
+  // Google OAuth sign in
+  const signInWithGoogle = async () => {
+    try {
+      if (isSupabaseConfigured && supabase) {
+        const redirectTo = `${window.location.origin}/auth/callback`;
+        const { error } = await supabase.auth.signInWithOAuth({
+          provider: 'google',
+          options: {
+            redirectTo,
+            queryParams: {
+              access_type: 'offline',
+              prompt: 'consent',
+            },
+          },
+        });
+
+        if (error) {
+          if (error.message.includes('provider is not enabled') || error.message.includes('Unsupported provider')) {
+            return {
+              error:
+                'Google sign-in is not enabled yet in your Supabase project. Please enable Google in Supabase Dashboard -> Authentication -> Providers -> Google.',
+            };
+          }
+          return { error: error.message };
+        }
+        return {};
+      } else {
+        return {
+          error:
+            'Supabase is not configured yet. To use Google Sign-In, please configure VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY and enable the Google provider in your Supabase Dashboard.',
+        };
+      }
+    } catch (err: any) {
+      return { error: err?.message || 'Failed to initiate Google sign in.' };
     }
   };
 
@@ -379,6 +464,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         isConfiguredWithSupabase: isSupabaseConfigured,
         signUp,
         signIn,
+        signInWithGoogle,
         signOut,
         resetPassword,
         updatePassword,

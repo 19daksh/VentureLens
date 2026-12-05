@@ -260,7 +260,7 @@ function isMRSearchGroundingQuotaError(err: any): boolean {
       ).toISOString()}). Proceeding directly with structured synthesis mode.`
     );
   } else {
-    const candidateModels = ['gemini-3.1-flash-lite', 'gemini-flash-latest', 'gemini-3.8-flash'];
+    const candidateModels = ['gemini-3.5-flash', 'gemini-3.7-flash', 'gemini-3.1-flash-lite', 'gemini-flash-latest'];
     for (const modelName of candidateModels) {
       try {
         console.log(`[VentureLens Market Research] Calling ${modelName} with Google Search grounding...`);
@@ -305,7 +305,7 @@ function isMRSearchGroundingQuotaError(err: any): boolean {
   // 2. If search grounding was unavailable or not parseable, seamlessly fall back to structured research synthesis
   if (!parsed) {
     console.log('[VentureLens Market Research] Proceeding with structured market intelligence synthesis fallback...');
-    const fallbackModels = ['gemini-3.1-flash-lite', 'gemini-flash-latest', 'gemini-3.8-flash'];
+    const fallbackModels = ['gemini-3.5-flash', 'gemini-3.7-flash', 'gemini-3.1-flash-lite', 'gemini-flash-latest'];
     for (const modelName of fallbackModels) {
       try {
         console.log(`[VentureLens Market Research] Calling ${modelName} in structured JSON mode...`);

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { BackButton } from '../components/BackButton';
+import { TiltCard } from '../components/TiltCard';
 import {
   Target,
   TrendingUp,
@@ -128,32 +129,34 @@ export const FeaturesPage: React.FC = () => {
           {deepFeatures.map((feat, idx) => {
             const Icon = feat.icon;
             return (
-              <div
+              <TiltCard
                 key={idx}
-                className="bg-white dark:bg-slate-900 p-7 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs hover:border-indigo-300 dark:hover:border-indigo-500/60 transition-all flex flex-col justify-between"
+                className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-xl hover:border-indigo-300 dark:hover:border-indigo-500/60 transition-all flex flex-col justify-between"
               >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-700/60 flex items-center justify-center">
-                      <Icon className="w-5 h-5" />
+                <div className="p-7 h-full flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-700/60 flex items-center justify-center transition-transform group-hover:scale-110">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <span className="text-[11px] font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-900/40 border border-indigo-100 dark:border-indigo-700/60 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                        {feat.tag}
+                      </span>
                     </div>
-                    <span className="text-[11px] font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-900/40 border border-indigo-100 dark:border-indigo-700/60 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-                      {feat.tag}
-                    </span>
+                    <h3 className="text-lg font-bold text-slate-900 dark:text-white">{feat.title}</h3>
+                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">{feat.desc}</p>
                   </div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white">{feat.title}</h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">{feat.desc}</p>
-                </div>
 
-                <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 space-y-2.5">
-                  {feat.points.map((pt, pIdx) => (
-                    <div key={pIdx} className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-200">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400 shrink-0" />
-                      <span>{pt}</span>
-                    </div>
-                  ))}
+                  <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 space-y-2.5">
+                    {feat.points.map((pt, pIdx) => (
+                      <div key={pIdx} className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-200">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400 shrink-0" />
+                        <span>{pt}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              </TiltCard>
             );
           })}
         </div>

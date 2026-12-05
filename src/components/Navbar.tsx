@@ -126,16 +126,16 @@ export const Navbar: React.FC = () => {
                     key={link.path}
                     to={link.path}
                     id={`nav-link-${link.name.toLowerCase().replace(/\s+/g, '-')}`}
-                    className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+                    className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 ${
                       active
-                        ? 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 font-semibold'
+                        ? 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 font-semibold shadow-xs ring-1 ring-indigo-500/20'
                         : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
                     }`}
                   >
                     {Icon && <Icon className="w-4 h-4" />}
                     <span>{link.name}</span>
                     {link.badge && (
-                      <span className="bg-indigo-600 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">
+                      <span className="bg-indigo-600 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full animate-pulse">
                         {link.badge}
                       </span>
                     )}

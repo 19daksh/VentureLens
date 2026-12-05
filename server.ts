@@ -50,6 +50,7 @@ import {
   getCachedSwot,
   saveSwot,
 } from './server/swotService.ts';
+import { logAuditEventToGoogleSheets } from './server/sheetsAuditService.ts';
 
 // Load environment variables
 dotenv.config();
@@ -76,6 +77,32 @@ async function startServer() {
       timestamp: new Date().toISOString(),
       geminiConfigured: Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'MY_GEMINI_API_KEY'),
     });
+  });
+
+  // 1b. Backend-Only Google Sheets Operational Audit Logger
+  app.post('/api/audit/event', async (req, res) => {
+    try {
+      const { eventType, userEmail, userId, metadata } = req.body;
+      if (!eventType || !['signup', 'login', 'startup_submission'].includes(eventType)) {
+        return res.status(400).json({ success: false, error: 'Invalid or missing eventType parameter.' });
+      }
+
+      const result = await logAuditEventToGoogleSheets({
+        eventType,
+        userEmail,
+        userId,
+        metadata,
+      });
+
+      return res.status(200).json(result);
+    } catch (err: any) {
+      console.warn('[VentureLens AI] Non-fatal error in /api/audit/event:', err);
+      return res.status(200).json({
+        success: true,
+        logged: false,
+        message: 'Audit logging caught and gracefully degraded.',
+      });
+    }
   });
 
   // 2. Startup Idea Analysis endpoint
@@ -110,6 +137,20 @@ async function startServer() {
       });
 
       console.log(`[VentureLens AI] Analysis complete. Overall score: ${analysisResult.overall_score}/100, Verdict: ${analysisResult.verdict_type}`);
+
+      // Backend-only Google Sheets logging (non-blocking, fault-tolerant)
+      logAuditEventToGoogleSheets({
+        eventType: 'startup_submission',
+        userId,
+        metadata: {
+          title: title.trim(),
+          industry: industry.trim(),
+          overall_score: analysisResult.overall_score,
+          verdict_type: analysisResult.verdict_type,
+        },
+      }).catch((err) => {
+        console.warn('[VentureLens AI] Non-fatal Sheets audit log error on submission:', err);
+      });
 
       return res.status(200).json({
         success: true,
@@ -1303,11 +1344,33 @@ async function startServer() {
   const wss = new WebSocketServer({ server: httpServer, path: '/api/advisor/voice-ws' });
   setupVoiceAdvisorWebSocketServer(wss);
 
+  httpServer.on('error', (err: any) => {
+    if (err.code === 'EADDRINUSE') {
+      console.error(`[VentureLens AI] Port ${PORT} is currently in use. Retrying in 1 second...`);
+      setTimeout(() => {
+        httpServer.close();
+        httpServer.listen(PORT, '0.0.0.0');
+      }, 1000);
+    } else {
+      console.error('[VentureLens AI] Server error:', err);
+    }
+  });
+
   httpServer.listen(PORT, '0.0.0.0', () => {
     console.log(`[VentureLens AI] Server running on http://0.0.0.0:${PORT}`);
   });
 }
 
+// Global safety handlers to prevent unhandled background rejections from terminating the dev server
+process.on('uncaughtException', (err) => {
+  console.error('[VentureLens AI] Uncaught exception:', err);
+});
+
+process.on('unhandledRejection', (reason, promise) => {
+  console.error('[VentureLens AI] Unhandled rejection:', reason);
+});
+
 startServer().catch((err) => {
   console.error('[VentureLens AI] Fatal server startup error:', err);
 });
+

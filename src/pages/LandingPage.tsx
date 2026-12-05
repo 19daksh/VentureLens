@@ -4,213 +4,221 @@ import {
   TrendingUp,
   Target,
   Users,
-  Layers,
-  ShieldAlert,
   Rocket,
   CheckCircle2,
-  ChevronRight,
   Sparkles,
   DollarSign,
-  Cpu,
   ArrowRight,
   HelpCircle,
-  FileText,
+  ChevronDown,
   BarChart2,
-  Award,
+  Compass,
+  MessageSquareCode,
 } from 'lucide-react';
 import { ScoreBadge } from '../components/ScoreBadge';
+import { Hero3DVisualization } from '../components/Hero3DVisualization';
+import { TiltCard } from '../components/TiltCard';
+import { ProcessFlow } from '../components/ProcessFlow';
 
 export const LandingPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'market' | 'competitors' | 'economics' | 'mvp'>('market');
+  const [showAllFeatures, setShowAllFeatures] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const categories = [
     {
       icon: Target,
-      title: 'Problem & Demand Validation',
-      desc: 'Verify whether the target audience actively searches for solutions and suffers enough friction to pay.',
-      highlight: 'Problem severity & frequency matrix',
+      title: 'Problem & Demand',
+      desc: 'Check whether customers need your solution.',
+      highlight: 'Problem severity & friction',
     },
     {
       icon: TrendingUp,
-      title: 'TAM, SAM & SOM Market Sizing',
-      desc: 'Institutional-grade addressable market estimation with explicit calculation assumptions.',
-      highlight: 'Realistic growth CAGR benchmarks',
+      title: 'Market Sizing',
+      desc: 'Estimate your target market with clear assumptions.',
+      highlight: 'TAM, SAM & SOM estimates',
     },
     {
       icon: Users,
-      title: 'Competitor Moat Analysis',
-      desc: 'Uncover incumbent blindspots, pricing weaknesses, and defensible wedges.',
-      highlight: 'Differentiation opportunity battlecards',
+      title: 'Competitor Analysis',
+      desc: 'Compare alternatives and identify market gaps.',
+      highlight: 'Moats & market gaps',
     },
     {
       icon: DollarSign,
-      title: 'Business Model & Unit Economics',
-      desc: 'Target pricing strategies, gross margin projections, and sustainable customer acquisition ratios.',
-      highlight: 'LTV:CAC & payback period estimates',
+      title: 'Business Model',
+      desc: 'Explore pricing, costs, and unit economics.',
+      highlight: 'Pricing & margins',
     },
     {
-      icon: Cpu,
-      title: 'Technical Feasibility & Scalability',
-      desc: 'Identify architectural complexity, infrastructure dependencies, and API lockdown bottlenecks.',
-      highlight: 'Tech stack direction & failure modes',
+      icon: BarChart2,
+      title: 'Financial Projections',
+      desc: 'Estimate revenue, expenses, and runway.',
+      highlight: 'Runway & payback estimates',
     },
     {
-      icon: ShieldAlert,
-      title: 'Rigorous Risk Matrix',
-      desc: 'Pre-mortem assessment categorizing market, regulatory, execution, and technological vulnerabilities.',
-      highlight: 'Actionable mitigation strategies',
+      icon: Compass,
+      title: 'Market Research',
+      desc: 'Explore market trends and available evidence.',
+      highlight: 'Market signals & trends',
+    },
+    {
+      icon: MessageSquareCode,
+      title: 'AI Advisor',
+      desc: 'Get guidance based on your startup analysis.',
+      highlight: 'Interactive voice & text advisor',
     },
     {
       icon: Rocket,
-      title: 'Phased MVP Roadmap',
-      desc: 'Strictly isolate must-have core features from nice-to-haves to ship within 6–8 weeks.',
-      highlight: 'Phase-by-phase scope milestones',
-    },
-    {
-      icon: FileText,
-      title: 'Investor-Ready Executive Memo',
-      desc: 'Generate structured reports formatted for angel syndicates, venture capitalists, and co-founders.',
-      highlight: 'Exportable printable format',
+      title: 'MVP Roadmap',
+      desc: 'Turn your idea into actionable next steps.',
+      highlight: 'Actionable MVP scope',
     },
   ];
 
+  const displayedCategories = showAllFeatures ? categories : categories.slice(0, 4);
+
   const faqs = [
     {
-      q: 'How does VentureLens AI validate ideas differently from standard chatbots?',
-      a: 'Generic chatbots generate generic flattery. VentureLens AI executes institutional venture capital methodologies: breaking down TAM/SAM/SOM, interrogating customer willingness-to-pay, cataloging real competitor battlecards, modeling unit economics, and executing a pre-mortem risk assessment with actionable MVP scoping.',
+      q: 'How is VentureLens different from a chatbot?',
+      a: 'VentureLens organizes startup evaluation into market, competition, business model, technical feasibility, and risk analysis.',
     },
     {
-      q: 'Is my proprietary startup idea kept private and secure?',
-      a: 'Yes. All ideas and generated analyses are protected with strict database Row-Level Security (RLS). Only your authenticated account can read, edit, or view your venture data. Your inputs are never used to train public models.',
+      q: 'Is my startup idea private?',
+      a: 'Your saved data is protected by your account and database access policies.',
     },
     {
-      q: 'Can I compare multiple startup ideas head-to-head?',
-      a: 'Absolutely. VentureLens AI features a dedicated Multi-Idea Comparison tool where you can select 2 to 3 concepts and benchmark their problem severity, market opportunity, technical feasibility, and revenue potential on an overlay radar chart.',
+      q: 'Can I compare startup ideas?',
+      a: 'Yes. Compare up to three saved analyses side by side.',
     },
     {
-      q: 'Can I export the analysis to share with investors or co-founders?',
-      a: 'Yes. Every analysis comes with a dedicated Investor Memo View featuring executive summaries, radar score distributions, risk matrices, and one-click PDF print formatting.',
+      q: 'Can I export a report?',
+      a: 'Yes. Use the report page to review and print your analysis, where supported.',
     },
   ];
 
   return (
     <div className="flex flex-col min-h-screen">
-      {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden pt-16 pb-20 lg:pt-24 lg:pb-32 bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-900 text-white">
+      {/* 1. HERO SECTION WITH 3D INTELLIGENCE VISUALIZATION */}
+      <section className="relative overflow-hidden pt-12 pb-16 lg:pt-20 lg:pb-24 bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-900 text-white">
         {/* Subtle grid pattern background */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b15_1px,transparent_1px),linear-gradient(to_bottom,#1e293b15_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-400/20 text-indigo-300 text-xs font-semibold uppercase tracking-wider mb-6">
-            <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
-            AI-Powered Venture Capital Due Diligence
-          </div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="lg:grid lg:grid-cols-12 lg:gap-8 lg:items-center">
+            {/* Left Column: Headlines and Actions */}
+            <div className="lg:col-span-7 text-center lg:text-left">
+              <div className="inline-flex items-center gap-2 text-indigo-300 text-xs font-semibold uppercase tracking-wider mb-4">
+                <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
+                <span>AI Startup Due Diligence</span>
+              </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight font-['Space_Grotesk',sans-serif]">
-            Validate your startup idea <br className="hidden sm:inline" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-indigo-100 to-violet-300">
-              before you build it.
-            </span>
-          </h1>
+              <h1 className="text-4xl sm:text-5xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight text-white leading-tight font-['Space_Grotesk',sans-serif]">
+                Validate Your Startup Idea Before You Build.
+              </h1>
 
-          <p className="mt-6 text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto font-normal leading-relaxed">
-            Stop burning months building products nobody buys. VentureLens AI stress-tests your concept across market demand, competitive moats, unit economics, technical feasibility, and MVP roadmap in under 60 seconds.
-          </p>
+              <p className="mt-4 sm:mt-5 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                Evaluate market demand, competition, business potential, and your next steps with AI.
+              </p>
 
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              to="/new-analysis"
-              id="hero-btn-validate"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-indigo-500 hover:bg-indigo-600 text-white px-7 py-3.5 rounded-xl font-bold text-base shadow-lg shadow-indigo-500/25 transition-all hover:scale-[1.02]"
-            >
-              <span>Validate My Idea</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              to="/how-it-works"
-              id="hero-btn-how-it-works"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-800/80 hover:bg-slate-800 text-slate-200 border border-slate-700 px-7 py-3.5 rounded-xl font-semibold text-base transition-colors"
-            >
-              <span>See How It Works</span>
-            </Link>
-          </div>
+              <div className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                <Link
+                  to="/new-analysis"
+                  id="hero-btn-validate"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-indigo-500 hover:bg-indigo-600 text-white px-7 py-3.5 rounded-xl font-bold text-sm sm:text-base shadow-lg shadow-indigo-500/25 transition-all hover:scale-[1.02]"
+                >
+                  <span>Validate My Idea</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  to="/how-it-works"
+                  id="hero-btn-how-it-works"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-800/80 hover:bg-slate-800 text-slate-200 border border-slate-700 px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base transition-colors"
+                >
+                  <span>See How It Works</span>
+                </Link>
+              </div>
 
-          {/* Quick proof metrics */}
-          <div className="mt-14 pt-10 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
-            <div>
-              <p className="text-2xl sm:text-3xl font-extrabold text-white">10-Point</p>
-              <p className="text-xs text-slate-300 mt-1 font-medium">Evaluation Framework</p>
+              {/* Quick proof metrics */}
+              <div className="mt-10 pt-6 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center lg:text-left">
+                <div>
+                  <p className="text-2xl font-extrabold text-white">10-Point</p>
+                  <p className="text-xs text-slate-400 mt-0.5">Evaluation framework</p>
+                </div>
+                <div>
+                  <p className="text-2xl font-extrabold text-indigo-300">&lt; 45s</p>
+                  <p className="text-xs text-slate-400 mt-0.5">Fast AI analysis</p>
+                </div>
+                <div>
+                  <p className="text-2xl font-extrabold text-white">TAM / SAM</p>
+                  <p className="text-xs text-slate-400 mt-0.5">Market sizing</p>
+                </div>
+                <div>
+                  <p className="text-2xl font-extrabold text-emerald-400">Private</p>
+                  <p className="text-xs text-slate-400 mt-0.5">User-isolated data</p>
+                </div>
+              </div>
             </div>
-            <div>
-              <p className="text-2xl sm:text-3xl font-extrabold text-indigo-300">&lt; 45 Sec</p>
-              <p className="text-xs text-slate-300 mt-1 font-medium">Deep Gemini Analysis</p>
-            </div>
-            <div>
-              <p className="text-2xl sm:text-3xl font-extrabold text-white">TAM / SAM</p>
-              <p className="text-xs text-slate-300 mt-1 font-medium">Transparent Sizing</p>
-            </div>
-            <div>
-              <p className="text-2xl sm:text-3xl font-extrabold text-emerald-400">100% RLS</p>
-              <p className="text-xs text-slate-300 mt-1 font-medium">Isolated User Storage</p>
+
+            {/* Right Column: 3D Visualization */}
+            <div className="lg:col-span-5 mt-10 lg:mt-0 flex items-center justify-center">
+              <Hero3DVisualization />
             </div>
           </div>
         </div>
       </section>
 
       {/* 2. INTERACTIVE SAMPLE INSIGHT PREVIEW */}
-      <section className="py-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 transition-colors">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/80 px-3 py-1 rounded-full">
-              Live Analysis Sample
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-3 font-['Space_Grotesk',sans-serif]">
-              Inspect a real validation report generated by VentureLens
+      <section className="py-14 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 transition-colors">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <p className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+              Sample Report
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1.5 font-['Space_Grotesk',sans-serif]">
+              Inspect a real validation report
             </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-300 mt-2">
-              See the depth, benchmarks, and actionable rigor delivered for every concept submitted.
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5">
+              Explore the depth and metrics generated for every concept.
             </p>
           </div>
 
-          <div className="bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 sm:p-8 shadow-sm">
+          <div className="bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700 p-5 sm:p-7 shadow-xs">
             {/* Header of sample card */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-700">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-700">
               <div>
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300">
-                    CleanTech & Logistics
-                  </span>
-                  <span className="text-xs text-slate-500 dark:text-slate-300">Commercial EV Fleet</span>
+                <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                  <span className="font-semibold text-indigo-600 dark:text-indigo-400">CleanTech</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Commercial EV Fleet</span>
                 </div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white mt-1">
-                  FleetPulse - Predictive Fleet Battery Management
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-1">
+                  FleetPulse — Battery Fleet Management
                 </h3>
               </div>
 
               <div className="flex items-center gap-3">
                 <div className="text-right hidden sm:block">
-                  <span className="text-xs font-semibold text-slate-500 dark:text-slate-300 uppercase tracking-wide block">
-                    Validation Verdict
-                  </span>
-                  <span className="text-sm font-bold text-emerald-600 dark:text-emerald-400">Strong Build Signal</span>
+                  <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wide block">Verdict</span>
+                  <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">Strong Build Signal</span>
                 </div>
                 <ScoreBadge score={87} size="lg" />
               </div>
             </div>
 
-            {/* Interactive sample tabs */}
-            <div className="flex items-center gap-2 mt-6 overflow-x-auto pb-2 border-b border-slate-200 dark:border-slate-700">
+            {/* Interactive sample tabs - Progressive disclosure */}
+            <div className="flex items-center gap-2 mt-5 overflow-x-auto pb-2 border-b border-slate-200 dark:border-slate-700">
               {[
-                { id: 'market', label: 'Market Sizing & Demand' },
-                { id: 'competitors', label: 'Competitor Moat' },
+                { id: 'market', label: 'Market Sizing' },
+                { id: 'competitors', label: 'Competition' },
                 { id: 'economics', label: 'Unit Economics' },
                 { id: 'mvp', label: 'MVP Roadmap' },
               ].map(tab => (
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id as any)}
-                  className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors whitespace-nowrap ${
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap ${
                     activeTab === tab.id
                       ? 'bg-indigo-600 text-white shadow-xs'
                       : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700'
@@ -222,73 +230,71 @@ export const LandingPage: React.FC = () => {
             </div>
 
             {/* Tab content */}
-            <div className="pt-6">
+            <div className="pt-5">
               {activeTab === 'market' && (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  <div className="bg-white dark:bg-slate-800/90 p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-xs">
-                    <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Addressable Market</p>
-                    <p className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">$18.4 Billion</p>
-                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-2">Global commercial fleet telematics and depot charging market by 2030.</p>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="bg-white dark:bg-slate-800/90 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+                    <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Total Addressable (TAM)</p>
+                    <p className="text-xl font-extrabold text-slate-900 dark:text-white mt-1">$18.4B</p>
+                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">Global commercial fleet telematics by 2030.</p>
                   </div>
-                  <div className="bg-white dark:bg-slate-800/90 p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-xs">
-                    <p className="text-xs font-bold text-indigo-700 dark:text-indigo-300 uppercase tracking-wider">Serviceable Addressable</p>
-                    <p className="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1">$3.8 Billion</p>
-                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-2">Class 3-6 commercial delivery van fleets in North America & Western Europe.</p>
+                  <div className="bg-white dark:bg-slate-800/90 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+                    <p className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">Serviceable (SAM)</p>
+                    <p className="text-xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1">$3.8B</p>
+                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">Commercial delivery van fleets in NA & EU.</p>
                   </div>
-                  <div className="bg-white dark:bg-slate-800/90 p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-xs">
-                    <p className="text-xs font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider">Early Obtainable (Year 1-3)</p>
-                    <p className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">$210 Million</p>
-                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-2">Amazon DSP contractors and municipal express logistics depots.</p>
+                  <div className="bg-white dark:bg-slate-800/90 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+                    <p className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">Obtainable (SOM)</p>
+                    <p className="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">$210M</p>
+                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">DSP contractors and express logistics depots.</p>
                   </div>
                 </div>
               )}
 
               {activeTab === 'competitors' && (
-                <div className="space-y-4">
-                  <div className="bg-white dark:bg-slate-800/90 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
-                    <div className="flex items-center justify-between">
-                      <h4 className="text-sm font-bold text-slate-900 dark:text-white">Incumbent: Geotab & Samsara</h4>
-                      <span className="text-xs font-semibold px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300">Market Leader</span>
-                    </div>
-                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
-                      Strong telematics and ELD tracking, but shallow electrochemical battery health models and no dynamic depot charging grid arbitration.
-                    </p>
-                    <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-300 mt-2">
-                      Strategic Wedge: Build as an app extension inside the Samsara Marketplace rather than replacing their hardware.
-                    </p>
+                <div className="bg-white dark:bg-slate-800/90 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+                  <div className="flex items-center justify-between">
+                    <h4 className="text-xs font-bold text-slate-900 dark:text-white">Incumbents: Geotab & Samsara</h4>
+                    <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Market Leaders</span>
                   </div>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+                    Strong telematics, but lack deep battery degradation models and depot tariff optimization.
+                  </p>
+                  <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-300 mt-2">
+                    Recommended Wedge: Partner via marketplace integration rather than replacing telematics hardware.
+                  </p>
                 </div>
               )}
 
               {activeTab === 'economics' && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="bg-white dark:bg-slate-800/90 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
-                    <p className="text-xs font-bold text-slate-500 dark:text-slate-300">Recommended Model</p>
-                    <p className="text-base font-bold text-slate-900 dark:text-white mt-1">$99 - $149 / vehicle / month</p>
-                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-2">High-retention B2B SaaS with zero churn once wired to depot chargers.</p>
+                    <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Pricing Model</p>
+                    <p className="text-base font-bold text-slate-900 dark:text-white mt-1">$99–$149 / vehicle / mo</p>
+                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">Predictable B2B SaaS tied to depot charger scale.</p>
                   </div>
                   <div className="bg-white dark:bg-slate-800/90 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
-                    <p className="text-xs font-bold text-slate-500 dark:text-slate-300">LTV : CAC Target</p>
+                    <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Target LTV : CAC</p>
                     <p className="text-base font-bold text-emerald-600 dark:text-emerald-400 mt-1">6.2 : 1 Ratio</p>
-                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-2">Payback period under 5 months based on direct downtime cost savings.</p>
+                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">Sub-5-month payback based on saved downtime.</p>
                   </div>
                 </div>
               )}
 
               {activeTab === 'mvp' && (
-                <div className="space-y-3">
-                  <div className="p-3.5 bg-white dark:bg-slate-800/90 rounded-lg border border-slate-200 dark:border-slate-700 flex items-start gap-3">
+                <div className="space-y-2.5">
+                  <div className="p-3 bg-white dark:bg-slate-800/90 rounded-lg border border-slate-200 dark:border-slate-700 flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
                     <div>
-                      <span className="text-xs font-bold text-slate-900 dark:text-white">Phase 1 (Week 1–6): Telemetry Core & Battery Health Score</span>
-                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Ingest OBD-II CAN-bus packets and benchmark battery state-of-health variance on 20 pilot delivery vans.</p>
+                      <span className="text-xs font-bold text-slate-900 dark:text-white">Phase 1 (Weeks 1–6): Core Telemetry & Battery Health</span>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Ingest CAN-bus packets and benchmark health scores across pilot delivery vans.</p>
                     </div>
                   </div>
-                  <div className="p-3.5 bg-white dark:bg-slate-800/90 rounded-lg border border-slate-200 dark:border-slate-700 flex items-start gap-3">
+                  <div className="p-3 bg-white dark:bg-slate-800/90 rounded-lg border border-slate-200 dark:border-slate-700 flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
                     <div>
-                      <span className="text-xs font-bold text-slate-900 dark:text-white">Phase 2 (Week 7–12): Automated Peak Tariff Avoidance</span>
-                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Connect OpenADR protocol to schedule overnight depot charging away from 4 PM–9 PM utility surge rates.</p>
+                      <span className="text-xs font-bold text-slate-900 dark:text-white">Phase 2 (Weeks 7–12): Automated Peak Tariff Avoidance</span>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Schedule depot charging during off-peak windows to reduce power costs.</p>
                     </div>
                   </div>
                 </div>
@@ -298,215 +304,184 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* 3. HOW IT WORKS */}
-      <section className="py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 transition-colors">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 bg-indigo-100/60 dark:bg-indigo-950/80 px-3 py-1 rounded-full">
-              Seamless Workflow
-            </span>
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-white mt-3 font-['Space_Grotesk',sans-serif]">
-              How VentureLens AI validates your startup in 4 steps
+      {/* 3. HOW IT WORKS WITH ANIMATED PROCESS FLOW */}
+      <section className="py-16 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 transition-colors">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-xl mx-auto mb-10">
+            <p className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+              Workflow
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1.5 font-['Space_Grotesk',sans-serif]">
+              How It Works
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div className="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs relative">
-              <span className="text-3xl font-black text-indigo-100 dark:text-slate-800 absolute top-4 right-4">01</span>
-              <div className="w-10 h-10 rounded-lg bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-700/60 flex items-center justify-center font-bold text-sm mb-4">
-                1
-              </div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">Input Concept</h3>
-              <p className="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
-                Enter your startup title, target buyer, industry, core problem, and any known pilot details.
-              </p>
-            </div>
-
-            <div className="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs relative">
-              <span className="text-3xl font-black text-indigo-100 dark:text-slate-800 absolute top-4 right-4">02</span>
-              <div className="w-10 h-10 rounded-lg bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-700/60 flex items-center justify-center font-bold text-sm mb-4">
-                2
-              </div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">Gemini Server Analysis</h3>
-              <p className="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
-                Our secure backend evaluates market size, competitor alternatives, unit economics, and architectural risks.
-              </p>
-            </div>
-
-            <div className="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs relative">
-              <span className="text-3xl font-black text-indigo-100 dark:text-slate-800 absolute top-4 right-4">03</span>
-              <div className="w-10 h-10 rounded-lg bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-700/60 flex items-center justify-center font-bold text-sm mb-4">
-                3
-              </div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">Interactive Dashboard</h3>
-              <p className="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
-                Review scores, radar distributions, competitive battlecards, and an actionable must-have MVP roadmap.
-              </p>
-            </div>
-
-            <div className="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs relative">
-              <span className="text-3xl font-black text-indigo-100 dark:text-slate-800 absolute top-4 right-4">04</span>
-              <div className="w-10 h-10 rounded-lg bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-700/60 flex items-center justify-center font-bold text-sm mb-4">
-                4
-              </div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">Compare & Share</h3>
-              <p className="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
-                Benchmark multiple ideas side-by-side or export an investor-ready executive report for partners and backers.
-              </p>
-            </div>
-          </div>
+          <ProcessFlow />
         </div>
       </section>
 
-      {/* 4. KEY EVALUATION CATEGORIES */}
-      <section className="py-20 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 transition-colors">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/80 px-3 py-1 rounded-full">
-              Comprehensive Coverage
-            </span>
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-white mt-3 font-['Space_Grotesk',sans-serif]">
-              Rigorous 360° Startup Evaluation
-            </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-300 mt-2">
-              Every analysis interrogates 8 mission-critical pillars before you spend time or money building.
+      {/* 4. KEY EVALUATION CATEGORIES WITH 3D TILT CARDS */}
+      <section className="py-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 transition-colors">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-xl mx-auto mb-10">
+            <p className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+              Features
             </p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1.5 font-['Space_Grotesk',sans-serif]">
+              Startup Evaluation Pillars
+            </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {categories.map((cat, idx) => {
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {displayedCategories.map((cat, idx) => {
               const Icon = cat.icon;
               return (
-                <div
+                <TiltCard
                   key={idx}
-                  className="p-6 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/70 hover:bg-white dark:hover:bg-slate-800 hover:border-indigo-200 dark:hover:border-indigo-500/40 transition-all shadow-xs group"
+                  className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/70 hover:bg-white dark:hover:bg-slate-800 hover:border-indigo-300 dark:hover:border-indigo-500/40 shadow-xs hover:shadow-lg transition-all"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-700/60 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
-                    <Icon className="w-5 h-5" />
+                  <div className="p-5 h-full flex flex-col justify-between">
+                    <div>
+                      <div className="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 flex items-center justify-center mb-3 transition-transform group-hover:scale-110 duration-200">
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <h3 className="text-sm font-bold text-slate-900 dark:text-white">{cat.title}</h3>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">{cat.desc}</p>
+                    </div>
+                    <div className="mt-3 pt-2.5 border-t border-slate-200 dark:border-slate-700/80 text-[11px] font-medium text-indigo-600 dark:text-indigo-300">
+                      <span>{cat.highlight}</span>
+                    </div>
                   </div>
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">{cat.title}</h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">{cat.desc}</p>
-                  <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700/80 flex items-center gap-1.5 text-[11px] font-semibold text-indigo-600 dark:text-indigo-300">
-                    <span>{cat.highlight}</span>
-                  </div>
-                </div>
+                </TiltCard>
               );
             })}
+          </div>
+
+          {/* Progressive disclosure toggle */}
+          <div className="mt-8 text-center">
+            <button
+              type="button"
+              onClick={() => setShowAllFeatures(!showAllFeatures)}
+              className="inline-flex items-center gap-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors shadow-xs"
+            >
+              <span>{showAllFeatures ? 'Show fewer features' : 'Explore all 8 validation features'}</span>
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showAllFeatures ? 'rotate-180' : ''}`} />
+            </button>
           </div>
         </div>
       </section>
 
       {/* 5. PRICING PREVIEW */}
-      <section className="py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 transition-colors">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 bg-indigo-100/60 dark:bg-indigo-950/80 px-3 py-1 rounded-full">
-              Simple Transparent Pricing
-            </span>
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-white mt-3 font-['Space_Grotesk',sans-serif]">
-              Invest in validation, not rework
+      <section className="py-16 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 transition-colors">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-xl mx-auto mb-12">
+            <p className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+              Pricing
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1.5 font-['Space_Grotesk',sans-serif]">
+              Simple, Transparent Plans
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Free */}
-            <div className="bg-white dark:bg-slate-900 p-7 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col transition-colors">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300">Explorer</span>
-              <div className="mt-3 flex items-baseline gap-1">
-                <span className="text-4xl font-extrabold text-slate-900 dark:text-white">$0</span>
-                <span className="text-xs text-slate-500 dark:text-slate-300">/ forever</span>
+            <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col transition-colors">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Explorer</span>
+              <div className="mt-2.5 flex items-baseline gap-1">
+                <span className="text-3xl font-extrabold text-slate-900 dark:text-white">$0</span>
+                <span className="text-xs text-slate-500">/ forever</span>
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-300 mt-2">Test your initial concepts with foundational validation.</p>
+              <p className="text-xs text-slate-600 dark:text-slate-300 mt-1.5">For initial validation.</p>
 
-              <ul className="mt-6 space-y-2.5 text-xs text-slate-600 dark:text-slate-300 flex-1">
+              <ul className="mt-5 space-y-2 text-xs text-slate-600 dark:text-slate-300 flex-1">
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
                   <span>3 Startup Idea Validations</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                  <span>Overall Validation Score & Verdict</span>
+                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                  <span>Overall Score & Verdict</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
                   <span>Problem & Market Sizing</span>
                 </li>
               </ul>
 
               <Link
                 to="/signup"
-                className="mt-8 block text-center py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                className="mt-6 block text-center py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
               >
                 Get Started Free
               </Link>
             </div>
 
             {/* Founder Pro (Featured) */}
-            <div className="bg-gradient-to-b from-indigo-900 to-slate-900 text-white p-7 rounded-2xl border border-indigo-500 shadow-xl flex flex-col relative scale-105">
-              <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-indigo-500 text-white text-[10px] font-extrabold uppercase px-3 py-1 rounded-full tracking-wider shadow-sm">
+            <div className="bg-gradient-to-b from-indigo-900 to-slate-900 text-white p-6 rounded-2xl border border-indigo-500 shadow-lg flex flex-col relative sm:-translate-y-1">
+              <span className="text-[10px] font-extrabold uppercase text-indigo-300 tracking-wider">
                 Most Popular
               </span>
-              <span className="text-xs font-bold uppercase tracking-wider text-indigo-300">Founder Pro</span>
-              <div className="mt-3 flex items-baseline gap-1">
-                <span className="text-4xl font-extrabold text-white">$29</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-white mt-1">Founder Pro</span>
+              <div className="mt-2.5 flex items-baseline gap-1">
+                <span className="text-3xl font-extrabold text-white">$29</span>
                 <span className="text-xs text-indigo-200">/ month</span>
               </div>
-              <p className="text-xs text-slate-300 mt-2">For active builders validating multiple ventures per year.</p>
+              <p className="text-xs text-slate-300 mt-1.5">For active founders and builders.</p>
 
-              <ul className="mt-6 space-y-2.5 text-xs text-slate-200 flex-1">
+              <ul className="mt-5 space-y-2 text-xs text-slate-200 flex-1">
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-400" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
                   <span>Unlimited Idea Validations</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-400" />
-                  <span>Deep Competitor Battlecards & Moat</span>
+                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+                  <span>Competitor Battlecards & Moats</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-400" />
-                  <span>Multi-Idea Radar Comparison</span>
+                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+                  <span>Multi-Idea Comparison</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-400" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
                   <span>Investor Report & PDF Exports</span>
                 </li>
               </ul>
 
               <Link
                 to="/signup"
-                className="mt-8 block text-center py-2.5 rounded-lg bg-indigo-500 hover:bg-indigo-600 text-xs font-bold text-white shadow-md transition-colors"
+                className="mt-6 block text-center py-2.5 rounded-lg bg-indigo-500 hover:bg-indigo-600 text-xs font-bold text-white shadow-md transition-colors"
               >
-                Start Free 7-Day Trial
+                Start 7-Day Trial
               </Link>
             </div>
 
             {/* Studio */}
-            <div className="bg-white dark:bg-slate-900 p-7 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col transition-colors">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300">Venture Studio</span>
-              <div className="mt-3 flex items-baseline gap-1">
-                <span className="text-4xl font-extrabold text-slate-900 dark:text-white">$99</span>
-                <span className="text-xs text-slate-500 dark:text-slate-300">/ month</span>
+            <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col transition-colors">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Venture Studio</span>
+              <div className="mt-2.5 flex items-baseline gap-1">
+                <span className="text-3xl font-extrabold text-slate-900 dark:text-white">$99</span>
+                <span className="text-xs text-slate-500">/ month</span>
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-300 mt-2">For incubators, accelerators, and startup studios.</p>
+              <p className="text-xs text-slate-600 dark:text-slate-300 mt-1.5">For accelerators and studios.</p>
 
-              <ul className="mt-6 space-y-2.5 text-xs text-slate-600 dark:text-slate-300 flex-1">
+              <ul className="mt-5 space-y-2 text-xs text-slate-600 dark:text-slate-300 flex-1">
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                  <span>Unlimited Team Workspaces</span>
+                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                  <span>Team Workspaces</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                  <span>Portfolio Sourcing Batch Runs</span>
+                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                  <span>Portfolio Batch Runs</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                  <span>Direct Supabase Database Sync</span>
+                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                  <span>Direct Supabase Sync</span>
                 </li>
               </ul>
 
               <Link
                 to="/pricing"
-                className="mt-8 block text-center py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                className="mt-6 block text-center py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
               >
                 Learn More
               </Link>
@@ -515,55 +490,76 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* 6. FAQ SECTION */}
-      <section className="py-20 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 transition-colors">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-14">
-            <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/80 px-3 py-1 rounded-full">
+      {/* 6. FAQ SECTION - Accordion Progressive Disclosure */}
+      <section className="py-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 transition-colors">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <p className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+              FAQ
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1.5 font-['Space_Grotesk',sans-serif]">
               Frequently Asked Questions
-            </span>
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-white mt-3 font-['Space_Grotesk',sans-serif]">
-              Everything you need to know about VentureLens AI
             </h2>
           </div>
 
-          <div className="space-y-4">
-            {faqs.map((faq, idx) => (
-              <div key={idx} className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40">
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <HelpCircle className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                  <span>{faq.q}</span>
-                </h3>
-                <p className="text-xs text-slate-600 dark:text-slate-300 mt-2.5 pl-6 leading-relaxed">
-                  {faq.a}
-                </p>
-              </div>
-            ))}
+          <div className="space-y-3">
+            {faqs.map((faq, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div
+                  key={idx}
+                  className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 transition-colors overflow-hidden"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    className="w-full p-4 sm:p-5 flex items-center justify-between text-left gap-4 hover:bg-slate-100/50 dark:hover:bg-slate-800/60 transition-colors"
+                  >
+                    <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                      <HelpCircle className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                      <span>{faq.q}</span>
+                    </span>
+                    <ChevronDown
+                      className={`w-4 h-4 text-slate-400 dark:text-slate-500 transition-transform shrink-0 ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-0">
+                      <p className="text-xs text-slate-600 dark:text-slate-300 pl-6 leading-relaxed border-t border-slate-100 dark:border-slate-700/50 pt-3">
+                        {faq.a}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* 7. FINAL CTA */}
-      <section className="py-20 bg-gradient-to-tr from-indigo-950 via-slate-900 to-indigo-900 text-white text-center">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-['Space_Grotesk',sans-serif]">
-            Ready to test your concept with venture capital rigor?
+      <section className="py-16 bg-gradient-to-tr from-indigo-950 via-slate-900 to-indigo-900 text-white text-center">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight font-['Space_Grotesk',sans-serif]">
+            Ready to Validate Your Startup Idea?
           </h2>
-          <p className="mt-4 text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">
+          <p className="mt-3 text-slate-300 text-xs sm:text-sm max-w-xl mx-auto">
             Get an objective breakdown of demand, competitors, market opportunity, and a phased MVP roadmap in minutes.
           </p>
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3.5">
             <Link
               to="/new-analysis"
               id="cta-btn-start"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-indigo-500 hover:bg-indigo-600 text-white px-8 py-3.5 rounded-xl font-bold text-sm shadow-lg shadow-indigo-500/25 transition-all hover:scale-105"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-indigo-500 hover:bg-indigo-600 text-white px-7 py-3 rounded-xl font-bold text-sm shadow-lg shadow-indigo-500/25 transition-all hover:scale-[1.02]"
             >
-              <span>Validate My Startup Idea</span>
+              <span>Validate My Idea</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               to="/signup"
-              className="w-full sm:w-auto inline-flex items-center justify-center text-slate-300 hover:text-white px-6 py-3.5 text-sm font-semibold"
+              className="w-full sm:w-auto inline-flex items-center justify-center text-slate-300 hover:text-white px-5 py-3 text-sm font-semibold"
             >
               Create Free Account
             </Link>

@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useAnalysis } from '../context/AnalysisContext';
 import { ScoreBadge } from '../components/ScoreBadge';
+import { AnimatedMetricNumber } from '../components/AnimatedMetricNumber';
 import { IdeaHealthScore } from '../components/IdeaHealthScore';
 import { IdeaHealthMiniBadge } from '../components/IdeaHealthMiniBadge';
 import {
@@ -137,39 +138,48 @@ export const DashboardPage: React.FC = () => {
 
         {/* Metric Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 my-8">
-          <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs transition-colors">
+          <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-lg hover:border-slate-300 dark:hover:border-slate-700 hover:-translate-y-1 transition-all duration-300">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Evaluated</span>
               <Layers className="w-4 h-4 text-slate-400 dark:text-slate-400" />
             </div>
-            <p className="text-3xl font-extrabold text-slate-900 dark:text-white mt-2">{metrics.total}</p>
+            <p className="text-3xl font-extrabold text-slate-900 dark:text-white mt-2">
+              <AnimatedMetricNumber value={metrics.total} />
+            </p>
             <p className="text-[11px] text-slate-500 dark:text-slate-300 mt-1">Startup concepts tested</p>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs transition-colors">
+          <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-lg hover:shadow-indigo-500/10 hover:border-indigo-300 dark:hover:border-indigo-500/40 hover:-translate-y-1 transition-all duration-300">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Average Score</span>
               <TrendingUp className="w-4 h-4 text-indigo-500 dark:text-indigo-400" />
             </div>
-            <p className="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-2">{metrics.avgScore}<span className="text-sm font-bold text-slate-500 dark:text-slate-300 ml-0.5">/100</span></p>
+            <p className="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-2">
+              <AnimatedMetricNumber value={metrics.avgScore} />
+              <span className="text-sm font-bold text-slate-500 dark:text-slate-300 ml-0.5">/100</span>
+            </p>
             <p className="text-[11px] text-slate-500 dark:text-slate-300 mt-1">Portfolio viability index</p>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs transition-colors">
+          <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-lg hover:shadow-emerald-500/10 hover:border-emerald-300 dark:hover:border-emerald-500/40 hover:-translate-y-1 transition-all duration-300">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Strong Signals</span>
               <Award className="w-4 h-4 text-emerald-500 dark:text-emerald-400" />
             </div>
-            <p className="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-2">{metrics.strongBuilds}</p>
+            <p className="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-2">
+              <AnimatedMetricNumber value={metrics.strongBuilds} />
+            </p>
             <p className="text-[11px] text-slate-500 dark:text-slate-300 mt-1">Score ≥ 80 (High conviction)</p>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs transition-colors">
+          <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-lg hover:shadow-amber-500/10 hover:border-amber-300 dark:hover:border-amber-500/40 hover:-translate-y-1 transition-all duration-300">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Pivots Advised</span>
               <AlertTriangle className="w-4 h-4 text-amber-500 dark:text-amber-400" />
             </div>
-            <p className="text-3xl font-extrabold text-amber-600 dark:text-amber-400 mt-2">{metrics.pivots}</p>
+            <p className="text-3xl font-extrabold text-amber-600 dark:text-amber-400 mt-2">
+              <AnimatedMetricNumber value={metrics.pivots} />
+            </p>
             <p className="text-[11px] text-slate-500 dark:text-slate-300 mt-1">Score &lt; 60 (Requires pivot)</p>
           </div>
         </div>
@@ -316,10 +326,10 @@ export const DashboardPage: React.FC = () => {
                   key={item.id}
                   id={`idea-card-${item.id}`}
                   onClick={() => navigate(`/analysis/${item.id}`, { state: { from: '/dashboard' } })}
-                  className={`bg-white dark:bg-slate-900 rounded-2xl border transition-all p-6 shadow-xs hover:shadow-md cursor-pointer flex flex-col justify-between group ${
+                  className={`bg-white dark:bg-slate-900 rounded-2xl border transition-all duration-300 p-6 shadow-xs hover:shadow-xl hover:-translate-y-1.5 cursor-pointer flex flex-col justify-between group ${
                     isSelectedForCompare
-                      ? 'border-indigo-500 dark:border-indigo-400 ring-2 ring-indigo-500/20'
-                      : 'border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-500/50'
+                      ? 'border-indigo-500 dark:border-indigo-400 ring-2 ring-indigo-500/20 shadow-indigo-500/10'
+                      : 'border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-500/50 hover:shadow-indigo-500/10'
                   }`}
                 >
                   <div>

@@ -7,6 +7,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { VentureLensAdvisor } from './components/Chatbot/VentureLensAdvisor';
+import { RouteTransitionWrapper } from './components/RouteTransitionWrapper';
 
 // Public Pages
 import { LandingPage } from './pages/LandingPage';
@@ -17,6 +18,7 @@ import { AboutPage } from './pages/AboutPage';
 import { LoginPage } from './pages/LoginPage';
 import { SignupPage } from './pages/SignupPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
+import { AuthCallbackPage } from './pages/AuthCallbackPage';
 
 // Authenticated Pages
 import { DashboardPage } from './pages/DashboardPage';
@@ -38,8 +40,9 @@ export default function App() {
           <AnalysisProvider>
             <div className="flex flex-col min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-['Plus_Jakarta_Sans',sans-serif] transition-colors duration-200">
               <Navbar />
-              <main className="flex-1">
-                <Routes>
+              <main className="flex-1 flex flex-col">
+                <RouteTransitionWrapper>
+                  <Routes>
                 {/* Public Marketing & Information Routes */}
                 <Route path="/" element={<LandingPage />} />
                 <Route path="/features" element={<FeaturesPage />} />
@@ -49,6 +52,7 @@ export default function App() {
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/signup" element={<SignupPage />} />
                 <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+                <Route path="/auth/callback" element={<AuthCallbackPage />} />
                 <Route path="/share/:token" element={<SharedReportPage />} />
                 <Route path="/shared/:token" element={<SharedReportPage />} />
 
@@ -129,7 +133,8 @@ export default function App() {
                 {/* 404 Fallback */}
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
-            </main>
+            </RouteTransitionWrapper>
+          </main>
             <Footer />
             <VentureLensAdvisor />
           </div>

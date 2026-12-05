@@ -365,7 +365,7 @@ function isSearchGroundingQuotaError(err: any): boolean {
       ).toISOString()}). Proceeding directly with structured synthesis mode.`
     );
   } else {
-    const candidateModels = ['gemini-3.1-flash-lite', 'gemini-flash-latest', 'gemini-3.8-flash'];
+    const candidateModels = ['gemini-3.5-flash', 'gemini-3.7-flash', 'gemini-3.1-flash-lite', 'gemini-flash-latest'];
     for (const modelName of candidateModels) {
       try {
         console.log(`[VentureLens Competitor Intelligence] Calling ${modelName} with Google Search grounding...`);
@@ -410,7 +410,7 @@ function isSearchGroundingQuotaError(err: any): boolean {
   // 2. If search grounding was unavailable or not parseable, seamlessly fall back to structured synthesis
   if (!parsed) {
     console.log('[VentureLens Competitor Intelligence] Proceeding with structured competitor intelligence synthesis fallback...');
-    const fallbackModels = ['gemini-3.1-flash-lite', 'gemini-flash-latest', 'gemini-3.8-flash'];
+    const fallbackModels = ['gemini-3.5-flash', 'gemini-3.7-flash', 'gemini-3.1-flash-lite', 'gemini-flash-latest'];
     for (const modelName of fallbackModels) {
       try {
         console.log(`[VentureLens Competitor Intelligence] Calling ${modelName} in structured JSON mode...`);

@@ -186,9 +186,22 @@ export function setupVoiceAdvisorWebSocketServer(wss: WebSocketServer) {
           }
           // Handle spoken text query (e.g. initial greeting or clickable suggestion chip)
           else if (parsed.type === 'text' && parsed.text) {
-            geminiSession.sendRealtimeInput({
-              text: parsed.text,
-            });
+            try {
+              geminiSession.sendClientContent({
+                turns: [
+                  {
+                    role: 'user',
+                    parts: [{ text: parsed.text }],
+                  },
+                ],
+                turnComplete: true,
+              });
+            } catch (textErr) {
+              console.warn('[Voice Advisor WS] Error sending clientContent, falling back to realtime input:', textErr);
+              geminiSession.sendRealtimeInput({
+                text: parsed.text,
+              });
+            }
           }
           // Handle legacy/alternate realtime_input payload
           else if (parsed.type === 'realtime_input') {
