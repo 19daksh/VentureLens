@@ -64,6 +64,7 @@ import {
 import { generateDefaultAssumptions } from '../../utils/defaultFinancialAssumptions';
 import { useAuth } from '../../context/AuthContext';
 import { useAnalysis } from '../../context/AnalysisContext';
+import { getApiUrl } from '../../lib/apiConfig';
 
 interface FinancialProjectionTabProps {
   idea: StartupIdea;
@@ -103,6 +104,7 @@ export const FinancialProjectionTab: React.FC<FinancialProjectionTabProps> = ({ 
   );
   const [isGeneratingAi, setIsGeneratingAi] = useState<boolean>(false);
   const [isSuggestingAssumptions, setIsSuggestingAssumptions] = useState<boolean>(false);
+  const [confirmingReset, setConfirmingReset] = useState<boolean>(false);
   const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
   const [saveMessage, setSaveMessage] = useState<string>('');
 
@@ -165,11 +167,15 @@ export const FinancialProjectionTab: React.FC<FinancialProjectionTabProps> = ({ 
 
   // Reset to default assumptions based on the startup's profile
   const handleResetDefaults = () => {
-    if (window.confirm('Reset all financial model assumptions to recommended defaults?')) {
-      const defaults = generateDefaultAssumptions(idea);
-      setAssumptions(defaults);
-      resetWhatIf();
+    if (!confirmingReset) {
+      setConfirmingReset(true);
+      setTimeout(() => setConfirmingReset(false), 4000);
+      return;
     }
+    setConfirmingReset(false);
+    const defaults = generateDefaultAssumptions(idea);
+    setAssumptions(defaults);
+    resetWhatIf();
   };
 
   // Save current projection model to Supabase & local storage
@@ -202,7 +208,7 @@ export const FinancialProjectionTab: React.FC<FinancialProjectionTabProps> = ({ 
         headers['Authorization'] = 'Bearer demo-token';
       }
 
-      const res = await fetch('/api/financial-projection', {
+      const res = await fetch(getApiUrl('/api/financial-projection'), {
         method: 'POST',
         headers,
         body: JSON.stringify(record),
@@ -244,9 +250,16 @@ export const FinancialProjectionTab: React.FC<FinancialProjectionTabProps> = ({ 
         scenarios,
       };
 
-      const res = await fetch('/api/financial-projection/ai-insights', {
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      if (session?.access_token) {
+        headers['Authorization'] = `Bearer ${session.access_token}`;
+      } else if (user?.id === '00000000-0000-4000-8000-000000000001') {
+        headers['Authorization'] = 'Bearer demo-token';
+      }
+
+      const res = await fetch(getApiUrl('/api/financial-projection/ai-insights'), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify(payload),
       });
 
@@ -289,9 +302,16 @@ export const FinancialProjectionTab: React.FC<FinancialProjectionTabProps> = ({ 
   const handleSuggestAssumptionsWithAi = async () => {
     setIsSuggestingAssumptions(true);
     try {
-      const res = await fetch('/api/financial-projection/suggest-assumptions', {
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      if (session?.access_token) {
+        headers['Authorization'] = `Bearer ${session.access_token}`;
+      } else if (user?.id === '00000000-0000-4000-8000-000000000001') {
+        headers['Authorization'] = 'Bearer demo-token';
+      }
+
+      const res = await fetch(getApiUrl('/api/financial-projection/suggest-assumptions'), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({
           title: idea.title,
           description: idea.description,
@@ -464,10 +484,15 @@ export const FinancialProjectionTab: React.FC<FinancialProjectionTabProps> = ({ 
             {/* Reset to Defaults */}
             <button
               onClick={handleResetDefaults}
-              className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
-              title="Reset assumptions to industry defaults"
+              className={`px-2 py-1.5 rounded-lg text-xs font-semibold transition-colors inline-flex items-center gap-1 ${
+                confirmingReset
+                  ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800'
+                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+              }`}
+              title={confirmingReset ? 'Click again to confirm reset' : 'Reset assumptions to industry defaults'}
             >
               <RotateCcw className="w-4 h-4" />
+              {confirmingReset && <span>Confirm Reset?</span>}
             </button>
           </div>
         </div>
@@ -789,7 +814,7 @@ export const FinancialProjectionTab: React.FC<FinancialProjectionTabProps> = ({ 
           </div>
 
           {/* Chart View Selector */}
-          <div className="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl p-1 border border-slate-200 dark:border-slate-700/60">
+          <div className="flex flex-wrap items-center gap-1 bg-slate-100 dark:bg-slate-800 rounded-xl p-1 border border-slate-200 dark:border-slate-700/60">
             <button
               onClick={() => setActiveChartTab('pnl')}
               className={`px-3 py-1 text-xs font-semibold rounded-lg transition-all ${

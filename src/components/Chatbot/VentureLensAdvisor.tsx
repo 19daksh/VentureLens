@@ -24,6 +24,7 @@ import { useAuth } from '../../context/AuthContext';
 import { ChatMessage } from '../../types/chat';
 import { VoiceAdvisorView } from './VoiceAdvisorView';
 import { Z_INDEX } from '../../constants/zIndex';
+import { getApiUrl } from '../../lib/apiConfig';
 
 export const VentureLensAdvisor: React.FC = () => {
   const location = useLocation();
@@ -232,7 +233,7 @@ export const VentureLensAdvisor: React.FC = () => {
         headers['Authorization'] = 'Bearer demo-token';
       }
 
-      const response = await fetch('/api/chat', {
+      const response = await fetch(getApiUrl('/api/chat'), {
         method: 'POST',
         headers,
         body: JSON.stringify(payload),

@@ -1,3 +1,5 @@
+import { getVoiceWsUrl } from '../lib/apiConfig';
+
 export type VoiceConnectionState =
   | 'idle'
   | 'requesting_token'
@@ -233,8 +235,6 @@ export class VoiceAdvisorClient {
       this.setState('connecting');
 
       // 3. Construct WebSocket URL to VentureLens backend bridge
-      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-      const host = window.location.host;
       const params = new URLSearchParams();
 
       if (options.analysisId) params.set('analysisId', options.analysisId);
@@ -242,7 +242,7 @@ export class VoiceAdvisorClient {
       if (options.isDemo) params.set('demo', 'true');
       params.set('voice', this.activeVoice);
 
-      const wsUrl = `${protocol}//${host}/api/advisor/voice-ws?${params.toString()}`;
+      const wsUrl = getVoiceWsUrl(params);
       console.log('[Voice Advisor] Connecting to Live Advisor WebSocket bridge:', wsUrl);
 
       const ws = new WebSocket(wsUrl);

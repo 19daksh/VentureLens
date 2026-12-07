@@ -432,7 +432,7 @@ export const VoiceIdeaRecorder: React.FC<VoiceIdeaRecorderProps> = ({
         }
       }
 
-      const res = await fetch('/api/voice/process-pitch', {
+      const res = await fetch(getApiUrl('/api/voice/process-pitch'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

@@ -1,11 +1,27 @@
 import { SwotAnalysisData, SwotRequestPayload } from '../types/swot';
+import { getApiUrl } from '../lib/apiConfig';
+import { supabase, isSupabaseConfigured } from '../lib/supabase';
 
 const SWOT_CACHE_PREFIX = 'venturelens_swot_';
 
-export async function generateSwotAnalysis(payload: SwotRequestPayload): Promise<SwotAnalysisData> {
-  const token = localStorage.getItem('supabase_auth_token') || 'demo-token';
+async function getSwotAuthToken(): Promise<string> {
+  if (isSupabaseConfigured && supabase) {
+    try {
+      const { data } = await supabase.auth.getSession();
+      if (data?.session?.access_token) {
+        return data.session.access_token;
+      }
+    } catch {
+      // fall through
+    }
+  }
+  return 'demo-token';
+}
 
-  const response = await fetch('/api/swot', {
+export async function generateSwotAnalysis(payload: SwotRequestPayload): Promise<SwotAnalysisData> {
+  const token = await getSwotAuthToken();
+
+  const response = await fetch(getApiUrl('/api/swot'), {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -54,10 +70,10 @@ export async function fetchSwotAnalysis(key: string): Promise<SwotAnalysisData |
     }
   } catch {}
 
-  const token = localStorage.getItem('supabase_auth_token') || 'demo-token';
+  const token = await getSwotAuthToken();
 
   try {
-    const response = await fetch(`/api/swot/${encodeURIComponent(key)}`, {
+    const response = await fetch(getApiUrl(`/api/swot/${encodeURIComponent(key)}`), {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -85,7 +101,7 @@ export async function fetchSwotAnalysis(key: string): Promise<SwotAnalysisData |
 }
 
 export async function updateSwotAnalysis(swot: SwotAnalysisData): Promise<SwotAnalysisData> {
-  const token = localStorage.getItem('supabase_auth_token') || 'demo-token';
+  const token = await getSwotAuthToken();
 
   // Cache locally
   if (swot.id) {
@@ -98,7 +114,7 @@ export async function updateSwotAnalysis(swot: SwotAnalysisData): Promise<SwotAn
   }
 
   try {
-    const response = await fetch(`/api/swot/${encodeURIComponent(swot.id || swot.idea_id || 'local')}`, {
+    const response = await fetch(getApiUrl(`/api/swot/${encodeURIComponent(swot.id || swot.idea_id || 'local')}`), {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',

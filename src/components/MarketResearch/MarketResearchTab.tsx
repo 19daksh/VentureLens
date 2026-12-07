@@ -20,6 +20,7 @@ import {
   Info,
 } from 'lucide-react';
 import { StartupIdea } from '../../types/analysis';
+import { getApiUrl } from '../../lib/apiConfig';
 import {
   MarketResearchData,
   MarketResearchRecord,
@@ -101,7 +102,7 @@ export const MarketResearchTab: React.FC<MarketResearchTabProps> = ({ idea }) =>
         },
       };
 
-      const res = await fetch('/api/market-research', {
+      const res = await fetch(getApiUrl('/api/market-research'), {
         method: 'POST',
         headers,
         body: JSON.stringify(payload),

@@ -1,10 +1,11 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { supabase, isSupabaseConfigured, localDb } from '../lib/supabase';
+import { getApiUrl } from '../lib/apiConfig';
 import { AuthUser, UserProfile } from '../types/auth';
 
 function notifyBackendAudit(eventType: 'signup' | 'login', email?: string, userId?: string, metadata?: any) {
   try {
-    fetch('/api/audit/event', {
+    fetch(getApiUrl('/api/audit/event'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -288,8 +289,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           return {};
         }
 
-        // Demo account fallback if not provisioned in Supabase auth yet
-        if (email === 'founder@venturelens.ai') {
+        // Demo account fallback if not provisioned in Supabase auth yet (only with demo password)
+        if (email === 'founder@venturelens.ai' && password === 'demo123456') {
           const demoUser: AuthUser = {
             id: '00000000-0000-4000-8000-000000000001',
             email: 'founder@venturelens.ai',

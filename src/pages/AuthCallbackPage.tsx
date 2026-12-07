@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
+import { getApiUrl } from '../lib/apiConfig';
 import { Compass, AlertCircle, Loader2, ArrowRight } from 'lucide-react';
 
 export const AuthCallbackPage: React.FC = () => {
@@ -64,7 +65,7 @@ export const AuthCallbackPage: React.FC = () => {
           if (session?.user) {
             // Asynchronously log audit event for Google login
             try {
-              fetch('/api/audit/event', {
+              fetch(getApiUrl('/api/audit/event'), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({

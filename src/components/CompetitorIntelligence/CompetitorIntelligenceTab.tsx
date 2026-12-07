@@ -23,6 +23,7 @@ import {
   Printer,
 } from 'lucide-react';
 import { StartupIdea } from '../../types/analysis';
+import { getApiUrl } from '../../lib/apiConfig';
 import {
   CompetitorIntelligenceData,
   CompetitorIntelligenceRecord,
@@ -544,7 +545,7 @@ export const CompetitorIntelligenceTab: React.FC<CompetitorIntelligenceTabProps>
         },
       };
 
-      const response = await fetch('/api/competitor-intelligence', {
+      const response = await fetch(getApiUrl('/api/competitor-intelligence'), {
         method: 'POST',
         headers,
         body: JSON.stringify(payload),
@@ -644,7 +645,7 @@ export const CompetitorIntelligenceTab: React.FC<CompetitorIntelligenceTabProps>
         headers['Authorization'] = 'Bearer demo-token';
       }
 
-      await fetch('/api/competitor-intelligence/track', {
+      await fetch(getApiUrl('/api/competitor-intelligence/track'), {
         method: 'POST',
         headers,
         body: JSON.stringify({

@@ -4,6 +4,7 @@ import {
   ExecutionPace,
   TeamCapacity,
 } from '../types/growthRoadmap';
+import { getApiUrl } from '../lib/apiConfig';
 
 const LOCAL_STORAGE_KEY = 'venturelens_growth_roadmaps';
 
@@ -40,7 +41,7 @@ export async function fetchGrowthRoadmap(
       headers['Authorization'] = `Bearer ${userToken}`;
     }
 
-    const res = await fetch(`/api/growth-roadmap/${ideaId}`, { headers });
+    const res = await fetch(getApiUrl(`/api/growth-roadmap/${ideaId}`), { headers });
     if (res.ok) {
       const json = await res.json();
       if (json.success && json.data) {
@@ -69,7 +70,7 @@ export async function generateGrowthRoadmap(params: {
     headers['Authorization'] = `Bearer ${params.userToken}`;
   }
 
-  const res = await fetch('/api/growth-roadmap/generate', {
+  const res = await fetch(getApiUrl('/api/growth-roadmap/generate'), {
     method: 'POST',
     headers,
     body: JSON.stringify({
@@ -113,7 +114,7 @@ export async function toggleActionProgress(params: {
       headers['Authorization'] = `Bearer ${params.userToken}`;
     }
 
-    const res = await fetch(`/api/growth-roadmap/${params.ideaId}/progress`, {
+    const res = await fetch(getApiUrl(`/api/growth-roadmap/${params.ideaId}/progress`), {
       method: 'PUT',
       headers,
       body: JSON.stringify({ completedActionIds: params.completedActionIds }),

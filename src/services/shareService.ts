@@ -1,5 +1,6 @@
 import { SharedReportRecord, SharedReportConfig, ShareReportResponse, VerifyPasscodeResponse } from '../types/share';
 import { StartupIdea, FullAnalysis } from '../types/analysis';
+import { getApiUrl } from '../lib/apiConfig';
 
 const STORAGE_KEY = 'venturelens_shared_reports';
 
@@ -107,7 +108,7 @@ export async function createOrUpdateShareRecord(payload: {
 
   // 2. Persist to server backend API
   try {
-    const res = await fetch('/api/reports/share', {
+    const res = await fetch(getApiUrl('/api/reports/share'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(record),
@@ -143,7 +144,7 @@ export async function fetchSharedReport(token: string): Promise<{
 }> {
   // 1. Try fetching from backend API
   try {
-    const res = await fetch(`/api/reports/share/${token}`);
+    const res = await fetch(getApiUrl(`/api/reports/share/${token}`));
     if (res.ok) {
       const data = await res.json();
       if (data.requiresPasscode) {
@@ -204,7 +205,7 @@ export async function fetchSharedReport(token: string): Promise<{
 export async function verifyReportPasscode(token: string, passcode: string): Promise<VerifyPasscodeResponse> {
   // 1. Try server verification
   try {
-    const res = await fetch(`/api/reports/share/${token}/verify`, {
+    const res = await fetch(getApiUrl(`/api/reports/share/${token}/verify`), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ passcode }),
@@ -260,7 +261,7 @@ export async function revokeShareRecord(token: string): Promise<boolean> {
 
   // Notify server
   try {
-    await fetch(`/api/reports/share/${token}`, {
+    await fetch(getApiUrl(`/api/reports/share/${token}`), {
       method: 'DELETE',
     });
   } catch (err) {
