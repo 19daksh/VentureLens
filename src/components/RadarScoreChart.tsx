@@ -21,35 +21,35 @@ export const RadarScoreChart: React.FC<RadarScoreChartProps> = ({ analysis, heig
   const isDark = theme === 'dark';
 
   const data = [
-    { subject: 'Problem Strength', score: analysis.problem_score, fullMark: 100 },
-    { subject: 'Market TAM/SAM', score: analysis.market_score, fullMark: 100 },
-    { subject: 'Moat & Defensibility', score: analysis.competition_score, fullMark: 100 },
-    { subject: 'Revenue & Economics', score: analysis.revenue_score, fullMark: 100 },
-    { subject: 'Tech Feasibility', score: analysis.technical_score, fullMark: 100 },
+    { subject: 'Customer Need', score: analysis.problem_score, fullMark: 100 },
+    { subject: 'Market Size', score: analysis.market_score, fullMark: 100 },
+    { subject: 'Hard to Copy', score: analysis.competition_score, fullMark: 100 },
+    { subject: 'Money Potential', score: analysis.revenue_score, fullMark: 100 },
+    { subject: 'Easy to Build', score: analysis.technical_score, fullMark: 100 },
   ];
 
   return (
     <div className="w-full h-full min-h-[280px] flex items-center justify-center transition-all duration-700 animate-in fade-in zoom-in-95">
       <ResponsiveContainer width="100%" height={height}>
         <RadarChart cx="50%" cy="50%" outerRadius="72%" data={data}>
-          <PolarGrid stroke={isDark ? '#334155' : '#e2e8f0'} strokeDasharray="3 3" />
+          <PolarGrid stroke={isDark ? '#334155' : '#DCD8E8'} strokeDasharray="3 3" />
           <PolarAngleAxis
             dataKey="subject"
-            tick={{ fill: isDark ? '#cbd5e1' : '#334155', fontSize: 11, fontWeight: 600 }}
+            tick={{ fill: isDark ? '#cbd5e1' : '#252238', fontSize: 11, fontWeight: 600 }}
           />
           <PolarRadiusAxis
             angle={30}
             domain={[0, 100]}
-            tick={{ fill: isDark ? '#94a3b8' : '#64748b', fontSize: 10 }}
-            stroke={isDark ? '#475569' : '#cbd5e1'}
+            tick={{ fill: isDark ? '#94a3b8' : '#696579', fontSize: 10 }}
+            stroke={isDark ? '#475569' : '#DCD8E8'}
           />
           <Tooltip
-            formatter={(value: any) => [`${value}/100`, 'Validation Score']}
+            formatter={(value: any) => [`${value}/100`, 'Idea Score']}
             contentStyle={{
-              backgroundColor: '#0f172a',
+              backgroundColor: isDark ? '#0f172a' : '#F7F6F8',
               borderRadius: '8px',
-              border: isDark ? '1px solid #334155' : 'none',
-              color: '#fff',
+              border: isDark ? '1px solid #334155' : '1px solid #DCD8E8',
+              color: isDark ? '#fff' : '#252238',
               fontSize: '12px',
               fontWeight: 500,
             }}
@@ -57,9 +57,9 @@ export const RadarScoreChart: React.FC<RadarScoreChartProps> = ({ analysis, heig
           <Radar
             name="Startup Score"
             dataKey="score"
-            stroke="#6366f1"
-            fill="#6366f1"
-            fillOpacity={isDark ? 0.45 : 0.35}
+            stroke={isDark ? '#6366f1' : '#5141D9'}
+            fill={isDark ? '#6366f1' : '#6757E8'}
+            fillOpacity={isDark ? 0.45 : 0.28}
             strokeWidth={2.5}
             isAnimationActive={true}
             animationDuration={850}

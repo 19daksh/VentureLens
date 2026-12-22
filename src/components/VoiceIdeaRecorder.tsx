@@ -21,6 +21,7 @@ import {
   Radio,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { getApiUrl } from '../lib/apiConfig';
 
 export interface ExtractedPitchData {
   title: string;

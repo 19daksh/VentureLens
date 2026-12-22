@@ -5,7 +5,6 @@ import { useAnalysis } from '../context/AnalysisContext';
 import { ThemeToggle } from './ThemeToggle';
 import { Z_INDEX } from '../constants/zIndex';
 import {
-  Compass,
   PlusCircle,
   BarChart3,
   History,
@@ -20,6 +19,8 @@ import {
   Sparkles,
 } from 'lucide-react';
 
+const PUBLIC_DARK_ROUTES = new Set(['/', '/features', '/how-it-works', '/pricing', '/about']);
+
 export const Navbar: React.FC = () => {
   const { user, profile, signOut } = useAuth();
   const { selectedCompareIds } = useAnalysis();
@@ -27,11 +28,19 @@ export const Navbar: React.FC = () => {
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const userMenuRef = useRef<HTMLDivElement>(null);
 
+  const isPublicDark = PUBLIC_DARK_ROUTES.has(location.pathname);
   const isActive = (path: string) => location.pathname === path;
 
-  // Handle closing menus on Escape key or outside click
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 18);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -54,7 +63,6 @@ export const Navbar: React.FC = () => {
     };
   }, []);
 
-  // Close menus on route change
   useEffect(() => {
     setUserMenuOpen(false);
     setMobileMenuOpen(false);
@@ -67,7 +75,7 @@ export const Navbar: React.FC = () => {
     navigate('/');
   };
 
-  const navLinks = user
+  const navLinks = user && !isPublicDark
     ? [
         { name: 'Dashboard', path: '/dashboard', icon: BarChart3 },
         { name: 'History', path: '/history', icon: History },
@@ -85,38 +93,229 @@ export const Navbar: React.FC = () => {
         { name: 'About', path: '/about' },
       ];
 
-  return (
-    <header className={`sticky top-0 ${Z_INDEX.GLOBAL_NAV} bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Brand Logo - ALWAYS navigates to "/" */}
-          <div className="flex items-center gap-8">
-            <Link
-              to="/"
-              className="flex items-center gap-2.5 group"
-              id="nav-brand-logo"
-              aria-label="Go to VentureLens AI home"
-              title="Go to VentureLens AI home"
-            >
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-900 via-indigo-700 to-violet-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
-                <Compass className="w-5 h-5 text-indigo-100" />
-              </div>
-              <div className="flex flex-col">
-                <div className="flex items-center gap-1.5">
-                  <span className="font-extrabold text-lg text-slate-900 dark:text-white tracking-tight font-['Space_Grotesk',sans-serif]">
-                    VentureLens
-                  </span>
-                  <span className="bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded tracking-wide border border-indigo-200 dark:border-indigo-800/60">
-                    AI
-                  </span>
-                </div>
-                <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium tracking-tight -mt-0.5 hidden sm:inline">
-                  Idea Validation Engine
-                </span>
-              </div>
-            </Link>
+  const brandMark = (
+    <Link
+      to="/"
+      className="flex items-center gap-2.5 group shrink-0 whitespace-nowrap"
+      id="nav-brand-logo"
+      aria-label="Go to VentureLens AI home"
+    >
+      <div
+        className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105"
+        style={{
+          background: 'linear-gradient(135deg, #7c3aed 0%, #4f46e5 58%, #06b6d4 100%)',
+          boxShadow: '0 6px 18px -6px rgba(124, 58, 237, 0.7)',
+        }}
+      >
+        <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" aria-hidden="true">
+          <path
+            d="M5 6.5L12 18.5L19 6.5"
+            stroke="#FFFFFF"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <circle cx="12" cy="7.5" r="1.8" fill="#67E8F9" />
+        </svg>
+      </div>
+      <span className="font-bold text-[17px] tracking-tight font-['Space_Grotesk',sans-serif] whitespace-nowrap text-slate-900 dark:text-white">
+        VentureLens AI
+      </span>
+    </Link>
+  );
 
-            {/* Desktop Navigation Links */}
+  // Floating translucent navigation bar on public pages (adapts to Light & Dark themes)
+  if (isPublicDark) {
+    return (
+      <header className={`fixed top-0 inset-x-0 ${Z_INDEX.GLOBAL_NAV} px-3 sm:px-6 pt-3 pointer-events-none`}>
+        <div
+          className={`pointer-events-auto max-w-7xl mx-auto rounded-2xl transition-all duration-300 backdrop-blur-xl ${
+            scrolled
+              ? 'bg-white/92 dark:bg-[#070b1d]/88 border border-purple-200/80 dark:border-violet-400/25 shadow-[0_14px_36px_-18px_rgba(76,29,149,0.22)] dark:shadow-[0_16px_45px_-16px_rgba(0,0,0,0.9)]'
+              : 'bg-white/80 dark:bg-[#090e24]/68 border border-purple-200/60 dark:border-white/12 shadow-[0_10px_28px_-16px_rgba(76,29,149,0.16)] dark:shadow-[0_12px_36px_-18px_rgba(0,0,0,0.8)]'
+          }`}
+        >
+          <div className="flex items-center justify-between gap-4 h-14 sm:h-[60px] px-4 sm:px-5">
+            {brandMark}
+
+            {/* Center Navigation Links */}
+            <nav className="hidden lg:flex items-center gap-6" aria-label="Main navigation">
+              {navLinks.map((link) => {
+                const active = isActive(link.path);
+                return (
+                  <Link
+                    key={link.path}
+                    to={link.path}
+                    id={`nav-link-${link.name.toLowerCase().replace(/\s+/g, '-')}`}
+                    className={`relative text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors py-1.5 ${
+                      active
+                        ? 'text-indigo-700 dark:text-white font-semibold'
+                        : 'text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white'
+                    }`}
+                  >
+                    {link.name}
+                    {active && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-violet-600 via-indigo-600 to-sky-500 dark:from-violet-400 dark:via-indigo-400 dark:to-cyan-400"
+                      />
+                    )}
+                  </Link>
+                );
+              })}
+            </nav>
+
+            {/* Right Actions */}
+            <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                id="nav-voice-advisor-btn"
+                onClick={() => {
+                  window.dispatchEvent(new CustomEvent('open-advisor', { detail: { mode: 'voice' } }));
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-medium text-sky-800 hover:text-sky-950 bg-sky-50 hover:bg-sky-100 border border-sky-200 dark:text-cyan-200 dark:hover:text-white dark:bg-cyan-500/10 dark:hover:bg-cyan-500/20 dark:border-cyan-400/25 dark:hover:border-cyan-400/45 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                aria-label="Talk to Voice Advisor"
+              >
+                <Mic className="w-3.5 h-3.5 text-sky-600 dark:text-cyan-300" />
+                <span>Voice Advisor</span>
+              </button>
+
+              <ThemeToggle id="nav-public-theme-toggle-desktop" />
+
+              {user ? (
+                <Link
+                  to="/dashboard"
+                  id="nav-btn-dashboard"
+                  className="text-[13px] font-medium text-slate-700 hover:text-indigo-700 dark:text-slate-200 dark:hover:text-white px-2.5 py-1.5 whitespace-nowrap shrink-0 transition-colors"
+                >
+                  Dashboard
+                </Link>
+              ) : (
+                <Link
+                  to="/login"
+                  id="nav-btn-login"
+                  className="text-[13px] font-medium text-slate-700 hover:text-indigo-700 dark:text-slate-200 dark:hover:text-white px-2.5 py-1.5 whitespace-nowrap shrink-0 transition-colors"
+                >
+                  Log in
+                </Link>
+              )}
+
+              <Link
+                to="/new-analysis"
+                id="nav-btn-signup"
+                className="vl-btn-primary text-white px-4 py-2 rounded-xl text-[13px] font-semibold whitespace-nowrap shrink-0"
+              >
+                Check My Idea
+              </Link>
+            </div>
+
+            {/* Mobile menu controls */}
+            <div className="flex lg:hidden items-center gap-2 shrink-0">
+              <ThemeToggle id="nav-public-theme-toggle-mobile" />
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                id="mobile-menu-toggle-btn"
+                className="w-11 h-11 flex items-center justify-center rounded-xl text-slate-700 hover:text-slate-950 hover:bg-purple-100/70 dark:text-slate-200 dark:hover:text-white dark:hover:bg-white/10 transition-colors cursor-pointer"
+                aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={mobileMenuOpen}
+              >
+                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </button>
+            </div>
+          </div>
+
+          {/* Mobile Drawer */}
+          {mobileMenuOpen && (
+            <div
+              id="mobile-nav-menu"
+              className="lg:hidden border-t border-purple-200/60 dark:border-white/10 px-4 pt-3 pb-5 space-y-2 rounded-b-2xl bg-white/98 dark:bg-[#070b1d]/96"
+            >
+              <Link
+                to="/"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`flex items-center gap-2.5 px-3 py-2.5 min-h-[44px] rounded-xl text-sm font-medium transition-colors ${
+                  isActive('/')
+                    ? 'bg-indigo-50 text-indigo-800 dark:bg-violet-500/20 dark:text-white'
+                    : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-white/5'
+                }`}
+              >
+                <Home className="w-4 h-4" />
+                <span>Home</span>
+              </Link>
+
+              {navLinks.map((link) => (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`flex items-center px-3 py-2.5 min-h-[44px] rounded-xl text-sm font-medium transition-colors ${
+                    isActive(link.path)
+                      ? 'bg-indigo-50 text-indigo-800 dark:bg-violet-500/20 dark:text-white'
+                      : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-white/5'
+                  }`}
+                >
+                  {link.name}
+                </Link>
+              ))}
+
+              <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex flex-col gap-2">
+                <button
+                  type="button"
+                  id="mobile-nav-voice-advisor-btn"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    window.dispatchEvent(new CustomEvent('open-advisor', { detail: { mode: 'voice' } }));
+                  }}
+                  className="w-full min-h-[44px] flex items-center justify-center gap-2 rounded-xl text-sm font-medium text-sky-900 bg-sky-50 border border-sky-200 hover:bg-sky-100 dark:text-cyan-100 dark:bg-cyan-500/15 dark:border-cyan-400/30 dark:hover:bg-cyan-500/25 transition-colors cursor-pointer"
+                >
+                  <Mic className="w-4 h-4 text-sky-600 dark:text-cyan-300" />
+                  <span>Voice Advisor</span>
+                </button>
+
+                {user ? (
+                  <Link
+                    to="/dashboard"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="w-full min-h-[44px] flex items-center justify-center rounded-xl text-sm font-medium text-slate-800 border border-slate-300 hover:bg-slate-50 dark:text-slate-200 dark:border-white/15 dark:hover:bg-white/5 transition-colors"
+                  >
+                    Dashboard
+                  </Link>
+                ) : (
+                  <Link
+                    to="/login"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="w-full min-h-[44px] flex items-center justify-center rounded-xl text-sm font-medium text-slate-800 border border-slate-300 hover:bg-slate-50 dark:text-slate-200 dark:border-white/15 dark:hover:bg-white/5 transition-colors"
+                  >
+                    Log in
+                  </Link>
+                )}
+
+                <Link
+                  to="/new-analysis"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full min-h-[44px] flex items-center justify-center rounded-xl text-sm font-semibold text-white vl-btn-primary"
+                >
+                  Check My Idea
+                </Link>
+              </div>
+            </div>
+          )}
+        </div>
+      </header>
+    );
+  }
+
+  // Authenticated / Utility App Header — preserves dual-theme compatibility & full workspace controls
+  return (
+    <header
+      className={`sticky top-0 ${Z_INDEX.GLOBAL_NAV} bg-white/90 dark:bg-[#070b1d]/90 backdrop-blur-md border-b border-slate-200 dark:border-violet-500/20 transition-colors`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-6 h-16">
+          <div className="flex items-center gap-8 min-w-0">
+            {brandMark}
+
             <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
               {navLinks.map((link) => {
                 const Icon = (link as any).icon;
@@ -126,16 +325,16 @@ export const Navbar: React.FC = () => {
                     key={link.path}
                     to={link.path}
                     id={`nav-link-${link.name.toLowerCase().replace(/\s+/g, '-')}`}
-                    className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 ${
+                    className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
                       active
-                        ? 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 font-semibold shadow-xs ring-1 ring-indigo-500/20'
-                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
+                        ? 'bg-indigo-50 dark:bg-violet-500/15 text-indigo-700 dark:text-violet-200 font-semibold ring-1 ring-indigo-500/20 dark:ring-violet-400/30'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5'
                     }`}
                   >
                     {Icon && <Icon className="w-4 h-4" />}
                     <span>{link.name}</span>
                     {link.badge && (
-                      <span className="bg-indigo-600 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full animate-pulse">
+                      <span className="bg-indigo-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full tabular-nums">
                         {link.badge}
                       </span>
                     )}
@@ -145,26 +344,20 @@ export const Navbar: React.FC = () => {
             </nav>
           </div>
 
-          {/* Desktop Right Actions */}
-          <div className="hidden md:flex items-center gap-2.5">
-            {/* Live Voice Advisor Quick Launch */}
+          <div className="hidden md:flex items-center gap-2.5 shrink-0">
             <button
+              type="button"
               id="nav-voice-advisor-btn"
               onClick={() => {
                 window.dispatchEvent(new CustomEvent('open-advisor', { detail: { mode: 'voice' } }));
               }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/80 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-colors shadow-xs cursor-pointer"
-              title="Launch Live Voice AI Advisor (Gemini 3.8 Live)"
-              aria-label="Launch Live Voice AI Advisor"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-50 dark:bg-cyan-500/10 text-cyan-700 dark:text-cyan-200 border border-cyan-200 dark:border-cyan-400/30 hover:bg-cyan-100 dark:hover:bg-cyan-500/20 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              aria-label="Launch Voice Advisor"
             >
-              <Mic className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 animate-pulse" />
+              <Mic className="w-3.5 h-3.5" />
               <span>Voice Advisor</span>
-              <span className="bg-emerald-200 dark:bg-emerald-800/80 text-emerald-900 dark:text-emerald-200 text-[9px] font-extrabold px-1 rounded uppercase tracking-wider">
-                Live
-              </span>
             </button>
 
-            {/* Theme Toggle Button */}
             <ThemeToggle id="nav-theme-toggle-desktop" />
 
             {user ? (
@@ -172,22 +365,22 @@ export const Navbar: React.FC = () => {
                 <Link
                   to="/new-analysis"
                   id="nav-btn-new-analysis"
-                  className="flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-semibold shadow-xs transition-all hover:shadow-md cursor-pointer"
+                  className="flex items-center gap-1.5 vl-btn-primary text-white px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0"
                 >
                   <PlusCircle className="w-4 h-4" />
                   <span>Validate Idea</span>
                 </Link>
 
-                {/* User Profile Dropdown */}
                 <div className="relative" ref={userMenuRef}>
                   <button
+                    type="button"
                     onClick={() => setUserMenuOpen(!userMenuOpen)}
                     id="nav-user-dropdown-btn"
                     aria-label="Open user menu"
                     aria-expanded={userMenuOpen}
-                    className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-left cursor-pointer"
+                    className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 transition-colors text-left cursor-pointer"
                   >
-                    <div className="w-8 h-8 rounded-full bg-indigo-100 dark:bg-indigo-900/80 text-indigo-700 dark:text-indigo-200 flex items-center justify-center font-bold text-xs border border-indigo-200 dark:border-indigo-700">
+                    <div className="w-8 h-8 rounded-full bg-indigo-100 dark:bg-violet-500/25 text-indigo-700 dark:text-violet-200 flex items-center justify-center font-bold text-xs border border-indigo-200 dark:border-violet-400/40 shrink-0">
                       {profile?.full_name?.charAt(0) || user.email?.charAt(0).toUpperCase() || 'F'}
                     </div>
                     <div className="hidden xl:flex flex-col text-xs leading-tight">
@@ -205,12 +398,12 @@ export const Navbar: React.FC = () => {
                       role="menu"
                       aria-orientation="vertical"
                       aria-labelledby="nav-user-dropdown-btn"
-                      className={`absolute right-0 mt-2 w-56 rounded-xl bg-white dark:bg-slate-900 shadow-xl border border-slate-200 dark:border-slate-800 py-1.5 ${Z_INDEX.NAV_DROPDOWN} animate-in fade-in zoom-in-95 duration-100`}
+                      className={`absolute right-0 mt-2 w-56 rounded-xl bg-white dark:bg-[#0b1026] shadow-xl border border-slate-200 dark:border-violet-500/25 py-1.5 ${Z_INDEX.NAV_DROPDOWN}`}
                     >
-                      <div className="px-4 py-2 border-b border-slate-100 dark:border-slate-800">
+                      <div className="px-4 py-2 border-b border-slate-100 dark:border-white/10">
                         <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Signed in as</p>
                         <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">{user.email}</p>
-                        <p className="text-[11px] text-indigo-600 dark:text-indigo-400 font-medium mt-0.5">
+                        <p className="text-[11px] text-indigo-600 dark:text-violet-300 font-medium mt-0.5">
                           {profile?.organization || 'Founder'}
                         </p>
                       </div>
@@ -220,9 +413,9 @@ export const Navbar: React.FC = () => {
                         id="dropdown-link-profile"
                         role="menuitem"
                         onClick={() => setUserMenuOpen(false)}
-                        className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                        className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors"
                       >
-                        <User className="w-4 h-4 text-slate-400 dark:text-slate-500" />
+                        <User className="w-4 h-4 text-slate-400" />
                         <span>Founder Profile</span>
                       </Link>
 
@@ -231,13 +424,13 @@ export const Navbar: React.FC = () => {
                         id="dropdown-link-settings"
                         role="menuitem"
                         onClick={() => setUserMenuOpen(false)}
-                        className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                        className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors"
                       >
-                        <Settings className="w-4 h-4 text-slate-400 dark:text-slate-500" />
+                        <Settings className="w-4 h-4 text-slate-400" />
                         <span>Settings</span>
                       </Link>
 
-                      <div className="border-t border-slate-100 dark:border-slate-800 my-1" />
+                      <div className="border-t border-slate-100 dark:border-white/10 my-1" />
 
                       <button
                         type="button"
@@ -246,7 +439,7 @@ export const Navbar: React.FC = () => {
                         id="dropdown-btn-logout"
                         className="w-full flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-left transition-colors cursor-pointer"
                       >
-                        <LogOut className="w-4 h-4 text-rose-500 dark:text-rose-400" />
+                        <LogOut className="w-4 h-4" />
                         <span>Sign out</span>
                       </button>
                     </div>
@@ -258,14 +451,14 @@ export const Navbar: React.FC = () => {
                 <Link
                   to="/login"
                   id="nav-btn-login"
-                  className="text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 px-3 py-2 rounded-lg text-sm font-medium transition-colors"
+                  className="text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap shrink-0 transition-colors"
                 >
-                  Log in
+                  Login
                 </Link>
                 <Link
                   to="/new-analysis"
                   id="nav-btn-signup"
-                  className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-semibold shadow-xs transition-all hover:shadow-md"
+                  className="vl-btn-primary text-white px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0"
                 >
                   Validate My Idea
                 </Link>
@@ -273,38 +466,32 @@ export const Navbar: React.FC = () => {
             )}
           </div>
 
-          {/* Mobile menu toggle */}
-          <div className="flex md:hidden items-center gap-2">
+          <div className="flex md:hidden items-center gap-2 shrink-0">
             <ThemeToggle id="nav-theme-toggle-mobile" />
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               id="mobile-menu-toggle-btn"
-              className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+              className="w-10 h-10 flex items-center justify-center rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 cursor-pointer"
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
         <div
           id="mobile-nav-menu"
-          className="md:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-2 pb-6 space-y-3 animate-in fade-in slide-in-from-top-2 duration-150"
+          className="md:hidden border-b border-slate-200 dark:border-violet-500/20 bg-white dark:bg-[#070b1d] px-4 pt-2 pb-6 space-y-3"
         >
           <div className="space-y-1">
-            {/* Global Home link in mobile menu */}
             <Link
               to="/"
               onClick={() => setMobileMenuOpen(false)}
-              className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                isActive('/')
-                  ? 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 font-semibold'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800'
-              }`}
+              className="flex items-center gap-2 px-3 py-2.5 min-h-[44px] rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/5"
             >
               <Home className="w-4 h-4" />
               <span>Home</span>
@@ -317,10 +504,10 @@ export const Navbar: React.FC = () => {
                   key={link.path}
                   to={link.path}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  className={`flex items-center justify-between px-3 py-2.5 min-h-[44px] rounded-lg text-sm font-medium ${
                     isActive(link.path)
-                      ? 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 font-semibold'
-                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800'
+                      ? 'bg-indigo-50 dark:bg-violet-500/15 text-indigo-700 dark:text-violet-200 font-semibold'
+                      : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5'
                   }`}
                 >
                   <div className="flex items-center gap-2">
@@ -328,7 +515,7 @@ export const Navbar: React.FC = () => {
                     <span>{link.name}</span>
                   </div>
                   {link.badge && (
-                    <span className="bg-indigo-600 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">
+                    <span className="bg-indigo-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">
                       {link.badge}
                     </span>
                   )}
@@ -337,8 +524,7 @@ export const Navbar: React.FC = () => {
             })}
           </div>
 
-          <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col gap-2">
-            {/* Mobile AI Advisor (Chat) button */}
+          <div className="pt-3 border-t border-slate-100 dark:border-white/10 flex flex-col gap-2">
             <button
               type="button"
               id="mobile-nav-ai-advisor-btn"
@@ -346,13 +532,12 @@ export const Navbar: React.FC = () => {
                 setMobileMenuOpen(false);
                 window.dispatchEvent(new CustomEvent('open-advisor', { detail: { mode: 'chat' } }));
               }}
-              className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white py-2 rounded-lg text-sm font-semibold shadow-xs transition-colors cursor-pointer"
+              className="w-full min-h-[44px] flex items-center justify-center gap-2 vl-btn-primary text-white rounded-lg text-sm font-semibold cursor-pointer"
             >
-              <Sparkles className="w-4 h-4 text-amber-300" />
+              <Sparkles className="w-4 h-4" />
               <span>Launch AI Advisor</span>
             </button>
 
-            {/* Mobile Voice Advisor button */}
             <button
               type="button"
               id="mobile-nav-voice-advisor-btn"
@@ -360,10 +545,10 @@ export const Navbar: React.FC = () => {
                 setMobileMenuOpen(false);
                 window.dispatchEvent(new CustomEvent('open-advisor', { detail: { mode: 'voice' } }));
               }}
-              className="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white py-2 rounded-lg text-sm font-semibold shadow-xs transition-colors cursor-pointer"
+              className="w-full min-h-[44px] flex items-center justify-center gap-2 bg-cyan-600 hover:bg-cyan-700 text-white rounded-lg text-sm font-semibold cursor-pointer"
             >
-              <Mic className="w-4 h-4 animate-pulse" />
-              <span>Launch Voice Advisor (Gemini 3.8 Live)</span>
+              <Mic className="w-4 h-4" />
+              <span>Voice Advisor</span>
             </button>
 
             {user ? (
@@ -371,7 +556,7 @@ export const Navbar: React.FC = () => {
                 <Link
                   to="/new-analysis"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full flex items-center justify-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg text-sm font-semibold transition-colors"
+                  className="w-full min-h-[44px] flex items-center justify-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-semibold"
                 >
                   <PlusCircle className="w-4 h-4" />
                   <span>Validate Idea</span>
@@ -379,7 +564,7 @@ export const Navbar: React.FC = () => {
                 <Link
                   to="/profile"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-2 px-3 py-2 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                  className="flex items-center gap-2 px-3 py-2.5 min-h-[44px] text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 rounded-lg"
                 >
                   <User className="w-4 h-4 text-slate-400" />
                   <span>Founder Profile</span>
@@ -387,7 +572,7 @@ export const Navbar: React.FC = () => {
                 <Link
                   to="/settings"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-2 px-3 py-2 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                  className="flex items-center gap-2 px-3 py-2.5 min-h-[44px] text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 rounded-lg"
                 >
                   <Settings className="w-4 h-4 text-slate-400" />
                   <span>Settings</span>
@@ -395,7 +580,7 @@ export const Navbar: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="w-full flex items-center gap-2 px-3 py-2 text-sm font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 rounded-lg transition-colors text-left cursor-pointer"
+                  className="w-full flex items-center gap-2 px-3 py-2.5 min-h-[44px] text-sm font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 rounded-lg text-left cursor-pointer"
                 >
                   <LogOut className="w-4 h-4" />
                   <span>Sign out</span>
@@ -406,14 +591,14 @@ export const Navbar: React.FC = () => {
                 <Link
                   to="/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full text-center border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 py-2 rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                  className="w-full min-h-[44px] flex items-center justify-center border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-medium"
                 >
-                  Log in
+                  Login
                 </Link>
                 <Link
                   to="/new-analysis"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full text-center bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg text-sm font-semibold shadow-xs transition-colors"
+                  className="w-full min-h-[44px] flex items-center justify-center vl-btn-primary text-white rounded-lg text-sm font-semibold"
                 >
                   Validate My Idea
                 </Link>

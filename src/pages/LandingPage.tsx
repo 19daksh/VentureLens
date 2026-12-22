@@ -1,533 +1,643 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion, useReducedMotion } from 'motion/react';
 import {
-  TrendingUp,
-  Target,
-  Users,
-  Rocket,
-  CheckCircle2,
-  Sparkles,
-  DollarSign,
   ArrowRight,
-  HelpCircle,
+  CheckCircle2,
   ChevronDown,
-  BarChart2,
+  Eye,
+  ShieldCheck,
+  Layers,
+  MessageSquareText,
+  Sparkles,
   Compass,
-  MessageSquareCode,
 } from 'lucide-react';
-import { ScoreBadge } from '../components/ScoreBadge';
-import { Hero3DVisualization } from '../components/Hero3DVisualization';
+import { AmbientBackdrop } from '../components/AmbientBackdrop';
+import { FeatureIcon3D, FeatureVisualType } from '../components/FeatureIcon3D';
 import { TiltCard } from '../components/TiltCard';
 import { ProcessFlow } from '../components/ProcessFlow';
+import { ProductPreview3D } from '../components/ProductPreview3D';
+import { RevealBlock, SpatialSection } from '../components/SpatialSection';
+import { ScoreDisclaimerBanner } from '../components/PlainEnglishHelp';
+
+const Hero3DVisualization = lazy(() =>
+  import('../components/Hero3DVisualization').then((m) => ({
+    default: m.Hero3DVisualization,
+  }))
+);
+
+const HeroOrbPlaceholder: React.FC = () => (
+  <div className="relative w-full max-w-[560px] h-[360px] sm:h-[460px] lg:h-[520px] mx-auto flex items-center justify-center">
+    <div
+      className="w-48 h-48 sm:w-64 sm:h-64 rounded-full border border-violet-400/35 flex items-center justify-center"
+      style={{
+        background:
+          'radial-gradient(circle at 40% 35%, rgba(124,58,237,0.28), rgba(79,70,229,0.16) 70%)',
+      }}
+    >
+      <div className="w-24 h-24 rounded-full border border-sky-400/45 vl-animate-orbit" />
+    </div>
+  </div>
+);
+
+const QUICK_STEPS = [
+  {
+    number: '1',
+    icon: MessageSquareText,
+    title: 'Describe your idea.',
+    desc: 'Write a few simple sentences about what you want to make and who it helps.',
+  },
+  {
+    number: '2',
+    icon: Sparkles,
+    title: 'Let AI research it.',
+    desc: 'We check customer demand, market size, similar competitors, and common risks.',
+  },
+  {
+    number: '3',
+    icon: Compass,
+    title: 'Understand your results and next steps.',
+    desc: 'Get plain-English feedback, simple money estimates, and a clear action plan.',
+  },
+];
+
+interface FeatureItem {
+  type: FeatureVisualType;
+  title: string;
+  desc: string;
+  detail: string;
+  glow: string;
+}
+
+const FEATURES: FeatureItem[] = [
+  {
+    type: 'analysis',
+    title: 'Simple Idea Check',
+    desc: 'See if people really need your idea, what could go wrong, and how practical it is to start.',
+    detail: 'Clear score with plain-English advice',
+    glow: 'rgba(139, 92, 246, 0.2)',
+  },
+  {
+    type: 'market',
+    title: 'Market Size Research',
+    desc: 'Find out how big your customer group is and what trends are helping or slowing it down.',
+    detail: 'Total market, reachable buyers & realistic share',
+    glow: 'rgba(14, 165, 233, 0.2)',
+  },
+  {
+    type: 'competitors',
+    title: 'Competitor Check',
+    desc: 'Discover who already sells something similar and where your idea can stand out.',
+    detail: 'Easy side-by-side strengths & gaps',
+    glow: 'rgba(168, 85, 247, 0.2)',
+  },
+  {
+    type: 'financials',
+    title: 'Simple Money Planner',
+    desc: 'Play with pricing, customer costs, and how many months your budget could last.',
+    detail: 'Interactive calculator — no math degree needed',
+    glow: 'rgba(6, 182, 212, 0.2)',
+  },
+  {
+    type: 'advisor',
+    title: 'Friendly AI Advisor',
+    desc: 'Ask follow-up questions by typing or speaking out loud whenever something feels confusing.',
+    detail: 'Chat & voice help based on your idea',
+    glow: 'rgba(99, 102, 241, 0.22)',
+  },
+  {
+    type: 'reports',
+    title: 'Easy-to-Share Reports',
+    desc: 'Save a neat summary you can share with friends, co-founders, mentors, or investors.',
+    detail: 'Print/PDF ready & private share links',
+    glow: 'rgba(99, 102, 241, 0.2)',
+  },
+];
+
+const PLANS = [
+  {
+    name: 'Free Starter',
+    price: '$0',
+    period: '/ forever',
+    desc: 'Perfect for trying out your first few business ideas.',
+    features: [
+      '3 full idea checks',
+      'Easy-to-read score & summary',
+      'Market size & demand overview',
+      'Simple first-version checklist',
+    ],
+    cta: 'Start Free',
+    to: '/signup',
+    featured: false,
+  },
+  {
+    name: 'Builder Pro',
+    price: '$29',
+    period: '/ month',
+    desc: 'Great if you want to test and compare multiple ideas.',
+    features: [
+      'Unlimited idea checks',
+      'Full competitor comparison table',
+      'Side-by-side idea comparison',
+      'Money planner & shareable reports',
+    ],
+    cta: 'Try Free',
+    to: '/signup',
+    featured: true,
+  },
+  {
+    name: 'Team & Studio',
+    price: '$99',
+    period: '/ month',
+    desc: 'For schools, clubs, incubators, and small teams.',
+    features: [
+      'Everything in Builder Pro',
+      'Shared team workspace',
+      'Check multiple ideas in batches',
+      'Private cloud saving',
+    ],
+    cta: 'See Pricing Details',
+    to: '/pricing',
+    featured: false,
+  },
+];
+
+const FAQS = [
+  {
+    q: 'Do I need any business or tech experience to use this?',
+    a: 'No. You just describe your idea in everyday language. Every chart, term, and score includes a plain-English explanation so anyone can follow along.',
+  },
+  {
+    q: 'Does a high AI score mean my business will definitely succeed?',
+    a: 'No. Think of your score as a helpful early guide based on patterns and research — never a guarantee. Always test your idea by talking to real potential customers.',
+  },
+  {
+    q: 'How is this different from asking a normal chatbot?',
+    a: 'Instead of a messy wall of text, VentureLens organizes everything into clear steps: demand, market size, competitors, money estimates, risks, and what to do next.',
+  },
+  {
+    q: 'Is my idea kept private?',
+    a: 'Yes. Your saved ideas stay private inside your own account and are not shared publicly unless you create a share link yourself.',
+  },
+];
 
 export const LandingPage: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'market' | 'competitors' | 'economics' | 'mvp'>('market');
-  const [showAllFeatures, setShowAllFeatures] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const prefersReduced = useReducedMotion();
 
-  const categories = [
-    {
-      icon: Target,
-      title: 'Problem & Demand',
-      desc: 'Check whether customers need your solution.',
-      highlight: 'Problem severity & friction',
-    },
-    {
-      icon: TrendingUp,
-      title: 'Market Sizing',
-      desc: 'Estimate your target market with clear assumptions.',
-      highlight: 'TAM, SAM & SOM estimates',
-    },
-    {
-      icon: Users,
-      title: 'Competitor Analysis',
-      desc: 'Compare alternatives and identify market gaps.',
-      highlight: 'Moats & market gaps',
-    },
-    {
-      icon: DollarSign,
-      title: 'Business Model',
-      desc: 'Explore pricing, costs, and unit economics.',
-      highlight: 'Pricing & margins',
-    },
-    {
-      icon: BarChart2,
-      title: 'Financial Projections',
-      desc: 'Estimate revenue, expenses, and runway.',
-      highlight: 'Runway & payback estimates',
-    },
-    {
-      icon: Compass,
-      title: 'Market Research',
-      desc: 'Explore market trends and available evidence.',
-      highlight: 'Market signals & trends',
-    },
-    {
-      icon: MessageSquareCode,
-      title: 'AI Advisor',
-      desc: 'Get guidance based on your startup analysis.',
-      highlight: 'Interactive voice & text advisor',
-    },
-    {
-      icon: Rocket,
-      title: 'MVP Roadmap',
-      desc: 'Turn your idea into actionable next steps.',
-      highlight: 'Actionable MVP scope',
-    },
-  ];
-
-  const displayedCategories = showAllFeatures ? categories : categories.slice(0, 4);
-
-  const faqs = [
-    {
-      q: 'How is VentureLens different from a chatbot?',
-      a: 'VentureLens organizes startup evaluation into market, competition, business model, technical feasibility, and risk analysis.',
-    },
-    {
-      q: 'Is my startup idea private?',
-      a: 'Your saved data is protected by your account and database access policies.',
-    },
-    {
-      q: 'Can I compare startup ideas?',
-      a: 'Yes. Compare up to three saved analyses side by side.',
-    },
-    {
-      q: 'Can I export a report?',
-      a: 'Yes. Use the report page to review and print your analysis, where supported.',
-    },
-  ];
+  const handleHowItWorksClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const target = document.getElementById('how-it-works');
+    if (target) {
+      target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+    }
+  };
 
   return (
-    <div className="flex flex-col min-h-screen">
-      {/* 1. HERO SECTION WITH 3D INTELLIGENCE VISUALIZATION */}
-      <section className="relative overflow-hidden pt-12 pb-16 lg:pt-20 lg:pb-24 bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-900 text-white">
-        {/* Subtle grid pattern background */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b15_1px,transparent_1px),linear-gradient(to_bottom,#1e293b15_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none" />
+    <div className="relative flex flex-col min-h-screen text-[#252238] dark:text-slate-100 bg-[#F3F2F5] dark:bg-[#040714] overflow-x-clip transition-colors duration-200">
+      <AmbientBackdrop variant="hero" />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="lg:grid lg:grid-cols-12 lg:gap-8 lg:items-center">
-            {/* Left Column: Headlines and Actions */}
-            <div className="lg:col-span-7 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 text-indigo-300 text-xs font-semibold uppercase tracking-wider mb-4">
-                <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
-                <span>AI Startup Due Diligence</span>
-              </div>
+      {/* 1. BEGINNER-FRIENDLY HERO SECTION */}
+      <section className="relative min-h-[96svh] flex items-center pt-28 pb-16 lg:pt-24 lg:pb-20">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#F3F2F5] to-transparent dark:from-[#040714] dark:to-transparent"
+        />
 
-              <h1 className="text-4xl sm:text-5xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight text-white leading-tight font-['Space_Grotesk',sans-serif]">
-                Validate Your Startup Idea Before You Build.
-              </h1>
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+            <div className="lg:col-span-6 text-center lg:text-left">
+              <motion.p
+                initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                className="text-xs sm:text-sm font-semibold text-indigo-700 dark:text-cyan-300 mb-4"
+              >
+                No business degree needed · Built for beginners & founders
+              </motion.p>
 
-              <p className="mt-4 sm:mt-5 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
-                Evaluate market demand, competition, business potential, and your next steps with AI.
-              </p>
+              <motion.h1
+                initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+                className="text-3xl sm:text-5xl xl:text-[56px] font-bold tracking-tight leading-[1.1] font-['Space_Grotesk',sans-serif] vl-text-gradient"
+                style={{ textWrap: 'balance' }}
+              >
+                Have a Startup Idea? Let&apos;s Find Out If It Can Work.
+              </motion.h1>
 
-              <div className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+              <motion.p
+                initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+                className="mt-6 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed"
+              >
+                Tell us your idea in simple words. Our AI will help you understand your customers, market, competitors, risks, and business potential.
+              </motion.p>
+
+              <motion.div
+                initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5"
+              >
                 <Link
                   to="/new-analysis"
                   id="hero-btn-validate"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-indigo-500 hover:bg-indigo-600 text-white px-7 py-3.5 rounded-xl font-bold text-sm sm:text-base shadow-lg shadow-indigo-500/25 transition-all hover:scale-[1.02]"
+                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 vl-btn-primary text-white px-7 py-3.5 rounded-xl font-semibold text-sm sm:text-[15px] whitespace-nowrap"
                 >
-                  <span>Validate My Idea</span>
+                  <span>Check My Idea</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
-                <Link
-                  to="/how-it-works"
-                  id="hero-btn-how-it-works"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-800/80 hover:bg-slate-800 text-slate-200 border border-slate-700 px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base transition-colors"
+                <a
+                  href="#how-it-works"
+                  onClick={handleHowItWorksClick}
+                  id="hero-btn-explore"
+                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 vl-btn-secondary px-7 py-3.5 rounded-xl font-semibold text-sm sm:text-[15px] whitespace-nowrap"
                 >
                   <span>See How It Works</span>
-                </Link>
-              </div>
+                </a>
+              </motion.div>
 
-              {/* Quick proof metrics */}
-              <div className="mt-10 pt-6 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center lg:text-left">
+              <motion.div
+                initial={prefersReduced ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.32 }}
+                className="mt-9 pt-6 border-t border-purple-200/70 dark:border-white/10 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 text-left"
+              >
                 <div>
-                  <p className="text-2xl font-extrabold text-white">10-Point</p>
-                  <p className="text-xs text-slate-400 mt-0.5">Evaluation framework</p>
+                  <p className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white font-mono tabular-nums">3 steps</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Simple to start</p>
                 </div>
                 <div>
-                  <p className="text-2xl font-extrabold text-indigo-300">&lt; 45s</p>
-                  <p className="text-xs text-slate-400 mt-0.5">Fast AI analysis</p>
+                  <p className="text-lg sm:text-xl font-bold text-indigo-700 dark:text-cyan-300 font-mono tabular-nums">Plain</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Everyday English</p>
                 </div>
                 <div>
-                  <p className="text-2xl font-extrabold text-white">TAM / SAM</p>
-                  <p className="text-xs text-slate-400 mt-0.5">Market sizing</p>
+                  <p className="text-lg sm:text-xl font-bold text-purple-700 dark:text-violet-300 font-mono tabular-nums">Private</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Only you see it</p>
                 </div>
-                <div>
-                  <p className="text-2xl font-extrabold text-emerald-400">Private</p>
-                  <p className="text-xs text-slate-400 mt-0.5">User-isolated data</p>
-                </div>
-              </div>
+              </motion.div>
             </div>
 
-            {/* Right Column: 3D Visualization */}
-            <div className="lg:col-span-5 mt-10 lg:mt-0 flex items-center justify-center">
-              <Hero3DVisualization />
-            </div>
+            <motion.div
+              initial={prefersReduced ? false : { opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-6 w-full"
+            >
+              <Suspense fallback={<HeroOrbPlaceholder />}>
+                <Hero3DVisualization />
+              </Suspense>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* 2. INTERACTIVE SAMPLE INSIGHT PREVIEW */}
-      <section className="py-14 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 transition-colors">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-8">
-            <p className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-              Sample Report
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1.5 font-['Space_Grotesk',sans-serif]">
-              Inspect a real validation report
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5">
-              Explore the depth and metrics generated for every concept.
-            </p>
-          </div>
-
-          <div className="bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700 p-5 sm:p-7 shadow-xs">
-            {/* Header of sample card */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-700">
-              <div>
-                <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                  <span className="font-semibold text-indigo-600 dark:text-indigo-400">CleanTech</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Commercial EV Fleet</span>
-                </div>
-                <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-1">
-                  FleetPulse — Battery Fleet Management
-                </h3>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <div className="text-right hidden sm:block">
-                  <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wide block">Verdict</span>
-                  <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">Strong Build Signal</span>
-                </div>
-                <ScoreBadge score={87} size="lg" />
-              </div>
-            </div>
-
-            {/* Interactive sample tabs - Progressive disclosure */}
-            <div className="flex items-center gap-2 mt-5 overflow-x-auto pb-2 border-b border-slate-200 dark:border-slate-700">
-              {[
-                { id: 'market', label: 'Market Sizing' },
-                { id: 'competitors', label: 'Competition' },
-                { id: 'economics', label: 'Unit Economics' },
-                { id: 'mvp', label: 'MVP Roadmap' },
-              ].map(tab => (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id as any)}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap ${
-                    activeTab === tab.id
-                      ? 'bg-indigo-600 text-white shadow-xs'
-                      : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-
-            {/* Tab content */}
-            <div className="pt-5">
-              {activeTab === 'market' && (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="bg-white dark:bg-slate-800/90 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
-                    <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Total Addressable (TAM)</p>
-                    <p className="text-xl font-extrabold text-slate-900 dark:text-white mt-1">$18.4B</p>
-                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">Global commercial fleet telematics by 2030.</p>
-                  </div>
-                  <div className="bg-white dark:bg-slate-800/90 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
-                    <p className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">Serviceable (SAM)</p>
-                    <p className="text-xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1">$3.8B</p>
-                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">Commercial delivery van fleets in NA & EU.</p>
-                  </div>
-                  <div className="bg-white dark:bg-slate-800/90 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
-                    <p className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">Obtainable (SOM)</p>
-                    <p className="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">$210M</p>
-                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">DSP contractors and express logistics depots.</p>
-                  </div>
-                </div>
-              )}
-
-              {activeTab === 'competitors' && (
-                <div className="bg-white dark:bg-slate-800/90 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
-                  <div className="flex items-center justify-between">
-                    <h4 className="text-xs font-bold text-slate-900 dark:text-white">Incumbents: Geotab & Samsara</h4>
-                    <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Market Leaders</span>
-                  </div>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
-                    Strong telematics, but lack deep battery degradation models and depot tariff optimization.
-                  </p>
-                  <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-300 mt-2">
-                    Recommended Wedge: Partner via marketplace integration rather than replacing telematics hardware.
-                  </p>
-                </div>
-              )}
-
-              {activeTab === 'economics' && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="bg-white dark:bg-slate-800/90 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
-                    <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Pricing Model</p>
-                    <p className="text-base font-bold text-slate-900 dark:text-white mt-1">$99–$149 / vehicle / mo</p>
-                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">Predictable B2B SaaS tied to depot charger scale.</p>
-                  </div>
-                  <div className="bg-white dark:bg-slate-800/90 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
-                    <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Target LTV : CAC</p>
-                    <p className="text-base font-bold text-emerald-600 dark:text-emerald-400 mt-1">6.2 : 1 Ratio</p>
-                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">Sub-5-month payback based on saved downtime.</p>
-                  </div>
-                </div>
-              )}
-
-              {activeTab === 'mvp' && (
-                <div className="space-y-2.5">
-                  <div className="p-3 bg-white dark:bg-slate-800/90 rounded-lg border border-slate-200 dark:border-slate-700 flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
-                    <div>
-                      <span className="text-xs font-bold text-slate-900 dark:text-white">Phase 1 (Weeks 1–6): Core Telemetry & Battery Health</span>
-                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Ingest CAN-bus packets and benchmark health scores across pilot delivery vans.</p>
-                    </div>
-                  </div>
-                  <div className="p-3 bg-white dark:bg-slate-800/90 rounded-lg border border-slate-200 dark:border-slate-700 flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
-                    <div>
-                      <span className="text-xs font-bold text-slate-900 dark:text-white">Phase 2 (Weeks 7–12): Automated Peak Tariff Avoidance</span>
-                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Schedule depot charging during off-peak windows to reduce power costs.</p>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. HOW IT WORKS WITH ANIMATED PROCESS FLOW */}
-      <section className="py-16 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 transition-colors">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-xl mx-auto mb-10">
-            <p className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-              Workflow
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1.5 font-['Space_Grotesk',sans-serif]">
-              How It Works
-            </h2>
-          </div>
-
-          <ProcessFlow />
-        </div>
-      </section>
-
-      {/* 4. KEY EVALUATION CATEGORIES WITH 3D TILT CARDS */}
-      <section className="py-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 transition-colors">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-xl mx-auto mb-10">
-            <p className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-              Features
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1.5 font-['Space_Grotesk',sans-serif]">
-              Startup Evaluation Pillars
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {displayedCategories.map((cat, idx) => {
-              const Icon = cat.icon;
+      {/* SIMPLE 3-STEP QUICK EXPLANATION */}
+      <section className="relative z-10 py-14 sm:py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {QUICK_STEPS.map((step, idx) => {
+              const Icon = step.icon;
               return (
-                <TiltCard
-                  key={idx}
-                  className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/70 hover:bg-white dark:hover:bg-slate-800 hover:border-indigo-300 dark:hover:border-indigo-500/40 shadow-xs hover:shadow-lg transition-all"
-                >
-                  <div className="p-5 h-full flex flex-col justify-between">
-                    <div>
-                      <div className="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 flex items-center justify-center mb-3 transition-transform group-hover:scale-110 duration-200">
-                        <Icon className="w-4 h-4" />
-                      </div>
-                      <h3 className="text-sm font-bold text-slate-900 dark:text-white">{cat.title}</h3>
-                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">{cat.desc}</p>
+                <RevealBlock key={step.number} delay={idx * 0.06} className="h-full">
+                  <div className="h-full vl-glass rounded-2xl p-6 flex items-start gap-4">
+                    <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-indigo-600/20">
+                      <Icon className="w-5 h-5" aria-hidden="true" />
                     </div>
-                    <div className="mt-3 pt-2.5 border-t border-slate-200 dark:border-slate-700/80 text-[11px] font-medium text-indigo-600 dark:text-indigo-300">
-                      <span>{cat.highlight}</span>
+                    <div>
+                      <p className="text-xs font-semibold text-indigo-700 dark:text-violet-300">
+                        Step {step.number}
+                      </p>
+                      <h2 className="text-base font-bold text-slate-900 dark:text-white mt-0.5">
+                        {step.title}
+                      </h2>
+                      <p className="text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+                        {step.desc}
+                      </p>
                     </div>
                   </div>
-                </TiltCard>
+                </RevealBlock>
               );
             })}
           </div>
-
-          {/* Progressive disclosure toggle */}
-          <div className="mt-8 text-center">
-            <button
-              type="button"
-              onClick={() => setShowAllFeatures(!showAllFeatures)}
-              className="inline-flex items-center gap-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors shadow-xs"
-            >
-              <span>{showAllFeatures ? 'Show fewer features' : 'Explore all 8 validation features'}</span>
-              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showAllFeatures ? 'rotate-180' : ''}`} />
-            </button>
-          </div>
         </div>
       </section>
 
-      {/* 5. PRICING PREVIEW */}
-      <section className="py-16 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 transition-colors">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-xl mx-auto mb-12">
-            <p className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+      <div
+        aria-hidden="true"
+        className="w-full h-px bg-gradient-to-r from-transparent via-violet-500/30 to-transparent"
+      />
+
+      {/* 2. FEATURES SECTION */}
+      <SpatialSection id="features" className="py-20 sm:py-24" parallaxOffset={18}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <RevealBlock className="max-w-2xl mx-auto text-center mb-14">
+            <p className="text-xs font-semibold tracking-wide text-indigo-700 dark:text-violet-300">
+              What You Get
+            </p>
+            <h2
+              className="mt-2.5 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight font-['Space_Grotesk',sans-serif]"
+              style={{ textWrap: 'balance' }}
+            >
+              Everything You Need to Check a Business Idea
+            </h2>
+            <p className="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Easy tools built to answer the most important questions before you spend money or months building.
+            </p>
+          </RevealBlock>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {FEATURES.map((feat, idx) => (
+              <RevealBlock key={feat.title} delay={idx * 0.05} className="h-full">
+                <TiltCard
+                  maxTilt={4}
+                  glowColor={feat.glow}
+                  className="h-full vl-glass rounded-2xl hover:border-indigo-400/50 dark:hover:border-violet-400/50"
+                >
+                  <div className="p-6 sm:p-7 h-full flex flex-col justify-between gap-6">
+                    <div>
+                      <FeatureIcon3D type={feat.type} />
+                      <h3 className="mt-5 text-lg font-bold text-slate-900 dark:text-white tracking-tight font-['Space_Grotesk',sans-serif]">
+                        {feat.title}
+                      </h3>
+                      <p className="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {feat.desc}
+                      </p>
+                    </div>
+                    <p className="pt-4 border-t border-slate-200/80 dark:border-white/10 text-xs font-semibold text-indigo-700 dark:text-cyan-300">
+                      {feat.detail}
+                    </p>
+                  </div>
+                </TiltCard>
+              </RevealBlock>
+            ))}
+          </div>
+
+          <div className="mt-12 text-center">
+            <Link
+              to="/features"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-700 hover:text-indigo-900 dark:text-violet-300 dark:hover:text-white transition-colors"
+            >
+              <span>See all features in plain English</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </SpatialSection>
+
+      <div
+        aria-hidden="true"
+        className="w-full h-px bg-gradient-to-r from-transparent via-sky-500/30 to-transparent"
+      />
+
+      {/* 3. HOW IT WORKS — 4-STEP TIMELINE */}
+      <SpatialSection id="how-it-works" className="py-20 sm:py-24" parallaxOffset={16}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <RevealBlock className="max-w-2xl mx-auto text-center mb-14">
+            <p className="text-xs font-semibold tracking-wide text-sky-700 dark:text-cyan-300">
+              How It Works
+            </p>
+            <h2
+              className="mt-2.5 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight font-['Space_Grotesk',sans-serif]"
+              style={{ textWrap: 'balance' }}
+            >
+              From Rough Thought to Clear Plan
+            </h2>
+            <p className="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Four simple steps show you whether an idea looks promising and what to do first.
+            </p>
+          </RevealBlock>
+
+          <ProcessFlow />
+        </div>
+      </SpatialSection>
+
+      <div
+        aria-hidden="true"
+        className="w-full h-px bg-gradient-to-r from-transparent via-indigo-500/30 to-transparent"
+      />
+
+      {/* 4. SAMPLE REPORT PREVIEW */}
+      <SpatialSection id="preview" className="py-20 sm:py-24" parallaxOffset={20}>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <RevealBlock className="max-w-2xl mx-auto text-center mb-12">
+            <p className="text-xs font-semibold tracking-wide text-indigo-700 dark:text-violet-300">
+              Example Report
+            </p>
+            <h2
+              className="mt-2.5 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight font-['Space_Grotesk',sans-serif]"
+              style={{ textWrap: 'balance' }}
+            >
+              See What Your Results Look Like
+            </h2>
+            <p className="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Click the tabs below to explore an everyday example — a neighborhood app connecting local home cooks with nearby customers.
+            </p>
+          </RevealBlock>
+
+          <RevealBlock delay={0.08}>
+            <ProductPreview3D />
+            <div className="mt-5">
+              <ScoreDisclaimerBanner />
+            </div>
+          </RevealBlock>
+        </div>
+      </SpatialSection>
+
+      <div
+        aria-hidden="true"
+        className="w-full h-px bg-gradient-to-r from-transparent via-violet-500/30 to-transparent"
+      />
+
+      {/* 5. PRICING */}
+      <SpatialSection id="pricing" className="py-20 sm:py-24" parallaxOffset={14}>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <RevealBlock className="max-w-2xl mx-auto text-center mb-14">
+            <p className="text-xs font-semibold tracking-wide text-indigo-700 dark:text-violet-300">
               Pricing
             </p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1.5 font-['Space_Grotesk',sans-serif]">
-              Simple, Transparent Plans
+            <h2
+              className="mt-2.5 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight font-['Space_Grotesk',sans-serif]"
+              style={{ textWrap: 'balance' }}
+            >
+              Simple, Fair Plans
             </h2>
-          </div>
+            <p className="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+              Start free and only upgrade if you want to check and compare lots of ideas.
+            </p>
+          </RevealBlock>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Free */}
-            <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col transition-colors">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Explorer</span>
-              <div className="mt-2.5 flex items-baseline gap-1">
-                <span className="text-3xl font-extrabold text-slate-900 dark:text-white">$0</span>
-                <span className="text-xs text-slate-500">/ forever</span>
-              </div>
-              <p className="text-xs text-slate-600 dark:text-slate-300 mt-1.5">For initial validation.</p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7 items-stretch">
+            {PLANS.map((plan, idx) => (
+              <RevealBlock key={plan.name} delay={idx * 0.08} className="h-full">
+                <TiltCard
+                  maxTilt={3}
+                  glowColor={plan.featured ? 'rgba(109, 40, 217, 0.22)' : 'rgba(99, 102, 241, 0.14)'}
+                  className={`h-full rounded-3xl ${
+                    plan.featured ? 'vl-glass-featured md:-translate-y-2' : 'vl-glass hover:border-indigo-400/40'
+                  }`}
+                >
+                  <div className="p-7 sm:p-8 h-full flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className={`text-sm font-semibold ${
+                            plan.featured
+                              ? 'text-indigo-800 dark:text-violet-200'
+                              : 'text-slate-600 dark:text-slate-400'
+                          }`}
+                        >
+                          {plan.name}
+                        </span>
+                        {plan.featured && (
+                          <span className="text-xs font-semibold text-indigo-700 dark:text-cyan-200">
+                            Most Popular
+                          </span>
+                        )}
+                      </div>
 
-              <ul className="mt-5 space-y-2 text-xs text-slate-600 dark:text-slate-300 flex-1">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                  <span>3 Startup Idea Validations</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                  <span>Overall Score & Verdict</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                  <span>Problem & Market Sizing</span>
-                </li>
-              </ul>
+                      <div className="mt-4 flex items-baseline gap-1.5">
+                        <span className="text-4xl font-bold text-slate-900 dark:text-white font-mono tabular-nums">
+                          {plan.price}
+                        </span>
+                        <span className="text-xs text-slate-500 dark:text-slate-400">{plan.period}</span>
+                      </div>
+                      <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {plan.desc}
+                      </p>
 
-              <Link
-                to="/signup"
-                className="mt-6 block text-center py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
-              >
-                Get Started Free
-              </Link>
-            </div>
+                      <ul className="mt-6 pt-6 border-t border-slate-200/80 dark:border-white/10 space-y-3 text-sm text-slate-700 dark:text-slate-200">
+                        {plan.features.map((f) => (
+                          <li key={f} className="flex items-start gap-2.5">
+                            <CheckCircle2 className="w-4 h-4 text-sky-600 dark:text-cyan-300 shrink-0 mt-0.5" />
+                            <span>{f}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
 
-            {/* Founder Pro (Featured) */}
-            <div className="bg-gradient-to-b from-indigo-900 to-slate-900 text-white p-6 rounded-2xl border border-indigo-500 shadow-lg flex flex-col relative sm:-translate-y-1">
-              <span className="text-[10px] font-extrabold uppercase text-indigo-300 tracking-wider">
-                Most Popular
-              </span>
-              <span className="text-xs font-bold uppercase tracking-wider text-white mt-1">Founder Pro</span>
-              <div className="mt-2.5 flex items-baseline gap-1">
-                <span className="text-3xl font-extrabold text-white">$29</span>
-                <span className="text-xs text-indigo-200">/ month</span>
-              </div>
-              <p className="text-xs text-slate-300 mt-1.5">For active founders and builders.</p>
-
-              <ul className="mt-5 space-y-2 text-xs text-slate-200 flex-1">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
-                  <span>Unlimited Idea Validations</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
-                  <span>Competitor Battlecards & Moats</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
-                  <span>Multi-Idea Comparison</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
-                  <span>Investor Report & PDF Exports</span>
-                </li>
-              </ul>
-
-              <Link
-                to="/signup"
-                className="mt-6 block text-center py-2.5 rounded-lg bg-indigo-500 hover:bg-indigo-600 text-xs font-bold text-white shadow-md transition-colors"
-              >
-                Start 7-Day Trial
-              </Link>
-            </div>
-
-            {/* Studio */}
-            <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col transition-colors">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Venture Studio</span>
-              <div className="mt-2.5 flex items-baseline gap-1">
-                <span className="text-3xl font-extrabold text-slate-900 dark:text-white">$99</span>
-                <span className="text-xs text-slate-500">/ month</span>
-              </div>
-              <p className="text-xs text-slate-600 dark:text-slate-300 mt-1.5">For accelerators and studios.</p>
-
-              <ul className="mt-5 space-y-2 text-xs text-slate-600 dark:text-slate-300 flex-1">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                  <span>Team Workspaces</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                  <span>Portfolio Batch Runs</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                  <span>Direct Supabase Sync</span>
-                </li>
-              </ul>
-
-              <Link
-                to="/pricing"
-                className="mt-6 block text-center py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
-              >
-                Learn More
-              </Link>
-            </div>
+                    <Link
+                      to={plan.to}
+                      className={`mt-8 w-full min-h-[46px] inline-flex items-center justify-center py-3 px-5 rounded-xl text-sm font-semibold whitespace-nowrap ${
+                        plan.featured ? 'vl-btn-primary text-white' : 'vl-btn-secondary'
+                      }`}
+                    >
+                      {plan.cta}
+                    </Link>
+                  </div>
+                </TiltCard>
+              </RevealBlock>
+            ))}
           </div>
         </div>
-      </section>
+      </SpatialSection>
 
-      {/* 6. FAQ SECTION - Accordion Progressive Disclosure */}
-      <section className="py-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 transition-colors">
+      {/* 6. ABOUT SECTION */}
+      <SpatialSection id="about" className="py-16 sm:py-20" parallaxOffset={14}>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <RevealBlock className="vl-glass rounded-3xl p-7 sm:p-10 lg:p-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+              <div className="lg:col-span-5">
+                <p className="text-xs font-semibold tracking-wide text-sky-700 dark:text-cyan-300">
+                  Why We Built This
+                </p>
+                <h2
+                  className="mt-2.5 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight font-['Space_Grotesk',sans-serif]"
+                  style={{ textWrap: 'balance' }}
+                >
+                  Spot Big Problems Before You Spend Your Time and Savings
+                </h2>
+                <p className="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Many great people build products only to discover too few customers wanted them. VentureLens AI helps you ask the smart questions early — in plain language anyone can understand.
+                </p>
+                <Link
+                  to="/about"
+                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-indigo-700 hover:text-indigo-900 dark:text-violet-300 dark:hover:text-white transition-colors"
+                >
+                  <span>Read more about us</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-5">
+                {[
+                  {
+                    icon: Eye,
+                    title: 'Honest Feedback',
+                    desc: 'Points out real weak spots gently so you can fix them early.',
+                    colorClass: 'text-indigo-600 dark:text-violet-300',
+                  },
+                  {
+                    icon: ShieldCheck,
+                    title: 'Your Ideas Stay Yours',
+                    desc: 'Everything you type is kept private in your own account.',
+                    colorClass: 'text-sky-600 dark:text-cyan-300',
+                  },
+                  {
+                    icon: Layers,
+                    title: 'Clear Next Steps',
+                    desc: 'Turns confusing research into simple, doable actions.',
+                    colorClass: 'text-purple-600 dark:text-indigo-300',
+                  },
+                ].map((pillar) => {
+                  const Icon = pillar.icon;
+                  return (
+                    <div
+                      key={pillar.title}
+                      className="p-5 rounded-2xl bg-slate-50/90 dark:bg-[#070c22]/65 border border-slate-200/80 dark:border-white/10"
+                    >
+                      <Icon className={`w-5 h-5 mb-3 ${pillar.colorClass}`} />
+                      <h3 className="text-sm font-bold text-slate-900 dark:text-white">{pillar.title}</h3>
+                      <p className="mt-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {pillar.desc}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </RevealBlock>
+        </div>
+      </SpatialSection>
+
+      {/* 7. FAQ ACCORDION */}
+      <section className="py-16 sm:py-20">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <p className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-              FAQ
+          <RevealBlock className="text-center mb-10">
+            <p className="text-xs font-semibold tracking-wide text-indigo-700 dark:text-violet-300">
+              Helpful Answers
             </p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1.5 font-['Space_Grotesk',sans-serif]">
-              Frequently Asked Questions
+            <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-['Space_Grotesk',sans-serif]">
+              Common Questions
             </h2>
-          </div>
+          </RevealBlock>
 
           <div className="space-y-3">
-            {faqs.map((faq, idx) => {
+            {FAQS.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
                 <div
-                  key={idx}
-                  className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 transition-colors overflow-hidden"
+                  key={faq.q}
+                  className="vl-glass rounded-2xl overflow-hidden transition-colors"
                 >
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full p-4 sm:p-5 flex items-center justify-between text-left gap-4 hover:bg-slate-100/50 dark:hover:bg-slate-800/60 transition-colors"
+                    aria-expanded={isOpen}
+                    className="w-full min-h-[52px] px-5 py-4 sm:px-6 sm:py-5 flex items-center justify-between text-left gap-4 hover:bg-indigo-50/60 dark:hover:bg-white/[0.03] transition-colors cursor-pointer"
                   >
-                    <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                      <HelpCircle className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                      <span>{faq.q}</span>
-                    </span>
+                    <span className="text-sm font-semibold text-slate-900 dark:text-white">{faq.q}</span>
                     <ChevronDown
-                      className={`w-4 h-4 text-slate-400 dark:text-slate-500 transition-transform shrink-0 ${
+                      className={`w-4 h-4 text-indigo-600 dark:text-violet-300 shrink-0 transition-transform duration-200 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-0">
-                      <p className="text-xs text-slate-600 dark:text-slate-300 pl-6 leading-relaxed border-t border-slate-100 dark:border-slate-700/50 pt-3">
+                    <div className="px-5 pb-5 sm:px-6 pt-0">
+                      <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-3 border-t border-slate-200/80 dark:border-white/10">
                         {faq.a}
                       </p>
                     </div>
@@ -539,31 +649,44 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* 7. FINAL CTA */}
-      <section className="py-16 bg-gradient-to-tr from-indigo-950 via-slate-900 to-indigo-900 text-white text-center">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight font-['Space_Grotesk',sans-serif]">
-            Ready to Validate Your Startup Idea?
-          </h2>
-          <p className="mt-3 text-slate-300 text-xs sm:text-sm max-w-xl mx-auto">
-            Get an objective breakdown of demand, competitors, market opportunity, and a phased MVP roadmap in minutes.
-          </p>
-          <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-            <Link
-              to="/new-analysis"
-              id="cta-btn-start"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-indigo-500 hover:bg-indigo-600 text-white px-7 py-3 rounded-xl font-bold text-sm shadow-lg shadow-indigo-500/25 transition-all hover:scale-[1.02]"
+      {/* 8. FINAL CTA */}
+      <section className="py-16 sm:py-24">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <RevealBlock className="relative overflow-hidden rounded-3xl vl-glass-featured px-6 py-14 sm:px-12 sm:py-16 text-center">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 -top-24 h-56 opacity-45 dark:opacity-60"
+              style={{
+                background:
+                  'radial-gradient(ellipse at center, rgba(139,92,246,0.38), rgba(56,189,248,0.12) 50%, transparent 72%)',
+              }}
+            />
+            <h2
+              className="relative text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight font-['Space_Grotesk',sans-serif]"
+              style={{ textWrap: 'balance' }}
             >
-              <span>Validate My Idea</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              to="/signup"
-              className="w-full sm:w-auto inline-flex items-center justify-center text-slate-300 hover:text-white px-5 py-3 text-sm font-semibold"
-            >
-              Create Free Account
-            </Link>
-          </div>
+              Ready to Check Your Idea?
+            </h2>
+            <p className="relative mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-200/90 max-w-xl mx-auto leading-relaxed">
+              It takes just a couple of minutes to write your idea and get clear, beginner-friendly feedback.
+            </p>
+            <div className="relative mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+              <Link
+                to="/new-analysis"
+                id="cta-btn-start"
+                className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 vl-btn-primary text-white px-7 py-3.5 rounded-xl font-semibold text-sm whitespace-nowrap"
+              >
+                <span>Check My Idea</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/signup"
+                className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center vl-btn-secondary px-6 py-3.5 rounded-xl font-semibold text-sm whitespace-nowrap"
+              >
+                Create Free Account
+              </Link>
+            </div>
+          </RevealBlock>
         </div>
       </section>
     </div>

@@ -33,7 +33,6 @@ interface AuthContextType {
   isConfiguredWithSupabase: boolean;
   signUp: (email: string, password: string, fullName: string, organization?: string) => Promise<{ error?: string }>;
   signIn: (email: string, password: string) => Promise<{ error?: string }>;
-  signInWithGoogle: () => Promise<{ error?: string }>;
   signOut: () => Promise<void>;
   resetPassword: (email: string) => Promise<{ error?: string }>;
   updatePassword: (password: string) => Promise<{ error?: string }>;
@@ -336,43 +335,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  // Google OAuth sign in
-  const signInWithGoogle = async () => {
-    try {
-      if (isSupabaseConfigured && supabase) {
-        const redirectTo = `${window.location.origin}/auth/callback`;
-        const { error } = await supabase.auth.signInWithOAuth({
-          provider: 'google',
-          options: {
-            redirectTo,
-            queryParams: {
-              access_type: 'offline',
-              prompt: 'consent',
-            },
-          },
-        });
-
-        if (error) {
-          if (error.message.includes('provider is not enabled') || error.message.includes('Unsupported provider')) {
-            return {
-              error:
-                'Google sign-in is not enabled yet in your Supabase project. Please enable Google in Supabase Dashboard -> Authentication -> Providers -> Google.',
-            };
-          }
-          return { error: error.message };
-        }
-        return {};
-      } else {
-        return {
-          error:
-            'Supabase is not configured yet. To use Google Sign-In, please configure VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY and enable the Google provider in your Supabase Dashboard.',
-        };
-      }
-    } catch (err: any) {
-      return { error: err?.message || 'Failed to initiate Google sign in.' };
-    }
-  };
-
   // Sign out
   const signOut = async () => {
     try {
@@ -465,7 +427,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         isConfiguredWithSupabase: isSupabaseConfigured,
         signUp,
         signIn,
-        signInWithGoogle,
         signOut,
         resetPassword,
         updatePassword,

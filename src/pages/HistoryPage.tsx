@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAnalysis } from '../context/AnalysisContext';
 import { ScoreBadge } from '../components/ScoreBadge';
+import { PlainStatusBadge } from '../components/PlainEnglishHelp';
 import {
   Search,
   Filter,
@@ -50,19 +51,19 @@ export const HistoryPage: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
           <div>
             <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight font-['Space_Grotesk',sans-serif]">
-              Evaluation History
+              Saved Idea Checks
             </h1>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-300 mt-1">
-              Complete archive of your validated startup ideas and investment memos.
+            <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
+              Every idea you&apos;ve checked, saved neatly in one place so you can revisit or compare them anytime.
             </p>
           </div>
 
           <Link
             to="/new-analysis"
-            className="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-xs font-bold shadow-xs transition-colors"
+            className="min-h-[44px] inline-flex items-center gap-2 vl-btn-primary text-white px-4 py-2 rounded-xl text-sm font-bold shadow-xs"
           >
             <PlusCircle className="w-4 h-4" />
-            <span>Validate New Idea</span>
+            <span>Check New Idea</span>
           </Link>
         </div>
 
@@ -111,8 +112,36 @@ export const HistoryPage: React.FC = () => {
         <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs transition-colors">
           {filteredIdeas.length === 0 ? (
             <div className="p-12 text-center">
-              <History className="w-8 h-8 text-slate-300 dark:text-slate-600 mx-auto mb-2" />
-              <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">No evaluations found in history</p>
+              <History className="w-10 h-10 text-indigo-300 dark:text-indigo-700 mx-auto mb-3" />
+              <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                {searchQuery || industryFilter !== 'all' ? 'No ideas match your search' : 'No saved ideas yet'}
+              </h2>
+              <p className="text-sm text-slate-600 dark:text-slate-300 mt-1.5 max-w-md mx-auto">
+                {searchQuery || industryFilter !== 'all'
+                  ? 'Clear your search or filter to see all of your saved ideas.'
+                  : 'Check your first idea in about 2 minutes and your full report will be saved right here.'}
+              </p>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+                {(searchQuery || industryFilter !== 'all') && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchQuery('');
+                      setIndustryFilter('all');
+                    }}
+                    className="min-h-[44px] px-4 py-2 rounded-xl text-sm font-semibold vl-btn-secondary cursor-pointer"
+                  >
+                    Clear Filters
+                  </button>
+                )}
+                <Link
+                  to="/new-analysis"
+                  className="min-h-[44px] inline-flex items-center gap-2 vl-btn-primary text-white px-5 py-2 rounded-xl text-sm font-semibold"
+                >
+                  <PlusCircle className="w-4 h-4" />
+                  <span>Check My First Idea</span>
+                </Link>
+              </div>
             </div>
           ) : (
             <div className="overflow-x-auto">
@@ -154,8 +183,8 @@ export const HistoryPage: React.FC = () => {
                             <span className="text-slate-400 dark:text-slate-500">Pending</span>
                           )}
                         </td>
-                        <td className="p-4 font-semibold text-slate-800 dark:text-slate-200">
-                          {item.analysis?.verdict || 'Analyzing'}
+                        <td className="p-4">
+                          <PlainStatusBadge score={item.analysis?.overall_score} />
                         </td>
                         <td className="p-4 text-slate-500 dark:text-slate-400 text-[11px]">
                           {new Date(item.created_at).toLocaleDateString()}

@@ -13,6 +13,13 @@ import { AnalysisSecondaryNav, ANALYSIS_SECTIONS } from '../components/AnalysisS
 import { fetchSwotAnalysis, generateSwotAnalysis, updateSwotAnalysis } from '../services/swotService';
 import { SwotAnalysisData } from '../types/swot';
 import {
+  MetricGuideCard,
+  PlainStatusBadge,
+  ScoreDisclaimerBanner,
+  SimpleWordsToggle,
+  TermTooltip,
+} from '../components/PlainEnglishHelp';
+import {
   Compass,
   ArrowLeft,
   FileText,
@@ -342,25 +349,28 @@ export const AnalysisDetailPage: React.FC = () => {
 
         {analysis ? (
           <>
+            <ScoreDisclaimerBanner className="mt-6" />
+
             {/* Executive Summary & Radar Score Card */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 my-8">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 my-6">
               {/* Left 2 Cols: Verdict & Summary */}
               <div className="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xs flex flex-col justify-between transition-colors">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <PlainStatusBadge score={analysis.overall_score} />
                       <span
-                        className={`text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full border ${verdictTheme.badge}`}
+                        className={`text-xs font-bold px-3 py-1 rounded-full border ${verdictTheme.badge}`}
                       >
                         {analysis.verdict || verdictTheme.title}
                       </span>
                       <span className="text-xs text-slate-500 dark:text-slate-300 font-medium">
-                        Confidence: <strong className="text-slate-800 dark:text-slate-200 uppercase text-[10px]">{analysis.confidence_indicator || 'High'}</strong>
+                        Confidence: <strong className="text-slate-800 dark:text-slate-200">{analysis.confidence_indicator || 'High'}</strong>
                       </span>
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className="text-xs text-slate-500 dark:text-slate-300 font-semibold">Overall Score:</span>
+                      <span className="text-xs text-slate-600 dark:text-slate-300 font-semibold">Idea Score:</span>
                       <ScoreBadge score={analysis.overall_score} size="xl" />
                     </div>
                   </div>
@@ -439,13 +449,25 @@ export const AnalysisDetailPage: React.FC = () => {
                 tabIndex={-1}
                 className="scroll-mt-36 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xs transition-colors space-y-6 focus:outline-hidden"
               >
-                  <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
                     <div>
-                      <h3 className="text-base font-bold text-slate-900 dark:text-white">Problem & Customer Demand</h3>
-                      <p className="text-xs text-slate-500 dark:text-slate-300 mt-0.5">Evaluating pain intensity and authentic willingness-to-pay</p>
+                      <h3 className="text-base font-bold text-slate-900 dark:text-white">Problem &amp; Customer Demand</h3>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Do people truly need this, and would they pay for it?</p>
                     </div>
-                    <ScoreBadge score={analysis.problem_score} size="md" />
+                    <div className="flex items-center gap-2">
+                      <PlainStatusBadge score={analysis.problem_score} />
+                      <ScoreBadge score={analysis.problem_score} size="md" />
+                    </div>
                   </div>
+
+                  <SimpleWordsToggle>
+                    <p>
+                      This section checks whether your idea solves a real, annoying problem that people actually care about fixing — or just a minor nice-to-have.
+                    </p>
+                    <p>
+                      <strong>Next step:</strong> Ask 5 potential customers how they currently deal with this problem and whether they would pay to make it easier.
+                    </p>
+                  </SimpleWordsToggle>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-100 dark:border-slate-700">
@@ -517,37 +539,58 @@ export const AnalysisDetailPage: React.FC = () => {
                 tabIndex={-1}
                 className="scroll-mt-36 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xs transition-colors space-y-6 focus:outline-hidden"
               >
-                  <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
                     <div>
-                      <h3 className="text-base font-bold text-slate-900 dark:text-white">TAM / SAM / SOM Market Sizing</h3>
-                      <p className="text-xs text-slate-500 dark:text-slate-300 mt-0.5">Top-down and bottom-up market estimation</p>
+                      <h3 className="text-base font-bold text-slate-900 dark:text-white">How Big Is Your Market?</h3>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Plain-English breakdown of Total, Reachable, and Realistic Market Size</p>
                     </div>
-                    <ScoreBadge score={analysis.market_score} size="md" />
+                    <div className="flex items-center gap-2">
+                      <PlainStatusBadge score={analysis.market_score} />
+                      <ScoreBadge score={analysis.market_score} size="md" />
+                    </div>
                   </div>
+
+                  <MetricGuideCard
+                    label="Understanding Your Market Size"
+                    score={analysis.market_score}
+                    whatItMeans="Shows how many potential customers exist overall, how many you can actually reach, and a realistic share you can win early on."
+                    whyItMatters="Even a great product struggles if too few people need it or want to pay for it."
+                    nextStep={
+                      analysis.market_score >= 70
+                        ? 'Focus on one small group of early customers first before expanding.'
+                        : 'Narrow down to a more specific group of customers who feel this problem strongly.'
+                    }
+                  />
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/80">
-                      <span className="text-[10px] font-bold text-slate-500 dark:text-slate-300 uppercase tracking-wider">Total Addressable Market (TAM)</span>
-                      <p className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">
+                      <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
+                        <TermTooltip term="TAM" label="Total Market Opportunity" />
+                      </span>
+                      <p className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1.5">
                         {analysis.market_analysis?.tam || '$10B+'}
                       </p>
-                      <p className="text-xs text-slate-500 dark:text-slate-300 mt-2">The total worldwide addressable demand for this category.</p>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-2">Everyone worldwide who might buy something like this if you had no competitors.</p>
                     </div>
 
                     <div className="p-5 rounded-xl border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/50 dark:bg-indigo-950/40">
-                      <span className="text-[10px] font-bold text-indigo-700 dark:text-indigo-300 uppercase tracking-wider">Serviceable Addressable Market (SAM)</span>
-                      <p className="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1">
+                      <span className="text-xs font-bold text-indigo-800 dark:text-indigo-200">
+                        <TermTooltip term="SAM" label="Market You Can Actually Serve" />
+                      </span>
+                      <p className="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1.5">
                         {analysis.market_analysis?.sam || '$1.5B'}
                       </p>
-                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-2">The portion of TAM targeted by your current geography and tech segment.</p>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-2">The slice of that group your product can realistically reach right now.</p>
                     </div>
 
                     <div className="p-5 rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/50 dark:bg-emerald-950/40">
-                      <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider">Serviceable Obtainable Market (SOM)</span>
-                      <p className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">
+                      <span className="text-xs font-bold text-emerald-800 dark:text-emerald-200">
+                        <TermTooltip term="SOM" label="Your Realistic Market Share" />
+                      </span>
+                      <p className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1.5">
                         {analysis.market_analysis?.som || '$120M'}
                       </p>
-                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-2">Realistic revenue target attainable within Years 1–3 of operations.</p>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-2">What you could realistically aim to earn in your first 1–3 years.</p>
                     </div>
                   </div>
 
@@ -614,13 +657,24 @@ export const AnalysisDetailPage: React.FC = () => {
                 tabIndex={-1}
                 className="scroll-mt-36 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xs transition-colors space-y-6 focus:outline-hidden"
               >
-                  <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
                     <div>
-                      <h3 className="text-base font-bold text-slate-900 dark:text-white">Competitors & Strategic Moats</h3>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Benchmarking direct alternatives and uncovering unserved white-space</p>
+                      <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                        Competitors &amp; <TermTooltip term="Moat" label="What Makes You Hard to Copy" />
+                      </h3>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">See who already offers something similar and where you can stand out</p>
                     </div>
-                    <ScoreBadge score={analysis.competition_score} size="md" />
+                    <div className="flex items-center gap-2">
+                      <PlainStatusBadge score={analysis.competition_score} />
+                      <ScoreBadge score={analysis.competition_score} size="md" />
+                    </div>
                   </div>
+
+                  <SimpleWordsToggle>
+                    <p>
+                      Having competitors isn&apos;t automatically bad — it proves people are willing to pay! The key is picking one thing you do better, simpler, or cheaper.
+                    </p>
+                  </SimpleWordsToggle>
 
                   {/* Moat & Differentiation Callout */}
                   <div className="p-4 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-100 dark:border-indigo-900/60">
@@ -800,13 +854,25 @@ export const AnalysisDetailPage: React.FC = () => {
                 tabIndex={-1}
                 className="scroll-mt-36 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xs transition-colors space-y-6 focus:outline-hidden"
               >
-                  <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
                     <div>
-                      <h3 className="text-base font-bold text-slate-900 dark:text-white">Business Model & Unit Economics</h3>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pricing models, gross margins, and customer acquisition</p>
+                      <h3 className="text-base font-bold text-slate-900 dark:text-white">How You Could Make Money</h3>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Pricing ideas, money kept after costs, and what it takes to earn a profit</p>
                     </div>
-                    <ScoreBadge score={analysis.revenue_score} size="md" />
+                    <div className="flex items-center gap-2">
+                      <PlainStatusBadge score={analysis.revenue_score} />
+                      <ScoreBadge score={analysis.revenue_score} size="md" />
+                    </div>
                   </div>
+
+                  <SimpleWordsToggle>
+                    <p>
+                      This looks at whether your <TermTooltip term="LTV" label="Revenue Expected From One Customer" /> is meaningfully higher than your <TermTooltip term="CAC" label="Cost to Get One Customer" />.
+                    </p>
+                    <p>
+                      In simple terms: if you spend $20 in ads to win one customer, you want that customer to bring in much more than $20 over time.
+                    </p>
+                  </SimpleWordsToggle>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-100 dark:border-slate-700">
@@ -899,18 +965,22 @@ export const AnalysisDetailPage: React.FC = () => {
                     <div>
                       <div className="flex items-center gap-2">
                         <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-                          Financial Simulator & Projections
+                          Simple Money Planner &amp; Estimates
                         </h3>
-                        <span className="px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-400/20">
-                          SIMULATOR
-                        </span>
                       </div>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                        Interactive runway, unit economics, and 3-year P&L cash-flow models
+                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+                        Test pricing, customer costs, and <TermTooltip term="Runway" label="How Many Months Your Money Can Last" />
                       </p>
                     </div>
                   </div>
                 </div>
+                <SimpleWordsToggle className="mb-5">
+                  <p>
+                    <strong>Cost to Get One Customer (CAC):</strong> What you spend on ads/sales to win one buyer.{' '}
+                    <strong>Customers Who Stop Using Your Product (Churn):</strong> The share who cancel each month.{' '}
+                    <strong>Break-Even:</strong> When monthly income finally covers all your monthly costs.
+                  </p>
+                </SimpleWordsToggle>
                 <FinancialProjectionTab idea={idea} />
               </section>
 
@@ -920,13 +990,22 @@ export const AnalysisDetailPage: React.FC = () => {
                 tabIndex={-1}
                 className="scroll-mt-36 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xs transition-colors space-y-6 focus:outline-hidden"
               >
-                  <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
                     <div>
-                      <h3 className="text-base font-bold text-slate-900 dark:text-white">Technical Feasibility & Architecture</h3>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Complexity evaluation, stack guidance, and scalability discovery</p>
+                      <h3 className="text-base font-bold text-slate-900 dark:text-white">How Hard Is It to Build?</h3>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Simple look at technical effort, tools needed, and possible roadblocks</p>
                     </div>
-                    <ScoreBadge score={analysis.technical_score} size="md" />
+                    <div className="flex items-center gap-2">
+                      <PlainStatusBadge score={analysis.technical_score} />
+                      <ScoreBadge score={analysis.technical_score} size="md" />
+                    </div>
                   </div>
+
+                  <SimpleWordsToggle>
+                    <p>
+                      You don&apos;t need to build the full product on day one. Start with the <TermTooltip term="MVP" label="First Simple Version" /> — even a simple website, spreadsheet, or demo video lets you test if people care before hiring developers.
+                    </p>
+                  </SimpleWordsToggle>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 shadow-2xs">
@@ -1004,15 +1083,21 @@ export const AnalysisDetailPage: React.FC = () => {
                 tabIndex={-1}
                 className="scroll-mt-36 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xs transition-colors space-y-6 focus:outline-hidden"
               >
-                  <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
                     <div>
-                      <h3 className="text-base font-bold text-slate-900 dark:text-white">Pre-Mortem Risk Assessment Matrix</h3>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Identify fatal vulnerabilities before committing capital</p>
+                      <h3 className="text-base font-bold text-slate-900 dark:text-white">Biggest Risks to Watch Out For</h3>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Catch potential problems early — before spending a lot of time or money</p>
                     </div>
-                    <span className="text-xs font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-900/60 px-3 py-1 rounded-full">
-                      {analysis.risks?.length || 0} Core Risks Cataloged
+                    <span className="text-xs font-bold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-900/60 px-3 py-1 rounded-full">
+                      {analysis.risks?.length || 0} Key Risks Found
                     </span>
                   </div>
+
+                  <SimpleWordsToggle>
+                    <p>
+                      Every business has risks — spotting them early is a good thing. Start by testing the biggest risk first with a small, cheap experiment.
+                    </p>
+                  </SimpleWordsToggle>
 
                   <div className="space-y-4">
                     {analysis.risks?.map((risk, idx) => (

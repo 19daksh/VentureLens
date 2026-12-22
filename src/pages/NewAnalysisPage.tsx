@@ -23,7 +23,17 @@ import {
 
 const SAMPLE_IDEAS = [
   {
-    name: 'CarePath AI - B2B Clinical Notes & Prior Authorization',
+    name: 'HomePlate — Local Home Cooks App (Beginner Example)',
+    title: 'HomePlate',
+    industry: 'Marketplace & Platforms',
+    target_audience: 'Busy families, students, and neighbors who want fresh home-cooked meals nearby',
+    description:
+      'Many talented home cooks love making fresh meals, while busy neighbors are tired of expensive fast food. HomePlate is a simple app that connects local home cooks with nearby customers who can browse daily menus, order safely, and pick up dinner just a few blocks away.',
+    additional_info:
+      'We would start in one neighborhood with 10 local cooks and take a small fee per meal ordered. Local food safety rules will be important to check first.',
+  },
+  {
+    name: 'CarePath AI — Clinic Notes Helper',
     title: 'CarePath AI',
     industry: 'HealthTech',
     target_audience: 'Independent outpatient clinics and multi-specialty physician practices in the US',
@@ -223,15 +233,15 @@ export const NewAnalysisPage: React.FC = () => {
     e.preventDefault();
 
     if (!title.trim()) {
-      setFormError('Please enter a startup title.');
+      setFormError('Please give your idea a short name so you can find it later (for example: "HomePlate").');
       return;
     }
     if (!description.trim() || description.trim().length < 20) {
-      setFormError('Please describe the problem and solution with at least 20 characters.');
+      setFormError('Please write at least one short sentence (20+ characters) explaining what your idea does and who it helps.');
       return;
     }
     if (!targetAudience.trim()) {
-      setFormError('Please specify the target customer audience.');
+      setFormError('Please tell us who would use or buy this (for example: "Busy parents" or "Small shop owners").');
       return;
     }
 
@@ -266,22 +276,25 @@ export const NewAnalysisPage: React.FC = () => {
         <div className="text-center mb-8">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-800/80 text-indigo-700 dark:text-indigo-300 text-xs font-semibold mb-3">
             <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-            <span>Institutional Due Diligence</span>
+            <span>Takes about 2 minutes · You can edit later</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight font-['Space_Grotesk',sans-serif]">
-            Validate a New Startup Idea
+            Tell Us About Your Startup Idea
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2 max-w-xl mx-auto leading-relaxed">
-            Provide the details of your concept. Our server-side Gemini engine will analyze market sizing, competitor moats, unit economics, risks, and your MVP roadmap.
+          <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-xl mx-auto leading-relaxed">
+            Use simple, everyday words — no business terms needed. Our AI will check customer demand, market size, competitors, risks, and your best first steps.
           </p>
         </div>
 
         {/* Quick Sample Selector Buttons */}
-        <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs mb-6 transition-colors">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+        <div className="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs mb-6 transition-colors">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
               <Zap className="w-3.5 h-3.5 text-amber-500" />
-              <span>Or try an instant sample template:</span>
+              <span>Not sure what to write? Try an example:</span>
+            </span>
+            <span className="text-[11px] text-slate-500 dark:text-slate-400">
+              Click any example to auto-fill the form
             </span>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -291,7 +304,7 @@ export const NewAnalysisPage: React.FC = () => {
                 type="button"
                 id={`sample-idea-btn-${idx}`}
                 onClick={() => handleApplySample(s)}
-                className="text-[11px] font-semibold bg-slate-50 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 hover:text-indigo-700 dark:hover:text-indigo-300 hover:border-indigo-300 dark:hover:border-indigo-700 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-slate-600 dark:text-slate-300 transition-colors"
+                className="min-h-[40px] text-xs font-medium bg-slate-50 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 hover:text-indigo-700 dark:hover:text-indigo-300 hover:border-indigo-300 dark:hover:border-indigo-700 border border-slate-200 dark:border-slate-700 rounded-lg px-3.5 py-2 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
               >
                 {s.name}
               </button>
@@ -316,35 +329,35 @@ export const NewAnalysisPage: React.FC = () => {
             </div>
 
             <h2 className="text-xl font-bold text-slate-900 dark:text-white font-['Space_Grotesk',sans-serif]">
-              Running Venture Validation Engine...
+              Checking Your Idea...
             </h2>
 
-            <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mt-2 min-h-[20px]">
-              {analysisProgressStep || 'Engaging server-side Gemini analysis...'}
+            <p className="text-sm font-medium text-indigo-600 dark:text-indigo-400 mt-2 min-h-[20px]">
+              {analysisProgressStep || 'Researching your market and customers...'}
             </p>
 
-            {/* Simulated multi-step progress bar */}
+            {/* Progress bar */}
             <div className="w-full max-w-md mx-auto bg-slate-100 dark:bg-slate-800 h-2 rounded-full mt-6 overflow-hidden">
               <div className="bg-indigo-600 h-full rounded-full animate-pulse w-3/4 transition-all duration-500" />
             </div>
 
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left max-w-lg mx-auto">
-              <div className="p-3 bg-slate-50 dark:bg-slate-800/80 rounded-lg border border-slate-100 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-300">
-                <p className="font-bold text-slate-800 dark:text-slate-200">1. TAM / SAM / SOM</p>
-                <p className="text-slate-500 dark:text-slate-400 mt-0.5">Triangulating market size</p>
+              <div className="p-3 bg-slate-50 dark:bg-slate-800/80 rounded-lg border border-slate-100 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300">
+                <p className="font-bold text-slate-800 dark:text-slate-200">1. Market Size</p>
+                <p className="text-slate-500 dark:text-slate-400 mt-0.5">Estimating how many people may buy</p>
               </div>
-              <div className="p-3 bg-slate-50 dark:bg-slate-800/80 rounded-lg border border-slate-100 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-300">
-                <p className="font-bold text-slate-800 dark:text-slate-200">2. Competitor Moat</p>
-                <p className="text-slate-500 dark:text-slate-400 mt-0.5">Finding defensible wedges</p>
+              <div className="p-3 bg-slate-50 dark:bg-slate-800/80 rounded-lg border border-slate-100 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300">
+                <p className="font-bold text-slate-800 dark:text-slate-200">2. Competitors</p>
+                <p className="text-slate-500 dark:text-slate-400 mt-0.5">Finding similar options & gaps</p>
               </div>
-              <div className="p-3 bg-slate-50 dark:bg-slate-800/80 rounded-lg border border-slate-100 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-300">
-                <p className="font-bold text-slate-800 dark:text-slate-200">3. Phased MVP</p>
-                <p className="text-slate-500 dark:text-slate-400 mt-0.5">Prioritizing core launch</p>
+              <div className="p-3 bg-slate-50 dark:bg-slate-800/80 rounded-lg border border-slate-100 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300">
+                <p className="font-bold text-slate-800 dark:text-slate-200">3. First Steps</p>
+                <p className="text-slate-500 dark:text-slate-400 mt-0.5">Planning your simplest launch</p>
               </div>
             </div>
 
-            <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-6">
-              Evaluation typically takes 15–35 seconds. Please do not close this window.
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-6">
+              This usually takes 15–35 seconds. Please keep this page open.
             </p>
           </div>
         ) : (
@@ -361,10 +374,10 @@ export const NewAnalysisPage: React.FC = () => {
             )}
 
             <form onSubmit={handleSubmit} className="space-y-6">
-              {/* 1. Startup Title */}
+              {/* 1. Idea Name */}
               <div>
-                <label htmlFor="idea-input-title" className="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">
-                  Startup Concept Title *
+                <label htmlFor="idea-input-title" className="block text-sm font-semibold text-slate-900 dark:text-white mb-1">
+                  What do you want to call your idea? <span className="text-rose-600 dark:text-rose-400">*</span>
                 </label>
                 <input
                   type="text"
@@ -372,22 +385,25 @@ export const NewAnalysisPage: React.FC = () => {
                   required
                   value={title}
                   onChange={e => setTitle(e.target.value)}
-                  placeholder="e.g. CarePath AI, HyperCharge Logistics"
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs shadow-xs focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  placeholder="Example: HomePlate (a local home-cooked meals app)"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm shadow-xs focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                 />
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                  Doesn&apos;t need to be final — you can change this later.
+                </p>
               </div>
 
-              {/* 2. Industry */}
+              {/* 2. Category & Customers */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="idea-select-industry" className="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">
-                    Industry / Sector *
+                  <label htmlFor="idea-select-industry" className="block text-sm font-semibold text-slate-900 dark:text-white mb-1">
+                    What area is it in? <span className="text-rose-600 dark:text-rose-400">*</span>
                   </label>
                   <select
                     id="idea-select-industry"
                     value={industry}
                     onChange={e => setIndustry(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs shadow-xs bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-sm shadow-xs bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   >
                     {INDUSTRIES.map(ind => (
                       <option key={ind} value={ind}>
@@ -395,27 +411,30 @@ export const NewAnalysisPage: React.FC = () => {
                       </option>
                     ))}
                   </select>
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                    Pick the closest match — it helps us find relevant competitors.
+                  </p>
                 </div>
 
                 {industry === 'Other' && (
                   <div>
-                    <label htmlFor="idea-input-custom-industry" className="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">
-                      Specify Industry *
+                    <label htmlFor="idea-input-custom-industry" className="block text-sm font-semibold text-slate-900 dark:text-white mb-1">
+                      Tell us the area <span className="text-rose-600 dark:text-rose-400">*</span>
                     </label>
                     <input
                       type="text"
                       id="idea-input-custom-industry"
                       value={customIndustry}
                       onChange={e => setCustomIndustry(e.target.value)}
-                      placeholder="e.g. Aerospace, PropTech"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs shadow-xs focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                      placeholder="Example: Pet care, Local food, Tutoring"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm shadow-xs focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     />
                   </div>
                 )}
 
                 <div className={industry === 'Other' ? 'sm:col-span-2' : ''}>
-                  <label htmlFor="idea-input-audience" className="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">
-                    Target Audience / Buyer Persona *
+                  <label htmlFor="idea-input-audience" className="block text-sm font-semibold text-slate-900 dark:text-white mb-1">
+                    Who are your customers? <span className="text-rose-600 dark:text-rose-400">*</span>
                   </label>
                   <input
                     type="text"
@@ -423,45 +442,48 @@ export const NewAnalysisPage: React.FC = () => {
                     required
                     value={targetAudience}
                     onChange={e => setTargetAudience(e.target.value)}
-                    placeholder="e.g. Independent clinic owners, SMB Shopify merchants, Series A VP Eng"
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs shadow-xs focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    placeholder="Example: Busy families and students in my city"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm shadow-xs focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   />
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                    Here&apos;s why we ask: knowing who you help makes market and pricing advice much more useful.
+                  </p>
                 </div>
               </div>
 
-              {/* 3. Description (Problem & Solution) */}
+              {/* 3. Plain-English Description */}
               <div>
-                <div className="flex items-center justify-between mb-1">
-                  <div className="flex items-center gap-2">
-                    <label htmlFor="idea-input-description" className="block text-xs font-bold text-slate-800 dark:text-slate-200">
-                      Concept Description & Core Value Proposition *
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <label htmlFor="idea-input-description" className="block text-sm font-semibold text-slate-900 dark:text-white">
+                      Explain your idea in simple words <span className="text-rose-600 dark:text-rose-400">*</span>
                     </label>
                     <button
                       type="button"
                       onClick={toggleInlineDictation}
                       id="inline-mic-dictate-btn"
-                      className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-md transition-all border ${
+                      className={`inline-flex items-center gap-1 min-h-[32px] text-xs font-semibold px-2.5 py-1 rounded-md transition-all border cursor-pointer ${
                         isInlineDictating
-                          ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border-rose-300 dark:border-rose-800 animate-pulse'
-                          : 'bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 border-slate-200 dark:border-slate-700'
+                          ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border-rose-300 dark:border-rose-800'
+                          : 'bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border-slate-200 dark:border-slate-700'
                       }`}
-                      title={isInlineDictating ? 'Click to stop dictation' : 'Click to dictate directly into description with microphone'}
+                      title={isInlineDictating ? 'Click to stop speaking' : 'Click to speak your idea instead of typing'}
                     >
                       {isInlineDictating ? (
                         <>
-                          <Radio className="w-3 h-3 text-rose-500 animate-ping" />
+                          <Radio className="w-3.5 h-3.5 text-rose-500 animate-ping" />
                           <span>Listening...</span>
                         </>
                       ) : (
                         <>
-                          <Mic className="w-3 h-3" />
-                          <span>Dictate with Mic</span>
+                          <Mic className="w-3.5 h-3.5" />
+                          <span>Speak instead of typing</span>
                         </>
                       )}
                     </button>
                   </div>
-                  <span className="text-[10px] text-slate-400 dark:text-slate-500">
-                    {description.length} chars (minimum 20)
+                  <span className="text-xs text-slate-500 dark:text-slate-400">
+                    {description.length} characters (at least 20)
                   </span>
                 </div>
                 <textarea
@@ -470,9 +492,12 @@ export const NewAnalysisPage: React.FC = () => {
                   required
                   value={description}
                   onChange={e => setDescription(e.target.value)}
-                  placeholder="Explain the specific friction or painful problem your customer faces, how your proposed solution addresses it, and why existing alternatives are insufficient..."
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs shadow-xs focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 leading-relaxed"
+                  placeholder="Example: An app that connects local home cooks with nearby customers who want fresh, affordable dinners without paying huge delivery fees."
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm shadow-xs focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 leading-relaxed"
                 />
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                  Tip: Mention what problem people face and how your idea makes life easier. Simple sentences work best.
+                </p>
 
                 {/* Instant SWOT Analysis Generator Callout */}
                 <div className="mt-3 p-4 rounded-xl bg-linear-to-r from-indigo-50/80 via-purple-50/50 to-slate-50 dark:from-indigo-950/40 dark:via-purple-950/20 dark:to-slate-900 border border-indigo-200/80 dark:border-indigo-800/60 shadow-xs">
@@ -484,14 +509,11 @@ export const NewAnalysisPage: React.FC = () => {
                       <div>
                         <div className="flex items-center gap-1.5">
                           <h4 className="text-xs font-bold text-slate-900 dark:text-white">
-                            Instant AI SWOT Analysis
+                            Quick Strengths &amp; Risks Preview (Optional)
                           </h4>
-                          <span className="text-[9px] font-extrabold px-1.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300">
-                            GEMINI 3.8
-                          </span>
                         </div>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                          Generate an interactive 4-quadrant matrix & TOWS playbook directly from your description
+                        <p className="text-[11px] text-slate-600 dark:text-slate-300">
+                          A fast 4-box checklist (SWOT) of what helps or could challenge your idea
                         </p>
                       </div>
                     </div>
@@ -599,26 +621,29 @@ export const NewAnalysisPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* 4. Optional Additional Information */}
+              {/* 4. Optional Extra Details */}
               <div>
-                <label htmlFor="idea-input-additional" className="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">
-                  Optional Additional Context (Pilots, Competitors, Pricing ideas)
+                <label htmlFor="idea-input-additional" className="block text-sm font-semibold text-slate-900 dark:text-white mb-1">
+                  Extra details <span className="font-normal text-slate-500 dark:text-slate-400">(Optional)</span>
                 </label>
                 <textarea
                   id="idea-input-additional"
                   rows={3}
                   value={additionalInfo}
                   onChange={e => setAdditionalInfo(e.target.value)}
-                  placeholder="e.g. Any customer discovery calls conducted, known pilot interest, target pricing tiers, or specific concerns you want the AI to evaluate..."
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs shadow-xs focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 leading-relaxed"
+                  placeholder="Example: What price you might charge, competitors you know about, or people who already said they'd try it."
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm shadow-xs focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 leading-relaxed"
                 />
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                  Don&apos;t know the answer? Leave it blank — it&apos;s totally optional.
+                </p>
               </div>
 
-              {/* Security notice */}
-              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 flex items-center gap-3 text-[11px] text-slate-600 dark:text-slate-300">
+              {/* Privacy notice */}
+              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 flex items-center gap-3 text-xs text-slate-600 dark:text-slate-300">
                 <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                 <span>
-                  Requests are secured server-side. Your inputs are isolated via PostgreSQL Row-Level Security.
+                  Your idea stays private inside your account. AI results are helpful guidance, not a guarantee of success.
                 </span>
               </div>
 
@@ -626,10 +651,10 @@ export const NewAnalysisPage: React.FC = () => {
               <button
                 type="submit"
                 id="idea-submit-analyze-btn"
-                className="w-full flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 px-6 rounded-xl text-xs sm:text-sm shadow-md transition-all hover:scale-[1.01]"
+                className="w-full min-h-[48px] flex items-center justify-center gap-2 vl-btn-primary text-white font-bold py-3.5 px-6 rounded-xl text-sm shadow-md cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" />
-                <span>Validate Idea with Gemini</span>
+                <span>Check My Idea</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </form>

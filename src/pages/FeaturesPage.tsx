@@ -1,183 +1,162 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { CheckCircle2, ArrowRight } from 'lucide-react';
+import { AmbientBackdrop } from '../components/AmbientBackdrop';
 import { BackButton } from '../components/BackButton';
 import { TiltCard } from '../components/TiltCard';
-import {
-  Target,
-  TrendingUp,
-  Users,
-  DollarSign,
-  Cpu,
-  ShieldAlert,
-  Rocket,
-  FileText,
-  CheckCircle2,
-  ArrowRight,
-} from 'lucide-react';
+import { FeatureIcon3D, FeatureVisualType } from '../components/FeatureIcon3D';
+import { RevealBlock } from '../components/SpatialSection';
+
+const DEEP_FEATURES: Array<{
+  type: FeatureVisualType;
+  title: string;
+  label: string;
+  desc: string;
+  points: string[];
+}> = [
+  {
+    type: 'analysis',
+    title: 'Simple Idea Check',
+    label: 'Demand & Effort',
+    desc: 'Find out whether customers actually need your idea, how hard it is to build, and what to double-check first.',
+    points: [
+      'How urgent the problem really is',
+      'Plain-English score & clear next label',
+      'Easy questions to ask real customers',
+    ],
+  },
+  {
+    type: 'market',
+    title: 'Market Size Research',
+    label: 'Real-World Search',
+    desc: 'Understand the Total Market Opportunity, the Market You Can Actually Serve, and Your Realistic Market Share.',
+    points: [
+      'Simple explanations behind every number',
+      'Current trends helping or hurting demand',
+      'Best starter customer group to focus on',
+    ],
+  },
+  {
+    type: 'competitors',
+    title: 'Competitor Check',
+    label: 'Stand Out',
+    desc: 'See who already offers something similar, what people like about them, and what they are missing.',
+    points: [
+      'Easy competitor list & feature comparison',
+      'Strengths and weaknesses in plain words',
+      'Where your idea can offer something better',
+    ],
+  },
+  {
+    type: 'financials',
+    title: 'Simple Money Planner',
+    label: 'Costs & Income',
+    desc: 'Test prices, the Cost to Get One Customer, expected income, and how many months your money can last.',
+    points: [
+      'Simple sliders — adjust numbers easily',
+      'See if customers pay back your ad spend',
+      'Clear 3-year income and cost chart',
+    ],
+  },
+  {
+    type: 'advisor',
+    title: 'Friendly AI Advisor',
+    label: 'Chat & Voice',
+    desc: 'Ask anything about your report by typing or speaking out loud, explained at whatever pace works for you.',
+    points: [
+      'Real-time voice conversation option',
+      'Answers based on your saved idea',
+      'Helps you think through risks and pricing',
+    ],
+  },
+  {
+    type: 'reports',
+    title: 'Easy-to-Share Reports',
+    label: 'Share & Save',
+    desc: 'Turn your evaluation into a clean summary ready to print, save as PDF, or share with mentors and investors.',
+    points: [
+      'Clean printable report layout',
+      'Visual score charts anyone can read',
+      'Private link sharing when you choose',
+    ],
+  },
+];
 
 export const FeaturesPage: React.FC = () => {
-  const deepFeatures = [
-    {
-      icon: Target,
-      title: 'Problem & Willingness-to-Pay Validation',
-      tag: 'Critical Gate',
-      desc: 'We evaluate customer pain severity (Critical, High, Moderate, Low), friction frequency (Daily, Weekly, Occasional), and whether existing workarounds indicate authentic budget allocation.',
-      points: [
-        'Frequency vs. Severity pain matrix',
-        'Customer interview hypothesis prompts',
-        'Workaround expenditure analysis',
-      ],
-    },
-    {
-      icon: TrendingUp,
-      title: 'TAM, SAM & SOM Market Sizing',
-      tag: 'Market Sizing',
-      desc: 'Avoid naive top-down market sizing. VentureLens AI breaks down Total Addressable Market, Serviceable Addressable Market, and Serviceable Obtainable Market (Years 1-3) with explicit assumptions.',
-      points: [
-        'Bottom-up & Top-down triangulated estimates',
-        'Industry CAGR and secular tailwinds',
-        'Early Beachhead market isolation',
-      ],
-    },
-    {
-      icon: Users,
-      title: 'Competitor Moat & White-Space Mapping',
-      tag: 'Defensibility',
-      desc: 'Deep-dives into direct incumbents, indirect alternatives, and spreadsheets. Pinpoints specific product, pricing, or distribution vulnerabilities.',
-      points: [
-        'Incumbent strength vs. weakness breakdown',
-        'Strategic wedge identification',
-        'Defensibility and switching cost evaluation',
-      ],
-    },
-    {
-      icon: DollarSign,
-      title: 'Business Model & Unit Economics',
-      tag: 'Monetization',
-      desc: 'Identifies the optimal revenue model (SaaS, usage, marketplace take-rate, transactional) and projects realistic CAC, LTV:CAC, and margin targets.',
-      points: [
-        'Recommended pricing tier structure',
-        'Expected payback period benchmarks',
-        'Secondary expansion revenue streams',
-      ],
-    },
-    {
-      icon: Cpu,
-      title: 'Technical Feasibility & Architecture',
-      tag: 'Engineering',
-      desc: 'Evaluates architectural complexity, API reliance, hardware or regulatory constraints, and machine learning requirements before you hire engineers.',
-      points: [
-        'Recommended tech stack & frameworks',
-        'High-risk dependencies & API lockout risks',
-        'Scalability bottlenecks at 10x scale',
-      ],
-    },
-    {
-      icon: ShieldAlert,
-      title: 'Pre-Mortem Risk Matrix',
-      tag: 'Risk Management',
-      desc: 'Categorizes critical failure points across Market, Execution, Regulatory, Financial, and Competitive axes, paired with proactive mitigations.',
-      points: [
-        'Severity, probability, and impact ratings',
-        'Pre-launch mitigation battle-plan',
-        'Regulatory and compliance alerts',
-      ],
-    },
-    {
-      icon: Rocket,
-      title: 'Phased MVP Roadmap Scoping',
-      tag: 'Execution',
-      desc: 'Forces lean discipline. Separates non-negotiable must-haves from distraction features, organizing build milestones into 4–8 week release cycles.',
-      points: [
-        'Must-have vs. Nice-to-have classification',
-        'Target launch timeline with measurable goals',
-        'Clear validation milestones before code expansion',
-      ],
-    },
-    {
-      icon: FileText,
-      title: 'Investor Memo & Report Generation',
-      tag: 'Fundraising',
-      desc: 'Turns the entire validation into a clean, printable executive summary formatted like venture capital investment memos.',
-      points: [
-        'Print-optimized layout for PDF export',
-        'Visual radar charts and scoring distribution',
-        'Shareable link for syndicates and angel networks',
-      ],
-    },
-  ];
-
   return (
-    <div className="bg-slate-50 dark:bg-slate-950 min-h-screen py-16 transition-colors">
+    <div className="relative min-h-screen bg-[#F3F2F5] dark:bg-[#040714] text-[#252238] dark:text-slate-100 pt-28 pb-20 overflow-x-clip transition-colors">
+      <AmbientBackdrop />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
-          <BackButton to="/" label="Back to Home" />
-        </div>
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 bg-indigo-100/60 dark:bg-indigo-950/80 px-3 py-1 rounded-full">
-            Feature Deep Dive
-          </span>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-3 font-['Space_Grotesk',sans-serif]">
-            Everything you need to stress-test your startup
-          </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
-            Built on institutional venture diligence frameworks to help founders navigate market reality before committing capital.
-          </p>
+          <BackButton to="/" label="Back to Home" className="text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white" />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {deepFeatures.map((feat, idx) => {
-            const Icon = feat.icon;
-            return (
-              <TiltCard
-                key={idx}
-                className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-xl hover:border-indigo-300 dark:hover:border-indigo-500/60 transition-all flex flex-col justify-between"
-              >
-                <div className="p-7 h-full flex flex-col justify-between">
+        <RevealBlock className="text-center max-w-3xl mx-auto mb-14">
+          <p className="text-xs font-semibold tracking-wide text-indigo-700 dark:text-violet-300">
+            Features
+          </p>
+          <h1
+            className="text-3xl sm:text-5xl font-bold mt-2.5 tracking-tight font-['Space_Grotesk',sans-serif] vl-text-gradient"
+            style={{ textWrap: 'balance' }}
+          >
+            Everything You Need to Check Your Idea
+          </h1>
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-4 leading-relaxed">
+            Simple tools written in everyday language so anyone can explore a business idea with confidence.
+          </p>
+        </RevealBlock>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {DEEP_FEATURES.map((feat, idx) => (
+            <RevealBlock key={feat.title} delay={idx * 0.05} className="h-full">
+              <TiltCard className="h-full vl-glass rounded-3xl hover:border-indigo-400/50 dark:hover:border-violet-400/50">
+                <div className="p-7 h-full flex flex-col justify-between gap-6">
                   <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-700/60 flex items-center justify-center transition-transform group-hover:scale-110">
-                        <Icon className="w-5 h-5" />
-                      </div>
-                      <span className="text-[11px] font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-900/40 border border-indigo-100 dark:border-indigo-700/60 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-                        {feat.tag}
+                    <div className="flex items-start justify-between gap-4 mb-5">
+                      <FeatureIcon3D type={feat.type} />
+                      <span className="text-xs font-semibold text-sky-700 dark:text-cyan-300">
+                        {feat.label}
                       </span>
                     </div>
-                    <h3 className="text-lg font-bold text-slate-900 dark:text-white">{feat.title}</h3>
-                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">{feat.desc}</p>
+                    <h2 className="text-xl font-bold text-slate-900 dark:text-white font-['Space_Grotesk',sans-serif]">
+                      {feat.title}
+                    </h2>
+                    <p className="text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">
+                      {feat.desc}
+                    </p>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 space-y-2.5">
-                    {feat.points.map((pt, pIdx) => (
-                      <div key={pIdx} className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-200">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400 shrink-0" />
+                  <ul className="pt-5 border-t border-slate-200/80 dark:border-white/10 space-y-2.5 text-sm text-slate-700 dark:text-slate-200">
+                    {feat.points.map((pt) => (
+                      <li key={pt} className="flex items-start gap-2.5">
+                        <CheckCircle2 className="w-4 h-4 text-sky-600 dark:text-cyan-300 shrink-0 mt-0.5" />
                         <span>{pt}</span>
-                      </div>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               </TiltCard>
-            );
-          })}
+            </RevealBlock>
+          ))}
         </div>
 
-        <div className="mt-16 text-center bg-indigo-900 dark:bg-indigo-950 rounded-2xl p-10 text-white shadow-xl border border-indigo-800/60">
-          <h2 className="text-2xl sm:text-3xl font-bold font-['Space_Grotesk',sans-serif]">
-            Ready to test your concept against this framework?
+        <RevealBlock className="mt-16 text-center vl-glass-featured rounded-3xl p-8 sm:p-12">
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-['Space_Grotesk',sans-serif]">
+            Ready to try it with your own idea?
           </h2>
-          <p className="text-xs sm:text-sm text-indigo-200 dark:text-indigo-300 mt-2 max-w-xl mx-auto">
-            Input your title, audience, and description. VentureLens AI provides your complete multi-dimensional analysis in seconds.
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-3 max-w-xl mx-auto">
+            Just describe it in simple words and get clear feedback in minutes.
           </p>
-          <div className="mt-6">
+          <div className="mt-7">
             <Link
               to="/new-analysis"
-              className="inline-flex items-center gap-2 bg-indigo-500 hover:bg-indigo-600 text-white px-6 py-3 rounded-xl text-xs font-bold shadow-md transition-all hover:scale-105"
+              className="inline-flex items-center gap-2 min-h-[48px] vl-btn-primary text-white px-7 py-3.5 rounded-xl text-sm font-semibold"
             >
-              <span>Validate Your Idea Now</span>
+              <span>Check My Idea</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
-        </div>
+        </RevealBlock>
       </div>
     </div>
   );

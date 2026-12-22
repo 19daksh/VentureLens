@@ -1,133 +1,139 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Lightbulb, Cpu, LayoutDashboard, Share2 } from 'lucide-react';
+import { Lightbulb, Cpu, Globe2, FileCheck2 } from 'lucide-react';
+import { TiltCard } from './TiltCard';
 
 interface ProcessStep {
   number: string;
   title: string;
   desc: string;
   icon: React.ElementType;
+  accent: string;
 }
+
+const STEPS: ProcessStep[] = [
+  {
+    number: '01',
+    title: 'Describe Your Idea',
+    desc: 'Write your idea in simple everyday words — who it helps and what problem it solves.',
+    icon: Lightbulb,
+    accent: '#7c3aed',
+  },
+  {
+    number: '02',
+    title: 'Let AI Check It',
+    desc: 'Our AI looks at customer demand, realistic costs, risks, and how easy it is to start.',
+    icon: Cpu,
+    accent: '#4f46e5',
+  },
+  {
+    number: '03',
+    title: 'See Market & Competitors',
+    desc: 'Find out who already offers something similar and where your best opening is.',
+    icon: Globe2,
+    accent: '#0284c7',
+  },
+  {
+    number: '04',
+    title: 'Get Clear Next Steps',
+    desc: 'Read an easy summary, simple money estimates, and a step-by-step plan to test it.',
+    icon: FileCheck2,
+    accent: '#0891b2',
+  },
+];
 
 export const ProcessFlow: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
-  const steps: ProcessStep[] = [
-    {
-      number: '01',
-      title: 'Enter Your Idea',
-      desc: 'Add your startup concept, target audience, and problem.',
-      icon: Lightbulb,
-    },
-    {
-      number: '02',
-      title: 'AI Analysis',
-      desc: 'Evaluate demand, market size, competition, and risks.',
-      icon: Cpu,
-    },
-    {
-      number: '03',
-      title: 'Review Results',
-      desc: 'Explore your scores, insights, and recommended MVP.',
-      icon: LayoutDashboard,
-    },
-    {
-      number: '04',
-      title: 'Compare & Share',
-      desc: 'Compare ideas and export your report.',
-      icon: Share2,
-    },
-  ];
-
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0].isIntersecting) {
+        if (entries[0]?.isIntersecting) {
           setIsVisible(true);
         }
       },
       { threshold: 0.15 }
     );
-
-    if (containerRef.current) {
-      observer.observe(containerRef.current);
-    }
-
+    if (containerRef.current) observer.observe(containerRef.current);
     return () => observer.disconnect();
   }, []);
 
   return (
-    <div ref={containerRef} className="relative w-full max-w-5xl mx-auto py-4">
-      {/* Animated Desktop Connector Line with Moving Light Pulse */}
-      <div className="hidden lg:block absolute top-[52px] left-[10%] right-[10%] h-[2px] bg-slate-200 dark:bg-slate-800 pointer-events-none z-0">
+    <div ref={containerRef} className="relative w-full max-w-6xl mx-auto">
+      {/* Horizontal connector (desktop) */}
+      <div
+        aria-hidden="true"
+        className="hidden lg:block absolute top-[34px] left-[8%] right-[8%] h-[2px] overflow-hidden rounded-full bg-indigo-200/80 dark:bg-white/10"
+      >
         <div
-          className={`h-full w-24 bg-gradient-to-r from-transparent via-indigo-500 to-transparent transition-opacity duration-700 ${
-            isVisible ? 'opacity-100 animate-[flowLight_3s_ease-in-out_infinite]' : 'opacity-0'
-          }`}
+          className="h-full w-40 rounded-full"
           style={{
-            animation: 'flowLight 3s linear infinite',
+            background: 'linear-gradient(90deg, transparent, #8b5cf6, #0ea5e9, transparent)',
+            animation: isVisible ? 'vlFlowHorizontal 4.2s ease-in-out infinite' : 'none',
           }}
         />
       </div>
 
-      {/* Mobile/Tablet Vertical Connector Line */}
-      <div className="lg:hidden absolute top-8 bottom-8 left-[31px] w-[2px] bg-slate-200 dark:bg-slate-800 pointer-events-none z-0">
+      {/* Vertical connector (mobile/tablet) */}
+      <div
+        aria-hidden="true"
+        className="lg:hidden absolute top-10 bottom-10 left-[31px] w-[2px] overflow-hidden rounded-full bg-indigo-200/80 dark:bg-white/10"
+      >
         <div
-          className={`w-full h-20 bg-gradient-to-b from-transparent via-indigo-500 to-transparent transition-opacity duration-700 ${
-            isVisible ? 'opacity-100 animate-pulse' : 'opacity-0'
-          }`}
+          className="w-full h-24 rounded-full"
+          style={{
+            background: 'linear-gradient(180deg, transparent, #8b5cf6, #0ea5e9, transparent)',
+            animation: isVisible ? 'vlFlowVertical 4s ease-in-out infinite' : 'none',
+          }}
         />
       </div>
 
-      {/* Grid of 4 Steps */}
-      <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-6">
-        {steps.map((step, idx) => {
+      {/* 4 Connected Step Nodes */}
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-4 gap-6 lg:gap-5 items-stretch">
+        {STEPS.map((step, idx) => {
           const Icon = step.icon;
           return (
             <div
-              key={idx}
-              style={{
-                transitionDelay: `${idx * 140}ms`,
-              }}
-              className={`flex lg:flex-col items-start gap-4 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-500/40 hover:-translate-y-1 transition-all duration-300 transform ${
+              key={step.number}
+              style={{ transitionDelay: `${idx * 110}ms` }}
+              className={`flex lg:flex-col items-start lg:items-center gap-5 lg:gap-6 transition-all duration-500 ease-out ${
                 isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
               }`}
             >
-              {/* Step indicator with icon */}
               <div className="relative shrink-0">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-50 to-indigo-100 dark:from-indigo-950/80 dark:to-slate-800 border border-indigo-200/80 dark:border-indigo-800/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-extrabold text-sm shadow-xs transition-transform group-hover:scale-105">
-                  <Icon className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+                <div
+                  className="w-16 h-16 rounded-2xl flex items-center justify-center relative z-10 bg-[#F7F6F8] dark:bg-gradient-to-br dark:from-[#1c224e] dark:to-[#090d20] border border-[#DCD8E8] dark:border-violet-400/40 shadow-md shadow-[#252238]/10 dark:shadow-black/50"
+                >
+                  <Icon className="w-6 h-6" style={{ color: step.accent }} />
                 </div>
-                <span className="absolute -top-2 -right-2 text-[10px] font-black px-1.5 py-0.5 rounded-full bg-slate-900 text-white dark:bg-indigo-600">
-                  {step.number}
-                </span>
+                <span
+                  aria-hidden="true"
+                  className="absolute -inset-1.5 rounded-[18px] opacity-15 dark:opacity-30 blur-md"
+                  style={{ background: step.accent }}
+                />
               </div>
 
-              {/* Text content */}
-              <div className="flex-1 min-w-0">
-                <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white tracking-tight">
-                  {step.title}
-                </h3>
-                <p className="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
-                  {step.desc}
-                </p>
-              </div>
+              <TiltCard
+                maxTilt={4}
+                glowColor={`${step.accent}28`}
+                className="flex-1 w-full vl-glass rounded-2xl hover:border-indigo-400/50 dark:hover:border-violet-400/50"
+              >
+                <div className="p-5 sm:p-6 h-full flex flex-col lg:text-center">
+                  <span className="text-xs font-mono font-semibold tracking-wider tabular-nums text-indigo-700 dark:text-violet-300">
+                    Step {step.number}
+                  </span>
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white mt-2 tracking-tight">
+                    {step.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-300/90 mt-2 leading-relaxed">
+                    {step.desc}
+                  </p>
+                </div>
+              </TiltCard>
             </div>
           );
         })}
       </div>
-
-      {/* CSS Keyframes for the flowing light pulse */}
-      <style>{`
-        @keyframes flowLight {
-          0% {
-            transform: translateX(-100%);
-          }
-          100% {
-            transform: translateX(1100%);
-          }
-        }
-      `}</style>
     </div>
   );
 };

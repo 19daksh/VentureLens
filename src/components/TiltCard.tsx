@@ -3,13 +3,15 @@ import React, { useRef, useState, useEffect } from 'react';
 interface TiltCardProps {
   children: React.ReactNode;
   className?: string;
-  maxTilt?: number; // Maximum tilt angle in degrees (default 3.5 for legibility)
+  maxTilt?: number;
+  glowColor?: string;
 }
 
 export const TiltCard: React.FC<TiltCardProps> = ({
   children,
   className = '',
-  maxTilt = 3.5,
+  maxTilt = 4.5,
+  glowColor = 'rgba(139, 92, 246, 0.22)',
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
@@ -46,7 +48,7 @@ export const TiltCard: React.FC<TiltCardProps> = ({
 
   const handleMouseLeave = () => {
     setTilt({ rotateX: 0, rotateY: 0 });
-    setSpotlight(prev => ({ ...prev, opacity: 0 }));
+    setSpotlight((prev) => ({ ...prev, opacity: 0 }));
   };
 
   return (
@@ -58,22 +60,23 @@ export const TiltCard: React.FC<TiltCardProps> = ({
         transform: prefersReducedMotion
           ? 'none'
           : `perspective(1000px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg) translateZ(0)`,
-        transition: 'transform 0.15s ease-out, box-shadow 0.25s ease-out, border-color 0.25s ease-out',
+        transition:
+          'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease-out, border-color 0.25s ease-out',
       }}
-      className={`relative group overflow-hidden ${className}`}
+      className={`relative group overflow-hidden will-change-transform ${className}`}
     >
-      {/* Soft pointer-following radial spotlight highlight */}
+      {/* Pointer-following electric violet/indigo specular highlight */}
       {!prefersReducedMotion && (
         <div
+          aria-hidden="true"
           className="pointer-events-none absolute -inset-px rounded-[inherit] transition-opacity duration-300 z-10"
           style={{
             opacity: spotlight.opacity,
-            background: `radial-gradient(400px circle at ${spotlight.x}px ${spotlight.y}px, rgba(99, 102, 241, 0.12), transparent 75%)`,
+            background: `radial-gradient(360px circle at ${spotlight.x}px ${spotlight.y}px, ${glowColor}, transparent 70%)`,
           }}
         />
       )}
 
-      {/* Card Content */}
       <div className="relative z-0 h-full">{children}</div>
     </div>
   );

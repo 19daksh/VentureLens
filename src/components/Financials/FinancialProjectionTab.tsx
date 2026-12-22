@@ -636,7 +636,7 @@ export const FinancialProjectionTab: React.FC<FinancialProjectionTabProps> = ({ 
         </div>
 
         {/* Metric 8: Suggested Total Capital */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs bg-gradient-to-br from-indigo-50/50 to-white dark:from-indigo-950/20 dark:to-slate-900">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs bg-gradient-to-br from-indigo-50/50 to-[#EAE8EF] dark:from-indigo-950/20 dark:to-slate-900">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-1">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
               Suggested Capital

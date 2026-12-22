@@ -55,23 +55,24 @@ export const ComparisonRadarChart: React.FC<ComparisonRadarChartProps> = ({ idea
     <div className="w-full h-full min-h-[340px] flex items-center justify-center">
       <ResponsiveContainer width="100%" height={height}>
         <RadarChart cx="50%" cy="50%" outerRadius="68%" data={data}>
-          <PolarGrid stroke={isDark ? '#334155' : '#e2e8f0'} strokeDasharray="3 3" />
+          <PolarGrid stroke={isDark ? '#334155' : '#DCD8E8'} strokeDasharray="3 3" />
           <PolarAngleAxis
             dataKey="subject"
-            tick={{ fill: isDark ? '#cbd5e1' : '#334155', fontSize: 11, fontWeight: 600 }}
+            tick={{ fill: isDark ? '#cbd5e1' : '#252238', fontSize: 11, fontWeight: 600 }}
           />
           <PolarRadiusAxis
             angle={30}
             domain={[0, 100]}
-            tick={{ fill: isDark ? '#94a3b8' : '#64748b', fontSize: 10 }}
-            stroke={isDark ? '#475569' : '#cbd5e1'}
+            tick={{ fill: isDark ? '#94a3b8' : '#696579', fontSize: 10 }}
+            stroke={isDark ? '#475569' : '#DCD8E8'}
           />
           <Tooltip
             contentStyle={{
-              backgroundColor: '#0f172a',
+              backgroundColor: isDark ? '#0f172a' : '#F7F6F8',
               borderRadius: '8px',
-              border: isDark ? '1px solid #334155' : 'none',
-              color: '#fff',
+              border: isDark ? '1px solid #334155' : '1px solid #DCD8E8',
+              color: isDark ? '#fff' : '#252238',
+              boxShadow: isDark ? undefined : '0 8px 20px -6px rgba(37, 34, 56, 0.16)',
               fontSize: '12px',
             }}
           />

@@ -12,6 +12,7 @@ export const AuthCallbackPage: React.FC = () => {
 
   useEffect(() => {
     let isMounted = true;
+    let interval: ReturnType<typeof setInterval> | undefined;
 
     async function handleAuthCallback() {
       try {
@@ -26,10 +27,7 @@ export const AuthCallbackPage: React.FC = () => {
         if (errorParam || errorDescription) {
           let userMessage = errorDescription || errorParam || 'Authentication failed.';
           if (userMessage.includes('access_denied') || userMessage.includes('cancelled')) {
-            userMessage = 'Google sign-in was cancelled. You can try again whenever you are ready.';
-          } else if (userMessage.includes('provider is not enabled') || userMessage.includes('Unsupported provider')) {
-            userMessage =
-              'Google sign-in provider is not enabled in your Supabase project. Please enable Google under Authentication -> Providers -> Google in your Supabase Dashboard.';
+            userMessage = 'Authentication was cancelled or denied. Please try signing in again.';
           }
 
           if (isMounted) {
@@ -63,7 +61,7 @@ export const AuthCallbackPage: React.FC = () => {
           }
 
           if (session?.user) {
-            // Asynchronously log audit event for Google login
+            // Asynchronously log audit event for callback login
             try {
               fetch(getApiUrl('/api/audit/event'), {
                 method: 'POST',
@@ -72,7 +70,7 @@ export const AuthCallbackPage: React.FC = () => {
                   eventType: 'login',
                   userEmail: session.user.email,
                   userId: session.user.id,
-                  metadata: { provider: 'google', mode: 'oauth' },
+                  metadata: { mode: 'callback' },
                 }),
               }).catch(() => {});
             } catch {
@@ -89,7 +87,7 @@ export const AuthCallbackPage: React.FC = () => {
 
         // 3. Fallback: Wait up to 3 seconds for onAuthStateChange listener to fire
         let attempts = 0;
-        const interval = setInterval(async () => {
+        interval = setInterval(async () => {
           attempts++;
           if (isSupabaseConfigured && supabase) {
             const { data: { session } } = await supabase.auth.getSession();
@@ -105,17 +103,15 @@ export const AuthCallbackPage: React.FC = () => {
           if (attempts >= 10) {
             clearInterval(interval);
             if (isMounted) {
-              setError('Unable to verify Google authentication session. Please try signing in again.');
+              setError('Unable to verify your authentication session. Please try signing in again.');
               setProcessing(false);
             }
           }
         }, 300);
-
-        return () => clearInterval(interval);
       } catch (err: any) {
         console.error('[AuthCallback] Unexpected error:', err);
         if (isMounted) {
-          setError(err?.message || 'An unexpected error occurred during Google authentication.');
+          setError(err?.message || 'An unexpected error occurred while verifying your session.');
           setProcessing(false);
         }
       }
@@ -125,6 +121,9 @@ export const AuthCallbackPage: React.FC = () => {
 
     return () => {
       isMounted = false;
+      if (interval) {
+        clearInterval(interval);
+      }
     };
   }, [location, navigate]);
 
@@ -146,7 +145,7 @@ export const AuthCallbackPage: React.FC = () => {
               <Loader2 className="w-8 h-8 animate-spin text-indigo-600 dark:text-indigo-400" />
               <div className="space-y-1">
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                  Completing Google Authentication
+                  Completing Sign-In
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
                   Verifying your account and preparing your founder workspace...

@@ -6,6 +6,7 @@ import { ScoreBadge } from '../components/ScoreBadge';
 import { AnimatedMetricNumber } from '../components/AnimatedMetricNumber';
 import { IdeaHealthScore } from '../components/IdeaHealthScore';
 import { IdeaHealthMiniBadge } from '../components/IdeaHealthMiniBadge';
+import { PlainStatusBadge, ScoreDisclaimerBanner } from '../components/PlainEnglishHelp';
 import {
   PlusCircle,
   Search,
@@ -106,10 +107,10 @@ export const DashboardPage: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
           <div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight font-['Space_Grotesk',sans-serif]">
-              Founder Dashboard
+              Your Ideas Dashboard
             </h1>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-300 mt-1">
-              Welcome back, {profile?.full_name || user?.email}. Manage and benchmark your validated concepts.
+            <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
+              Welcome back, {profile?.full_name || user?.email}. Review, compare, and improve the ideas you&apos;ve checked.
             </p>
           </div>
 
@@ -117,20 +118,22 @@ export const DashboardPage: React.FC = () => {
             <Link
               to="/new-analysis"
               id="dashboard-btn-new-analysis"
-              className="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow-md transition-all hover:scale-105"
+              className="min-h-[44px] inline-flex items-center gap-2 vl-btn-primary text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-md"
             >
               <PlusCircle className="w-4 h-4" />
-              <span>Validate New Idea</span>
+              <span>Check a New Idea</span>
             </Link>
           </div>
         </div>
+
+        <ScoreDisclaimerBanner className="mt-6" />
 
         {/* Notice Banner */}
         {error && (
           <div className="mt-6 p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 text-xs flex items-start gap-3">
             <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <p className="font-bold">System Notice</p>
+              <p className="font-bold">Heads up</p>
               <p className="text-amber-800 dark:text-amber-300">{error}</p>
             </div>
           </div>
@@ -140,47 +143,47 @@ export const DashboardPage: React.FC = () => {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 my-8">
           <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-lg hover:border-slate-300 dark:hover:border-slate-700 hover:-translate-y-1 transition-all duration-300">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Evaluated</span>
-              <Layers className="w-4 h-4 text-slate-400 dark:text-slate-400" />
+              <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">Ideas Checked</span>
+              <Layers className="w-4 h-4 text-slate-400" />
             </div>
             <p className="text-3xl font-extrabold text-slate-900 dark:text-white mt-2">
               <AnimatedMetricNumber value={metrics.total} />
             </p>
-            <p className="text-[11px] text-slate-500 dark:text-slate-300 mt-1">Startup concepts tested</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Saved in your account</p>
           </div>
 
           <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-lg hover:shadow-indigo-500/10 hover:border-indigo-300 dark:hover:border-indigo-500/40 hover:-translate-y-1 transition-all duration-300">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Average Score</span>
+              <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">Average Score</span>
               <TrendingUp className="w-4 h-4 text-indigo-500 dark:text-indigo-400" />
             </div>
             <p className="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-2">
               <AnimatedMetricNumber value={metrics.avgScore} />
               <span className="text-sm font-bold text-slate-500 dark:text-slate-300 ml-0.5">/100</span>
             </p>
-            <p className="text-[11px] text-slate-500 dark:text-slate-300 mt-1">Portfolio viability index</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Across all your ideas</p>
           </div>
 
           <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-lg hover:shadow-emerald-500/10 hover:border-emerald-300 dark:hover:border-emerald-500/40 hover:-translate-y-1 transition-all duration-300">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Strong Signals</span>
+              <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">Strong Opportunities</span>
               <Award className="w-4 h-4 text-emerald-500 dark:text-emerald-400" />
             </div>
             <p className="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-2">
               <AnimatedMetricNumber value={metrics.strongBuilds} />
             </p>
-            <p className="text-[11px] text-slate-500 dark:text-slate-300 mt-1">Score ≥ 80 (High conviction)</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Score 80 or higher</p>
           </div>
 
           <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-lg hover:shadow-amber-500/10 hover:border-amber-300 dark:hover:border-amber-500/40 hover:-translate-y-1 transition-all duration-300">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Pivots Advised</span>
+              <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">Needs a Rethink</span>
               <AlertTriangle className="w-4 h-4 text-amber-500 dark:text-amber-400" />
             </div>
             <p className="text-3xl font-extrabold text-amber-600 dark:text-amber-400 mt-2">
               <AnimatedMetricNumber value={metrics.pivots} />
             </p>
-            <p className="text-[11px] text-slate-500 dark:text-slate-300 mt-1">Score &lt; 60 (Requires pivot)</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Score under 60 — worth adjusting</p>
           </div>
         </div>
 
@@ -297,21 +300,33 @@ export const DashboardPage: React.FC = () => {
               <Compass className="w-7 h-7" />
             </div>
             <h3 className="text-lg font-bold text-slate-900 dark:text-white font-['Space_Grotesk',sans-serif]">
-              {searchQuery || industryFilter !== 'all' ? 'No matching ideas found' : 'No startup validations yet'}
+              {searchQuery || industryFilter !== 'all' ? 'No matching ideas found' : 'Ready to check your first idea?'}
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-300 max-w-md mx-auto mt-2 leading-relaxed">
+            <p className="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto mt-2 leading-relaxed">
               {searchQuery || industryFilter !== 'all'
-                ? 'Try clearing your search terms or selecting a different industry filter.'
-                : 'Submit your first concept to get deep market opportunity, competitor analysis, unit economics, and an MVP roadmap.'}
+                ? 'Try clearing your search words or picking "All Industries" to see everything.'
+                : 'Describe your idea in simple words (takes about 2 minutes). We will show you demand, competitors, risks, and clear next steps.'}
             </p>
-            <div className="mt-6">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              {(searchQuery || industryFilter !== 'all') && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setIndustryFilter('all');
+                  }}
+                  className="min-h-[44px] inline-flex items-center gap-2 vl-btn-secondary px-5 py-2.5 rounded-xl font-semibold text-sm cursor-pointer"
+                >
+                  Clear Filters
+                </button>
+              )}
               <Link
                 to="/new-analysis"
                 id="empty-state-validate-btn"
-                className="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-bold text-xs shadow-md transition-all hover:scale-105"
+                className="min-h-[44px] inline-flex items-center gap-2 vl-btn-primary text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-md"
               >
                 <PlusCircle className="w-4 h-4" />
-                <span>Validate First Idea</span>
+                <span>Check My First Idea</span>
               </Link>
             </div>
           </div>
@@ -355,9 +370,9 @@ export const DashboardPage: React.FC = () => {
                     </p>
 
                     {item.analysis?.verdict && (
-                      <div className="mt-3.5 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/80 border border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
-                        <span className="text-slate-500 dark:text-slate-300 font-medium">Verdict:</span>
-                        <span className="font-bold text-slate-800 dark:text-slate-200 truncate max-w-[170px]">
+                      <div className="mt-3.5 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/80 border border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <PlainStatusBadge score={score} />
+                        <span className="font-semibold text-slate-700 dark:text-slate-200 truncate max-w-[160px]">
                           {item.analysis.verdict}
                         </span>
                       </div>

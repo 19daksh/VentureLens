@@ -1,82 +1,117 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Compass, ShieldCheck, Cpu, Database } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-slate-900 dark:bg-slate-950 text-slate-300 dark:text-slate-300 border-t border-slate-800 dark:border-slate-800 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 lg:gap-12">
-          {/* Brand Col */}
-          <div className="md:col-span-1 space-y-4">
-            <Link to="/" className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold">
-                <Compass className="w-5 h-5" />
+    <footer className="relative bg-[#EFEDF2] dark:bg-[#030510] text-[#696579] dark:text-slate-300 border-t border-[#DCD8E8] dark:border-violet-500/15 transition-colors">
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-500/40 to-transparent"
+      />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+          <div className="space-y-4">
+            <Link to="/" className="inline-flex items-center gap-2.5">
+              <div
+                className="w-8 h-8 rounded-lg flex items-center justify-center"
+                style={{
+                  background: 'linear-gradient(135deg, #7c3aed 0%, #4f46e5 58%, #06b6d4 100%)',
+                }}
+              >
+                <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" aria-hidden="true">
+                  <path
+                    d="M5 6.5L12 18.5L19 6.5"
+                    stroke="#FFFFFF"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <circle cx="12" cy="7.5" r="1.8" fill="#67E8F9" />
+                </svg>
               </div>
-              <span className="font-extrabold text-lg text-white font-['Space_Grotesk',sans-serif]">
+              <span className="font-bold text-lg text-slate-900 dark:text-white font-['Space_Grotesk',sans-serif] tracking-tight">
                 VentureLens AI
               </span>
             </Link>
-            <p className="text-xs text-slate-400 dark:text-slate-300 leading-relaxed">
-              Institutional-grade venture evaluation engine. Validate market opportunity, demand, competitors, unit economics, risks, and MVP roadmaps before committing engineering capital.
+            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-xs">
+              Simple AI tools to help anyone test a business idea, understand customers, check competitors, and plan next steps before spending time and money.
             </p>
-            <div className="flex items-center gap-3 text-xs text-slate-400 dark:text-slate-300">
-              <span className="flex items-center gap-1.5">
-                <Cpu className="w-3.5 h-3.5 text-indigo-400" />
-                Gemini 3.8 Flash
-              </span>
-              <span>•</span>
-              <span className="flex items-center gap-1.5">
-                <Database className="w-3.5 h-3.5 text-emerald-400" />
-                Supabase / PostgreSQL
-              </span>
-            </div>
           </div>
 
-          {/* Product Links */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-200 dark:text-slate-200 mb-3">Product</h4>
-            <ul className="space-y-2 text-xs text-slate-400 dark:text-slate-300">
-              <li><Link to="/features" className="hover:text-white dark:hover:text-white transition-colors">Evaluation Categories</Link></li>
-              <li><Link to="/how-it-works" className="hover:text-white dark:hover:text-white transition-colors">How VentureLens Works</Link></li>
-              <li><Link to="/pricing" className="hover:text-white dark:hover:text-white transition-colors">Founder & Studio Pricing</Link></li>
-              <li><Link to="/compare" className="hover:text-white dark:hover:text-white transition-colors">Multi-Idea Comparison</Link></li>
-            </ul>
-          </div>
-
-          {/* Validation Dimensions */}
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-200 dark:text-slate-200 mb-3">Validation Core</h4>
-            <ul className="space-y-2 text-xs text-slate-400 dark:text-slate-300">
-              <li>TAM / SAM / SOM Estimation</li>
-              <li>Competitive Moat Mapping</li>
-              <li>Unit Economics & Pricing Strategy</li>
-              <li>Phased MVP Roadmap (Must-Have vs Nice-to-Have)</li>
-              <li>Risk Matrix & Mitigation Tactics</li>
-            </ul>
-          </div>
-
-          {/* Security & Access */}
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-200 dark:text-slate-200 mb-3">Security & Trust</h4>
-            <ul className="space-y-2 text-xs text-slate-400 dark:text-slate-300">
-              <li className="flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-indigo-400" />
-                Row-Level Security (RLS)
+            <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-4">
+              Explore
+            </h4>
+            <ul className="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+              <li>
+                <Link to="/features" className="hover:text-indigo-700 dark:hover:text-white transition-colors">
+                  Features
+                </Link>
               </li>
-              <li>Isolated Founder Workspaces</li>
-              <li>Server-Side Zero-Exposure API</li>
-              <li>Exportable Investor Memos</li>
+              <li>
+                <Link to="/how-it-works" className="hover:text-indigo-700 dark:hover:text-white transition-colors">
+                  How It Works
+                </Link>
+              </li>
+              <li>
+                <Link to="/pricing" className="hover:text-indigo-700 dark:hover:text-white transition-colors">
+                  Pricing
+                </Link>
+              </li>
+              <li>
+                <Link to="/compare" className="hover:text-indigo-700 dark:hover:text-white transition-colors">
+                  Compare Ideas
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-4">
+              What You Can Check
+            </h4>
+            <ul className="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+              <li>Idea Score & Feedback</li>
+              <li>Market Size & Demand</li>
+              <li>Similar Competitors</li>
+              <li>Cost & Income Estimates</li>
+              <li>Easy-to-Share Reports</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-4">
+              Privacy & Support
+            </h4>
+            <ul className="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+              <li className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+                <ShieldCheck className="w-4 h-4 text-sky-600 dark:text-cyan-400 shrink-0" />
+                <span>Private Account Data</span>
+              </li>
+              <li>Ideas stay in your account</li>
+              <li>Clear, honest AI guidance</li>
+              <li>
+                <Link to="/new-analysis" className="font-medium text-indigo-700 hover:text-indigo-900 dark:text-violet-300 dark:hover:text-white transition-colors">
+                  Check My Idea
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-slate-800 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 dark:text-slate-400 gap-4">
-          <p>© {new Date().getFullYear()} VentureLens AI. All rights reserved. Validate your idea before you build it.</p>
+        <div className="mt-12 pt-7 border-t border-slate-200 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 dark:text-slate-400 gap-4">
+          <p>© {new Date().getFullYear()} VentureLens AI. All rights reserved. AI reports are guidance, not guarantees.</p>
           <div className="flex items-center gap-6">
-            <Link to="/about" className="hover:text-slate-200 dark:hover:text-white">About</Link>
-            <Link to="/pricing" className="hover:text-slate-200 dark:hover:text-white">Terms</Link>
-            <Link to="/how-it-works" className="hover:text-slate-200 dark:hover:text-white">Methodology</Link>
+            <Link to="/about" className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors">
+              About
+            </Link>
+            <Link to="/pricing" className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors">
+              Pricing
+            </Link>
+            <Link to="/how-it-works" className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors">
+              How It Works
+            </Link>
           </div>
         </div>
       </div>

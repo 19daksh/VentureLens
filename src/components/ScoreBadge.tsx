@@ -45,7 +45,7 @@ export const ScoreBadge: React.FC<ScoreBadgeProps> = ({ score, size = 'md', show
       return {
         bg: 'bg-emerald-50 dark:bg-emerald-950/70 border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 hover:shadow-emerald-500/10',
         ring: 'text-emerald-600 dark:text-emerald-400',
-        label: 'Strong Signal',
+        label: 'Strong Opportunity',
         color: 'text-emerald-700 dark:text-emerald-300',
         glow: 'shadow-xs hover:shadow-emerald-500/20',
       };
@@ -54,7 +54,7 @@ export const ScoreBadge: React.FC<ScoreBadgeProps> = ({ score, size = 'md', show
       return {
         bg: 'bg-blue-50 dark:bg-blue-950/70 border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 hover:shadow-blue-500/10',
         ring: 'text-blue-600 dark:text-blue-400',
-        label: 'Promising',
+        label: 'Good Potential',
         color: 'text-blue-700 dark:text-blue-300',
         glow: 'shadow-xs hover:shadow-blue-500/20',
       };
@@ -63,7 +63,7 @@ export const ScoreBadge: React.FC<ScoreBadgeProps> = ({ score, size = 'md', show
       return {
         bg: 'bg-amber-50 dark:bg-amber-950/70 border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 hover:shadow-amber-500/10',
         ring: 'text-amber-600 dark:text-amber-400',
-        label: 'Needs Refinement',
+        label: 'Needs Improvement',
         color: 'text-amber-700 dark:text-amber-300',
         glow: 'shadow-xs hover:shadow-amber-500/20',
       };
@@ -71,7 +71,7 @@ export const ScoreBadge: React.FC<ScoreBadgeProps> = ({ score, size = 'md', show
     return {
       bg: 'bg-rose-50 dark:bg-rose-950/70 border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 hover:shadow-rose-500/10',
       ring: 'text-rose-600 dark:text-rose-400',
-      label: 'High Friction',
+      label: 'High Risk',
       color: 'text-rose-700 dark:text-rose-300',
       glow: 'shadow-xs hover:shadow-rose-500/20',
     };

@@ -1,5 +1,6 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { MotionConfig } from 'motion/react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { AnalysisProvider } from './context/AnalysisContext';
 import { ThemeProvider } from './context/ThemeContext';
@@ -34,11 +35,12 @@ import { NotFoundPage } from './pages/NotFoundPage';
 
 export default function App() {
   return (
+    <MotionConfig reducedMotion="user">
     <Router>
       <ThemeProvider>
         <AuthProvider>
           <AnalysisProvider>
-            <div className="flex flex-col min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-['Plus_Jakarta_Sans',sans-serif] transition-colors duration-200">
+            <div className="flex flex-col min-h-screen bg-[#F3F2F5] dark:bg-[#040714] text-[#252238] dark:text-slate-100 font-['Plus_Jakarta_Sans',sans-serif] transition-colors duration-200">
               <Navbar />
               <main className="flex-1 flex flex-col">
                 <RouteTransitionWrapper>
@@ -142,5 +144,6 @@ export default function App() {
       </AuthProvider>
     </ThemeProvider>
   </Router>
+  </MotionConfig>
   );
 }

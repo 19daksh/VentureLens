@@ -1,153 +1,142 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { CheckCircle2 } from 'lucide-react';
+import { AmbientBackdrop } from '../components/AmbientBackdrop';
 import { BackButton } from '../components/BackButton';
-import { CheckCircle2, ArrowRight } from 'lucide-react';
+import { TiltCard } from '../components/TiltCard';
+import { RevealBlock } from '../components/SpatialSection';
+
+const PRICING_PLANS = [
+  {
+    name: 'Free Starter',
+    price: '$0',
+    period: '/ forever',
+    desc: 'Great for anyone testing their first few business ideas.',
+    features: [
+      '3 full idea checks',
+      'Customer demand & score breakdown',
+      'Total & reachable market sizing',
+      'Simple first-version checklist',
+    ],
+    cta: 'Start Free',
+    featured: false,
+  },
+  {
+    name: 'Builder Pro',
+    price: '$29',
+    period: '/ month',
+    desc: 'For active creators and founders comparing multiple ideas.',
+    features: [
+      'Unlimited idea checks',
+      'Competitor comparison table',
+      'Interactive money & cost planner',
+      'Compare ideas side by side',
+      'Shareable & printable reports',
+    ],
+    cta: 'Start Free Trial',
+    featured: true,
+  },
+  {
+    name: 'Team & Studio',
+    price: '$99',
+    period: '/ month',
+    desc: 'For classrooms, clubs, incubators, and startup teams.',
+    features: [
+      'Everything in Builder Pro',
+      '5 team member accounts',
+      'Review multiple ideas together',
+      'Private cloud database sync',
+      'Priority report generation',
+    ],
+    cta: 'Get Started',
+    featured: false,
+  },
+];
 
 export const PricingPage: React.FC = () => {
   return (
-    <div className="bg-slate-50 dark:bg-slate-950 min-h-screen py-16 transition-colors">
+    <div className="relative min-h-screen bg-[#F3F2F5] dark:bg-[#040714] text-[#252238] dark:text-slate-100 pt-28 pb-20 overflow-x-clip transition-colors">
+      <AmbientBackdrop />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
-          <BackButton to="/" label="Back to Home" />
+          <BackButton to="/" label="Back to Home" className="text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white" />
         </div>
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 bg-indigo-100/60 dark:bg-indigo-950/80 px-3 py-1 rounded-full">
-            Transparent Plans
-          </span>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-3 font-['Space_Grotesk',sans-serif]">
-            Invest in clarity before you write a single line of code
-          </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400 mt-3">
-            Choose the plan that matches your current stage, from solo ideators to active venture studios.
+
+        <RevealBlock className="text-center max-w-2xl mx-auto mb-14">
+          <p className="text-xs font-semibold tracking-wide text-indigo-700 dark:text-violet-300">
+            Pricing
           </p>
-        </div>
+          <h1
+            className="text-3xl sm:text-5xl font-bold mt-2.5 tracking-tight font-['Space_Grotesk',sans-serif] vl-text-gradient"
+            style={{ textWrap: 'balance' }}
+          >
+            Simple Plans, No Surprises
+          </h1>
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-4 leading-relaxed">
+            Pick the option that fits where you are right now. You can start free with zero pressure.
+          </p>
+        </RevealBlock>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Explorer */}
-          <div className="bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between transition-colors">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Explorer</span>
-              <div className="mt-3 flex items-baseline gap-1">
-                <span className="text-4xl font-extrabold text-slate-900 dark:text-white">$0</span>
-                <span className="text-xs text-slate-500 dark:text-slate-400">/ forever</span>
-              </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">Perfect for first-time founders exploring early hypotheses.</p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7 items-stretch">
+          {PRICING_PLANS.map((plan, idx) => (
+            <RevealBlock key={plan.name} delay={idx * 0.08} className="h-full">
+              <TiltCard
+                maxTilt={3.5}
+                glowColor={plan.featured ? 'rgba(109, 40, 217, 0.22)' : 'rgba(99, 102, 241, 0.14)'}
+                className={`h-full rounded-3xl ${
+                  plan.featured ? 'vl-glass-featured md:-translate-y-2' : 'vl-glass hover:border-indigo-400/40'
+                }`}
+              >
+                <div className="p-8 h-full flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`text-sm font-semibold ${
+                          plan.featured
+                            ? 'text-indigo-800 dark:text-violet-200'
+                            : 'text-slate-600 dark:text-slate-400'
+                        }`}
+                      >
+                        {plan.name}
+                      </span>
+                      {plan.featured && (
+                        <span className="text-xs font-semibold text-indigo-700 dark:text-cyan-200">
+                          Most Popular
+                        </span>
+                      )}
+                    </div>
+                    <div className="mt-4 flex items-baseline gap-1.5">
+                      <span className="text-4xl font-bold text-slate-900 dark:text-white font-mono tabular-nums">
+                        {plan.price}
+                      </span>
+                      <span className="text-xs text-slate-500 dark:text-slate-400">{plan.period}</span>
+                    </div>
+                    <p className="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                      {plan.desc}
+                    </p>
 
-              <div className="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800 space-y-3 text-xs text-slate-700 dark:text-slate-300">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                  <span>3 Startup Idea Validations</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                  <span>Problem & Demand Scoring</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                  <span>TAM / SAM / SOM Market Sizing</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                  <span>Standard MVP Scope</span>
-                </div>
-              </div>
-            </div>
+                    <ul className="mt-6 pt-6 border-t border-slate-200/80 dark:border-white/10 space-y-3 text-sm text-slate-700 dark:text-slate-200">
+                      {plan.features.map((f) => (
+                        <li key={f} className="flex items-start gap-2.5">
+                          <CheckCircle2 className="w-4 h-4 text-sky-600 dark:text-cyan-300 shrink-0 mt-0.5" />
+                          <span>{f}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
 
-            <Link
-              to="/signup"
-              className="mt-8 block text-center py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
-            >
-              Sign Up Free
-            </Link>
-          </div>
-
-          {/* Founder Pro (Recommended) */}
-          <div className="bg-gradient-to-b from-indigo-950 via-indigo-900 to-slate-950 text-white p-8 rounded-2xl border-2 border-indigo-500 shadow-xl flex flex-col justify-between relative scale-105">
-            <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-indigo-500 text-white text-[10px] font-extrabold uppercase px-3 py-1 rounded-full tracking-wider shadow-md">
-              Most Popular
-            </span>
-
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-indigo-300">Founder Pro</span>
-              <div className="mt-3 flex items-baseline gap-1">
-                <span className="text-4xl font-extrabold text-white">$29</span>
-                <span className="text-xs text-indigo-200">/ month</span>
-              </div>
-              <p className="text-xs text-slate-300 mt-2">For serious founders and serial entrepreneurs.</p>
-
-              <div className="mt-6 pt-6 border-t border-indigo-800/60 space-y-3 text-xs text-slate-200">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-indigo-400 shrink-0" />
-                  <span>Unlimited Startup Validations</span>
+                  <Link
+                    to="/signup"
+                    className={`mt-8 w-full min-h-[46px] inline-flex items-center justify-center py-3 px-5 rounded-xl text-sm font-semibold ${
+                      plan.featured ? 'vl-btn-primary text-white' : 'vl-btn-secondary'
+                    }`}
+                  >
+                    {plan.cta}
+                  </Link>
                 </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-indigo-400 shrink-0" />
-                  <span>Deep Competitor Battlecards & Moats</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-indigo-400 shrink-0" />
-                  <span>Unit Economics & LTV:CAC Benchmarks</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-indigo-400 shrink-0" />
-                  <span>Multi-Idea Radar Comparison Tool</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-indigo-400 shrink-0" />
-                  <span>Investor Memo View & PDF Export</span>
-                </div>
-              </div>
-            </div>
-
-            <Link
-              to="/signup"
-              className="mt-8 block text-center py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-xs font-bold text-white shadow-md transition-colors"
-            >
-              Start 7-Day Free Trial
-            </Link>
-          </div>
-
-          {/* Studio */}
-          <div className="bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between transition-colors">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Venture Studio</span>
-              <div className="mt-3 flex items-baseline gap-1">
-                <span className="text-4xl font-extrabold text-slate-900 dark:text-white">$99</span>
-                <span className="text-xs text-slate-500 dark:text-slate-400">/ month</span>
-              </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">For accelerators, incubators, and startup studios.</p>
-
-              <div className="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800 space-y-3 text-xs text-slate-700 dark:text-slate-300">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                  <span>Everything in Founder Pro</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                  <span>5 Team Member Seats</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                  <span>Batch Batch Portfolio Processing</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                  <span>Direct Supabase Connection & API</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                  <span>Priority Diligence Model Processing</span>
-                </div>
-              </div>
-            </div>
-
-            <Link
-              to="/signup"
-              className="mt-8 block text-center py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
-            >
-              Contact Studio Sales
-            </Link>
-          </div>
+              </TiltCard>
+            </RevealBlock>
+          ))}
         </div>
       </div>
     </div>

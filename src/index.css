@@ -1,3 +1,463 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--vl-bg);
+    color: var(--vl-text);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--vl-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* VentureLens AI — Soft Grey-Lavender Light Theme Tokens (Dark Theme Preserved Below) */
+:root {
+  --vl-bg: #F3F2F5;
+  --vl-bg-secondary: #EFEDF2;
+  --vl-card: #EAE8EF;
+  --vl-surface-elevated: #F7F6F8;
+  --vl-border: #DCD8E8;
+  --vl-border-hover: #C2B8DA;
+  --vl-text: #252238;
+  --vl-text-secondary: #696579;
+  --vl-primary: #5141D9;
+  --vl-primary-hover: #6757E8;
+  --vl-focus-ring: #5141D9;
+
+  --vl-shadow-soft: 0 12px 30px -18px rgba(37, 34, 56, 0.2);
+  --vl-shadow-elevated: 0 18px 42px -20px rgba(37, 34, 56, 0.22), 0 4px 12px -6px rgba(81, 65, 217, 0.08);
+  --vl-shadow-featured: 0 22px 48px -22px rgba(81, 65, 217, 0.24), 0 6px 16px -8px rgba(37, 34, 56, 0.1);
+
+  --vl-glass-bg-a: rgba(234, 232, 239, 0.92);
+  --vl-glass-bg-b: rgba(239, 237, 242, 0.88);
+  --vl-glass-flat-a: rgba(247, 246, 248, 0.94);
+  --vl-glass-flat-b: rgba(234, 232, 239, 0.92);
+  --vl-glass-featured-a: rgba(232, 228, 245, 0.96);
+  --vl-glass-featured-b: rgba(239, 237, 242, 0.94);
+  --vl-glass-featured-c: rgba(247, 246, 248, 0.96);
+  --vl-glass-border: #DCD8E8;
+  --vl-glass-border-hover: #B8AED4;
+  --vl-glass-featured-border: rgba(81, 65, 217, 0.42);
+  --vl-glass-inset: rgba(247, 246, 248, 0.72);
+  --vl-glass-shadow: var(--vl-shadow-soft);
+  --vl-glass-featured-shadow: var(--vl-shadow-featured);
+
+  --vl-grid-line: rgba(81, 65, 217, 0.065);
+  --vl-heading-grad: linear-gradient(120deg, #252238 12%, #3D329E 60%, #5141D9 100%);
+  --vl-accent-grad: linear-gradient(100deg, #5141D9 0%, #6757E8 58%, #3B5BDB 100%);
+
+  --vl-btn-primary-bg: linear-gradient(115deg, #5141D9 0%, #5D4EE0 55%, #6757E8 100%);
+  --vl-btn-primary-bg-hover: linear-gradient(115deg, #5D4EE0 0%, #6757E8 100%);
+  --vl-btn-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 10px 24px -10px rgba(81, 65, 217, 0.42);
+  --vl-btn-primary-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 14px 28px -10px rgba(103, 87, 232, 0.5);
+
+  --vl-btn-sec-bg: #F7F6F8;
+  --vl-btn-sec-border: #DCD8E8;
+  --vl-btn-sec-hover-bg: #EAE8EF;
+  --vl-btn-sec-hover-border: #BEB4D8;
+  --vl-btn-sec-text: #252238;
+}
+
+.dark {
+  --vl-bg: #040714;
+  --vl-bg-secondary: #090e24;
+  --vl-card: rgba(13, 19, 44, 0.68);
+  --vl-surface-elevated: #0b1026;
+  --vl-border: rgba(139, 92, 246, 0.22);
+  --vl-border-hover: rgba(167, 139, 250, 0.48);
+  --vl-text: #f8fafc;
+  --vl-text-secondary: #cbd5e1;
+  --vl-primary: #6d28d9;
+  --vl-primary-hover: #7c3aed;
+  --vl-focus-ring: #a78bfa;
+
+  --vl-glass-bg-a: rgba(19, 26, 58, 0.68);
+  --vl-glass-bg-b: rgba(10, 14, 34, 0.58);
+  --vl-glass-flat-a: rgba(17, 24, 54, 0.88);
+  --vl-glass-flat-b: rgba(9, 13, 30, 0.84);
+  --vl-glass-featured-a: rgba(49, 34, 108, 0.72);
+  --vl-glass-featured-b: rgba(15, 20, 52, 0.86);
+  --vl-glass-featured-c: rgba(9, 13, 32, 0.94);
+  --vl-glass-border: rgba(139, 92, 246, 0.22);
+  --vl-glass-border-hover: rgba(167, 139, 250, 0.48);
+  --vl-glass-featured-border: rgba(167, 139, 250, 0.52);
+  --vl-glass-inset: rgba(255, 255, 255, 0.06);
+  --vl-glass-shadow: 0 20px 50px -24px rgba(4, 7, 20, 0.9);
+  --vl-glass-featured-shadow: 0 28px 65px -26px rgba(109, 40, 217, 0.45);
+  --vl-grid-line: rgba(129, 140, 248, 0.065);
+  --vl-heading-grad: linear-gradient(120deg, #ffffff 10%, #c4b5fd 55%, #67e8f9 100%);
+  --vl-accent-grad: linear-gradient(100deg, #a78bfa 0%, #818cf8 50%, #38bdf8 100%);
+
+  --vl-btn-primary-bg: linear-gradient(115deg, #6d28d9 0%, #4f46e5 55%, #6366f1 100%);
+  --vl-btn-primary-bg-hover: linear-gradient(115deg, #6d28d9 0%, #4f46e5 55%, #6366f1 100%);
+  --vl-btn-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 12px 28px -10px rgba(79, 70, 229, 0.45);
+  --vl-btn-primary-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 16px 34px -10px rgba(109, 40, 217, 0.55);
+
+  --vl-btn-sec-bg: rgba(15, 22, 48, 0.58);
+  --vl-btn-sec-border: rgba(148, 163, 184, 0.28);
+  --vl-btn-sec-hover-bg: rgba(30, 38, 78, 0.76);
+  --vl-btn-sec-hover-border: rgba(167, 139, 250, 0.55);
+  --vl-btn-sec-text: #f8fafc;
+}
+
+/* Glassmorphism surfaces — adapt seamlessly to Light & Dark tokens */
+.vl-glass {
+  background: linear-gradient(145deg, var(--vl-glass-bg-a) 0%, var(--vl-glass-bg-b) 100%);
+  border: 1px solid var(--vl-glass-border);
+  box-shadow: inset 0 1px 0 0 var(--vl-glass-inset), var(--vl-glass-shadow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.vl-glass-flat {
+  /* Translucent glass without backdrop-filter — safe over WebGL canvases */
+  background: linear-gradient(145deg, var(--vl-glass-flat-a) 0%, var(--vl-glass-flat-b) 100%);
+  border: 1px solid var(--vl-glass-border);
+  box-shadow: inset 0 1px 0 0 var(--vl-glass-inset), var(--vl-glass-shadow);
+}
+
+.vl-glass-featured {
+  background: linear-gradient(
+    165deg,
+    var(--vl-glass-featured-a) 0%,
+    var(--vl-glass-featured-b) 55%,
+    var(--vl-glass-featured-c) 100%
+  );
+  border: 1px solid var(--vl-glass-featured-border);
+  box-shadow: inset 0 1px 0 0 var(--vl-glass-inset), var(--vl-glass-featured-shadow);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.vl-text-gradient {
+  background: var(--vl-heading-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.vl-text-accent {
+  background: var(--vl-accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.vl-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--vl-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--vl-grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.vl-btn-primary {
+  background: var(--vl-btn-primary-bg);
+  box-shadow: var(--vl-btn-primary-shadow);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.2s ease,
+    filter 0.18s ease;
+}
+
+.vl-btn-primary:hover {
+  background: var(--vl-btn-primary-bg-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--vl-btn-primary-shadow-hover);
+}
+
+.vl-btn-primary:active {
+  transform: translateY(0);
+}
+
+.vl-btn-secondary {
+  background: var(--vl-btn-sec-bg);
+  color: var(--vl-btn-sec-text);
+  border: 1px solid var(--vl-btn-sec-border);
+  box-shadow: inset 0 1px 0 var(--vl-glass-inset), 0 6px 16px -12px rgba(37, 34, 56, 0.18);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.vl-btn-secondary:hover {
+  border-color: var(--vl-btn-sec-hover-border);
+  background: var(--vl-btn-sec-hover-bg);
+  transform: translateY(-1px);
+}
+
+/*
+ * Centralized LIGHT-ONLY surface overrides (strictly scoped to html:not(.dark))
+ * Ensures every dashboard card, modal, table, dropdown, tooltip, and input
+ * uses the soft grey-lavender palette with zero pure white (#FFFFFF) surfaces,
+ * while leaving Dark Theme 100% untouched.
+ */
+@layer utilities {
+  html:not(.dark) .bg-white {
+    background-color: var(--vl-card);
+  }
+  html:not(.dark) .bg-white\/98 {
+    background-color: rgba(247, 246, 248, 0.98);
+  }
+  html:not(.dark) .bg-white\/95 {
+    background-color: rgba(247, 246, 248, 0.95);
+  }
+  html:not(.dark) .bg-white\/92 {
+    background-color: rgba(247, 246, 248, 0.92);
+  }
+  html:not(.dark) .bg-white\/90 {
+    background-color: rgba(247, 246, 248, 0.9);
+  }
+  html:not(.dark) .bg-white\/85 {
+    background-color: rgba(247, 246, 248, 0.85);
+  }
+  html:not(.dark) .bg-white\/80 {
+    background-color: rgba(247, 246, 248, 0.82);
+  }
+  html:not(.dark) .bg-white\/70 {
+    background-color: rgba(234, 232, 239, 0.78);
+  }
+  html:not(.dark) .bg-white\/60 {
+    background-color: rgba(234, 232, 239, 0.68);
+  }
+
+  /* Page & secondary section backgrounds */
+  html:not(.dark) .bg-slate-50 {
+    background-color: var(--vl-bg);
+  }
+  html:not(.dark) .bg-slate-50\/90,
+  html:not(.dark) .bg-slate-50\/80,
+  html:not(.dark) .bg-slate-50\/70,
+  html:not(.dark) .bg-slate-50\/60,
+  html:not(.dark) .bg-slate-50\/50 {
+    background-color: var(--vl-bg-secondary);
+  }
+  html:not(.dark) .bg-slate-100 {
+    background-color: #E4E1EB;
+  }
+
+  /* Soft lavender-grey hover states */
+  html:not(.dark) .hover\:bg-white:hover {
+    background-color: var(--vl-surface-elevated);
+  }
+  html:not(.dark) .hover\:bg-slate-50:hover,
+  html:not(.dark) .hover\:bg-slate-50\/50:hover {
+    background-color: var(--vl-bg-secondary);
+  }
+  html:not(.dark) .hover\:bg-slate-100:hover {
+    background-color: #DFDCE8;
+  }
+
+  /* Soft neutral purple-grey borders & dividers */
+  html:not(.dark) .border-slate-100,
+  html:not(.dark) .border-slate-200,
+  html:not(.dark) .border-slate-200\/90,
+  html:not(.dark) .border-slate-200\/80,
+  html:not(.dark) .border-slate-200\/70,
+  html:not(.dark) .border-slate-300 {
+    border-color: var(--vl-border);
+  }
+  html:not(.dark) .divide-slate-100 > :not(:last-child),
+  html:not(.dark) .divide-slate-200 > :not(:last-child),
+  html:not(.dark) .divide-slate-200\/70 > :not(:last-child) {
+    border-color: var(--vl-border);
+  }
+
+  /* Primary & secondary text contrast */
+  html:not(.dark) .text-slate-950,
+  html:not(.dark) .text-slate-900,
+  html:not(.dark) .text-slate-800 {
+    color: var(--vl-text);
+  }
+  html:not(.dark) .text-slate-700 {
+    color: #3A354F;
+  }
+  html:not(.dark) .text-slate-600,
+  html:not(.dark) .text-slate-500 {
+    color: var(--vl-text-secondary);
+  }
+
+  /* Brand primary buttons & accents */
+  html:not(.dark) .bg-indigo-600 {
+    background-color: var(--vl-primary);
+  }
+  html:not(.dark) .hover\:bg-indigo-700:hover {
+    background-color: var(--vl-primary-hover);
+  }
+  html:not(.dark) .bg-indigo-50 {
+    background-color: #E7E3F6;
+  }
+  html:not(.dark) .bg-indigo-50\/50,
+  html:not(.dark) .bg-indigo-50\/60,
+  html:not(.dark) .bg-indigo-50\/80 {
+    background-color: rgba(231, 227, 246, 0.72);
+  }
+  html:not(.dark) .text-indigo-600,
+  html:not(.dark) .text-indigo-700 {
+    color: #4637C4;
+  }
+  html:not(.dark) .border-indigo-100,
+  html:not(.dark) .border-indigo-200,
+  html:not(.dark) .border-indigo-200\/70,
+  html:not(.dark) .border-indigo-200\/80,
+  html:not(.dark) .border-purple-200\/60,
+  html:not(.dark) .border-purple-200\/70,
+  html:not(.dark) .border-purple-200\/80 {
+    border-color: var(--vl-border);
+  }
+
+  /* Form controls — calm elevated lavender-white surface */
+  html:not(.dark) input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not([type='file']):not(.bg-transparent),
+  html:not(.dark) select:not(.bg-transparent),
+  html:not(.dark) textarea:not(.bg-transparent) {
+    background-color: var(--vl-surface-elevated);
+    border-color: var(--vl-border);
+    color: var(--vl-text);
+  }
+
+  html:not(.dark) input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not([type='file']):focus,
+  html:not(.dark) select:focus,
+  html:not(.dark) textarea:focus {
+    border-color: var(--vl-primary);
+  }
+
+  /* Soft purple-grey shadows */
+  html:not(.dark) .shadow-xs,
+  html:not(.dark) .shadow-sm {
+    box-shadow: 0 2px 8px -2px rgba(37, 34, 56, 0.08), 0 1px 2px 0 rgba(81, 65, 217, 0.04);
+  }
+  html:not(.dark) .shadow-md,
+  html:not(.dark) .shadow-lg,
+  html:not(.dark) .shadow-xl {
+    box-shadow: var(--vl-shadow-elevated);
+  }
+}
+
+/* Keyframes for subtle ambient & timeline light motion */
+@keyframes vlFlowHorizontal {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(480%);
+    opacity: 0;
+  }
+}
+
+@keyframes vlFlowVertical {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(420%);
+    opacity: 0;
+  }
+}
+
+@keyframes vlSlowDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -22px, 0) scale(1.06);
+  }
+}
+
+@keyframes vlSlowOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes vlSlowOrbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes vlGentleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.vl-animate-drift {
+  animation: vlSlowDrift 18s ease-in-out infinite;
+}
+
+.vl-animate-float {
+  animation: vlGentleFloat 6s ease-in-out infinite;
+}
+
+.vl-animate-float-delayed {
+  animation: vlGentleFloat 7.2s ease-in-out 1.4s infinite;
+}
+
+.vl-animate-float-slow {
+  animation: vlGentleFloat 8.4s ease-in-out 0.6s infinite;
+}
+
+.vl-animate-orbit {
+  animation: vlSlowOrbit 26s linear infinite;
+}
+
+.vl-animate-orbit-reverse {
+  animation: vlSlowOrbitReverse 34s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vl-animate-drift,
+  .vl-animate-float,
+  .vl-animate-float-delayed,
+  .vl-animate-float-slow,
+  .vl-animate-orbit,
+  .vl-animate-orbit-reverse {
+    animation: none !important;
+  }
+}
+
+.vl-perspective {
+  perspective: 1200px;
+}
+
+.vl-preserve-3d {
+  transform-style: preserve-3d;
+}
